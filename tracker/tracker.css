@@ -163,6 +163,11 @@ body {
     justify-content: center;
     font-size: 1.8rem;
 }
+.skeu-button.active {
+    box-shadow: 0 0 15px #ffeb3b, 0 0 5px #ffeb3b inset;
+    border-color: #ffeb3b;
+    background-color: #228b22; /* Green to indicate active state */
+}
 
 /* --- Overlays --- */
 .overlay-screen {

@@ -128,7 +128,7 @@ function initUI() {
         }
     });
 
-    DOMElements.toggleFollowButton.addEventListener('click', toggleFollow);
+    DOMElements.toggleFollowButton.addEventListener('click', () => toggleFollow(false));
     DOMElements.toggleViewButton.addEventListener('click', () => toggleView(false));
     DOMElements.zoomInButton.addEventListener('click', zoomIn);
     DOMElements.zoomOutButton.addEventListener('click', zoomOut);
@@ -137,6 +137,11 @@ function initUI() {
     const playPromise = DOMElements.backgroundMusic.play();
     if (playPromise !== undefined) {
         playPromise.catch(() => DOMElements.soundToggle.textContent = '🔇');
+    }
+
+    // Set initial active state for follow button
+    if (followSanta) {
+        DOMElements.toggleFollowButton.classList.add('active');
     }
 }
 
@@ -206,7 +211,7 @@ function init2D() {
     });
     santaMarker = L.marker([0, 0], { icon: sleighIcon }).addTo(map);
 
-    visitedPolyline = L.polyline([], { color: '#ffeb3b', weight: 3, opacity: 0.8 }).addTo(map);
+    visitedPolyline = L.antimeridian.polyline([], { color: '#ffeb3b', weight: 3, opacity: 0.8 }).addTo(map);
 
     map.on('dragstart', () => { if (followSanta) toggleFollow(true); });
 }
@@ -278,13 +283,25 @@ function toggleView(isInitial = false) {
 }
 
 function toggleFollow(manual = false) {
-    if (manual) followSanta = false;
-    else followSanta = !followSanta;
+    if (manual) {
+        if (!followSanta) return; // Already not following, do nothing
+        followSanta = false;
+    } else {
+        followSanta = !followSanta;
+    }
+
+    if (followSanta) {
+        DOMElements.toggleFollowButton.classList.add('active');
+    } else {
+        DOMElements.toggleFollowButton.classList.remove('active');
+    }
 
     DOMElements.toggleFollowButton.textContent = followSanta ? '🛰️' : '🕹️';
     DOMElements.toggleFollowButton.title = followSanta ? t('toggleFollowOn') : t('toggleFollowOff');
 
-    if (viewMode === '3D') controls.enabled = !followSanta;
+    if (viewMode === '3D') {
+        controls.enabled = !followSanta;
+    }
 }
 
 function zoomIn() {
