@@ -837,17 +837,10 @@
     </div>
 
     <!-- Tracker Modal -->
-    <div id="trackerModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-[9999] p-4 md:p-8">
-        <div class="modal-content w-full h-full flex flex-col text-gray-800">
-            <!-- Header with Title and Close Button -->
-            <div class="flex justify-between items-center p-4 border-b-4" style="border-color: #a0522d;">
-                <h2 class="title-font text-3xl md:text-4xl font-bold text-gray-800" data-key="trackerTitle">Live Tracker</h2>
-                <button onclick="closeModal('trackerModal')" class="skeu-button btn-red text-2xl w-12 h-12 flex items-center justify-center">&times;</button>
-            </div>
-            <!-- Iframe container -->
-            <div class="flex-grow p-0 overflow-hidden bg-gray-800">
-                <iframe id="tracker-iframe" src="about:blank" class="w-full h-full border-0"></iframe>
-            </div>
+    <div id="trackerModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-[9999] p-2">
+        <div class="modal-content w-full h-full p-0 relative overflow-hidden">
+            <iframe id="tracker-iframe" src="about:blank" class="w-full h-full border-0"></iframe>
+            <button onclick="closeModal('trackerModal')" class="skeu-button btn-red text-2xl w-12 h-12 flex items-center justify-center absolute top-6 right-6 z-10">&times;</button>
         </div>
     </div>
 
