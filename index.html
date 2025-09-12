@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
@@ -8,25 +8,232 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-firestore-compat.js"></script>
+
     <style>
-        /* Stili di base dalla homepage */
         body {
             font-family: 'Merriweather', serif;
             overflow: hidden;
             position: relative;
-            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
-            color: white;
+            transition: background 3s ease-in-out;
+        }
+        .night-bg {
+             background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+        .day-bg {
+             background: linear-gradient(to bottom, #87CEEB, #bde3f7);
         }
         .title-font {
             font-family: 'Mountains of Christmas', cursive;
         }
-        #map {
-            width: 100vw;
-            height: 100vh;
+        #loading-screen {
             position: fixed;
-            top: 0;
+            inset: 0;
+            background-color: #1e4620; /* Sfondo verde per il caricamento */
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease-out;
+        }
+        .loader-icon {
+            animation: pulse-festive 1.5s ease-in-out infinite;
+        }
+        @keyframes pulse-festive {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+        .loader-icon:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+        .loader-icon:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+        .snow-particle {
+            position: absolute;
+            top: -50px;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            box-shadow: 0 0 5px white;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+                opacity: 0;
+            }
+        }
+        /* Stile Sole e Luna */
+        #moon, #sun {
+            position: absolute;
+            font-size: 5rem;
+            cursor: pointer;
+            z-index: 1; /* Sotto il terreno */
+            transition: transform 3s ease-in-out;
+        }
+        #moon {
+            top: 5%;
+            right: 15%;
+            transform: translateY(150vh); /* Parte fuori schermo di default */
+        }
+        #sun {
+            top: 5%;
+            left: 15%;
+            transform: translateY(0); /* Parte visibile di default */
+            text-shadow: 0 0 15px #fde047;
+        }
+        body.night #moon {
+            transform: translateY(0); /* Sale */
+        }
+        body.night #sun {
+            transform: translateY(150vh); /* Scende */
+        }
+
+        /* Stile Desktop */
+        .desktop-ground {
+            position: absolute;
+            bottom: 0;
             left: 0;
-            z-index: 1;
+            width: 100%;
+            height: 20%;
+            background: linear-gradient(to top, #e0e0e0, #ffffff);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+            z-index: 2; /* Sopra sole/luna */
+        }
+        .building-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+            width: 25%; /* 4 per view */
+        }
+        .building-visual {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: filter 0.3s ease;
+        }
+        /* Effetti hover per le case in modalità giorno/notte */
+        body:not(.night) .building-visual:hover {
+            filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.5));
+        }
+        body.night .building-visual:hover {
+            filter: drop-shadow(0 0 15px rgba(255, 255, 224, 0.7));
+        }
+        .building-base {
+            position: relative;
+            width: 130px;
+            height: 120px;
+            border-radius: 8px;
+            box-shadow:
+                inset 0 0 15px rgba(0,0,0,0.4),
+                0 15px 25px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border: 2px solid rgba(0,0,0,0.2);
+        }
+        .roof {
+            width: 160px;
+            height: 60px;
+            background: linear-gradient(to bottom, #c84040, #a52a2a);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            position: relative;
+            top: 2px;
+            z-index: 10;
+        }
+        .roof::before { /* Neve sul tetto */
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -10px;
+            right: -10px;
+            height: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.2);
+        }
+        .chimney {
+            position: absolute;
+            width: 25px;
+            height: 40px;
+            background: #b22222;
+            background-image:
+                linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px);
+            background-size: 8px 8px;
+            top: -25px;
+            right: 30px;
+            z-index: 11;
+            border-top: 5px solid white;
+            border-radius: 2px 2px 0 0;
+        }
+        .building-container.is-clicked .building-visual {
+            filter: drop-shadow(0 0 25px #fff700);
+        }
+        .building-label {
+            margin-top: 10px;
+            background: rgba(40, 20, 10, 0.7);
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: #f0e68c;
+            font-size: 1rem;
+            border: 2px solid #a0522d;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            white-space: nowrap;
+        }
+
+        /* Texture e colori case */
+        #stables .building-base { background-color: #deb887; background-image: repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(0,0,0,0.2) 20px, rgba(0,0,0,0.2) 22px); }
+        #news .building-base { background-color: #d2691e; }
+        #snake-game .building-base { background-color: #2e8b57; }
+        #gift-game .building-base { background-color: #8b4513; background-image: url('https://www.transparenttextures.com/patterns/wood-pattern.png'); }
+        #memory-game .building-base { background-color: #4682b4; }
+        #whac-game .building-base { background-color: #20c997; }
+        #primo-game .building-base { background-color: #ff8c00; }
+        #post-office .building-base { background-color: #b22222; background-image: url('https://www.transparenttextures.com/patterns/brick-wall-dark.png'); }
+        #simon-game .building-base { background-color: #6a0dad; }
+        #sorter-game .building-base { background-color: #ff69b4; }
+        #quiz-game .building-base { background-color: #9370DB; }
+        #g2048-game .building-base { background-color: #333; }
+
+        /* Stile Modali (comune) */
+        .modal-backdrop {
+            background: rgba(0,0,0,0.0);
+            backdrop-filter: blur(0px);
+            transition: background-color 0.3s ease, backdrop-filter 0.3s ease;
+        }
+        .modal-backdrop.active {
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: #f5f5dc;
+            border: 10px solid #8b4513;
+            box-shadow: 0 0 0 5px #a0522d, 0 15px 50px black;
+            border-radius: 15px;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .modal-backdrop.active .modal-content {
+            transform: scale(1);
+            opacity: 1;
         }
         .skeu-button {
             padding: 10px 20px;
@@ -44,835 +251,640 @@
             border-bottom-width: 2px;
             filter: brightness(0.9);
         }
-        .btn-red { background-color: #c84040; }
         .btn-green { background-color: #228b22; }
+        .btn-blue { background-color: #4682b4; }
+        .btn-red { background-color: #d2691e; }
+        .btn-brown { background-color: #a0522d; }
+        .btn-orange { background-color: #ff8c00; }
+        .btn-teal { background-color: #20c997; }
+        .btn-yellow-bright { background-color: #ffc107; }
         .btn-gray { background-color: #6c757d; }
+        .btn-purple { background-color: #6a0dad; }
+        .btn-pink { background-color: #ff69b4; }
+        .btn-cyan { background-color: #00ced1; }
+        .btn-dark { background-color: #333; }
+        .btn-medium-purple { background-color: #9370DB; }
 
-        .info-panel-new {
-            background: rgba(165, 42, 42, 0.8); /* Brownish-red from homepage */
-            border: 4px solid #f0e68c; /* Khaki-yellow border */
-            border-radius: 12px;
-            padding: 4px 8px; /* Reduced padding */
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            color: #fff;
-            text-shadow: 1px 1px 2px #000;
+        .game-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.6); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 8px; }
+
+        /* Stile Giochi */
+        #snake-game-container, #gift-game-container { width: 100%; max-width: 500px; margin: auto; position: relative; }
+        #snake-canvas { display: block; width: 100%; height: auto; background-color: #8fbc8f; border-radius: 8px; border: 4px solid #654321; }
+        .snake-game-hud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; color: white; font-size: 1.5rem; font-weight: bold; text-shadow: 2px 2px 4px black; pointer-events: none; }
+        #gift-game-canvas { display: block; width: 100%; height: auto; background-color: #000; background-image: url('https://www.transparenttextures.com/patterns/stardust.png'); border-radius: 8px; border: 4px solid #654321; }
+        .gift-game-hud { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; color: white; font-size: 1.5rem; font-weight: bold; text-shadow: 2px 2px 4px black; pointer-events: none; }
+        #memory-game-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 400px; margin: 20px auto; }
+        .memory-card { width: 100%; aspect-ratio: 1 / 1; background-color: #4682b4; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; transform-style: preserve-3d; transition: transform 0.5s; border: 2px solid white; box-shadow: 2px 2px 5px rgba(0,0,0,0.3); }
+        .memory-card .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+        .memory-card .card-front { background: linear-gradient(135deg, #00008b, #4169e1); }
+        .memory-card .card-back { background: #f0e68c; color: black; transform: rotateY(180deg); }
+        .memory-card.is-flipped { transform: rotateY(180deg); }
+        .memory-card.is-matched { transform: rotateY(180deg); background-color: #90ee90; opacity: 0.7; }
+        #whac-game-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; max-width: 400px; margin: 20px auto; }
+        .whac-hole { width: 100%; aspect-ratio: 1 / 1; background-image: url('https://www.transparenttextures.com/patterns/dark-denim-3.png'); background-color: #a0522d; border-radius: 50%; border: 5px solid #654321; box-shadow: inset 0 0 10px black; position: relative; cursor: pointer; overflow: hidden; }
+        .whac-grinch { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) translateY(110%); font-size: 3rem; transition: transform 0.2s ease-out; pointer-events: none; }
+        .whac-grinch.up { transform: translateX(-50%) translateY(0%); }
+
+        /* Stile Gioco PRIMO */
+        .pg-game-board { display: grid; grid-template-rows: auto 1fr auto; gap: 1rem; height: 70vh; max-height: 600px; width: 100%; position: relative; }
+        .pg-hand { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; min-height: 100px; padding: 5px; transition: box-shadow 0.3s; }
+        .pg-hand.active-player { box-shadow: 0 0 20px 5px #fff700; border-radius: 10px; }
+        .pg-card { width: 60px; height: 90px; border-radius: 6px; border: 2px solid white; box-shadow: 2px 2px 5px rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold; color: white; text-shadow: 1px 1px 2px black; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; position: relative; margin: 0 -12px; }
+        .pg-hand.player-hand .pg-card:hover { transform: translateY(-15px) scale(1.05); z-index: 10; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); }
+        .pg-card-back { background: linear-gradient(135deg, #00008b, #4169e1); }
+        .pg-card-back::after { content: '❄️'; font-size: 2.5rem; }
+        .pg-card.red { background-color: #c82333; }
+        .pg-card.green { background-color: #218838; }
+        .pg-card.blue { background-color: #0069d9; }
+        .pg-card.yellow { background-color: #e0a800; color: black; text-shadow: none; }
+        .pg-card.wild { background: linear-gradient(45deg, red, yellow, green, blue); }
+        .pg-card .card-value-sm { font-size: 0.8rem; position: absolute; top: 4px; left: 6px; }
+        .pg-play-area { display: flex; justify-content: center; align-items: center; gap: 2rem; }
+        .pg-game-status { text-align: center; font-size: 1.2rem; font-weight: bold; min-height: 30px; }
+        #pg-color-picker { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.8); z-index: 100; }
+        #pg-color-picker > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .pg-color-box { width: 80px; height: 80px; border-radius: 50%; cursor: pointer; border: 4px solid white; }
+        .pg-flying-card { position: absolute; z-index: 200; transition: all 0.5s ease-in-out; }
+
+        /* Simon Game */
+        #simon-game-container { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 300px; height: 300px; margin: 20px auto; }
+        .simon-light { width: 100%; height: 100%; border-radius: 20px; cursor: pointer; transition: filter 0.1s; border: 5px solid rgba(0,0,0,0.2); }
+        .simon-light.active { filter: brightness(2) drop-shadow(0 0 15px white); }
+        #simon-light-green { background-color: #28a745; }
+        #simon-light-red { background-color: #dc3545; }
+        #simon-light-yellow { background-color: #ffc107; }
+        #simon-light-blue { background-color: #007bff; }
+
+        /* Sorter Game */
+        #sorter-game-container { display: flex; justify-content: space-between; align-items: stretch; height: 400px; }
+        #sorter-source { width: 30%; border: 3px dashed #654321; border-radius: 10px; padding: 10px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px; background-color: #fdf5e6; }
+        #sorter-targets { width: 65%; display: flex; flex-direction: column; gap: 10px; }
+        .sorter-box { flex-grow: 1; border: 3px solid #654321; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 3rem; transition: background-color 0.2s; }
+        .sorter-ornament { font-size: 2.5rem; cursor: grab; }
+        .sorter-ornament:active { cursor: grabbing; }
+        .drag-over { background-color: #aae0a2 !important; }
+
+        /* 2048 Game */
+        #g2048-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; background-color: #bbada0; border-radius: 6px; padding: 10px; width: 100%; max-width: 400px; margin: 20px auto; aspect-ratio: 1/1; }
+        .g2048-tile { width: 100%; height: 100%; border-radius: 3px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; background-color: #cdc1b4; color: #776e65; }
+        .g2048-tile[data-value="2"] { background-color: #eee4da; }
+        .g2048-tile[data-value="4"] { background-color: #ede0c8; }
+        .g2048-tile[data-value="8"] { background-color: #f2b179; color: #f9f6f2; }
+        .g2048-tile[data-value="16"] { background-color: #f59563; color: #f9f6f2; }
+        .g2048-tile[data-value="32"] { background-color: #f67c5f; color: #f9f6f2; }
+        .g2048-tile[data-value="64"] { background-color: #f65e3b; color: #f9f6f2; }
+        .g2048-tile[data-value="128"] { background-color: #edcf72; color: #f9f6f2; }
+        .g2048-tile[data-value="256"] { background-color: #edcc61; color: #f9f6f2; }
+        .g2048-tile[data-value="512"] { background-color: #edc850; color: #f9f6f2; }
+        .g2048-tile[data-value="1024"] { background-color: #edc53f; color: #f9f6f2; }
+        .g2048-tile[data-value="2048"] { background-color: #edc22e; color: #f9f6f2; }
+
+        /* Quiz Game */
+        #quiz-question { min-height: 60px; }
+        #quiz-answers { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 1rem; }
+        .quiz-answer-btn { transition: background-color 0.2s, transform 0.2s; }
+        .quiz-answer-btn.correct { background-color: #28a745 !important; color: white; }
+        .quiz-answer-btn.wrong { background-color: #dc3545 !important; color: white; }
+        #quiz-feedback { min-height: 30px; font-size: 1.25rem; font-weight: bold; text-align: center; margin-top: 1rem; }
+        #quiz-feedback.correct { color: #28a745; }
+        #quiz-feedback.wrong { color: #dc3545; }
+
+        /* Mobile Sidebar */
+        #mobile-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 250px;
+            background: linear-gradient(to bottom, #a52a2a, #8b0000);
+            border-right: 5px solid #d4af37;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 60;
+            padding: 20px;
+            box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+        }
+        #mobile-sidebar.open {
+            transform: translateX(0);
+        }
+        #sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 59;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease-in-out;
+        }
+        #sidebar-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
         }
 
-        .info-panel-new h2, .info-panel-new h3 {
-            font-family: 'Mountains of Christmas', cursive;
-            font-size: 1em; /* Reduced font size */
-            opacity: 0.9;
-            margin-bottom: 2px;
-            color: #f0e68c;
+        /* Christmas Scrollbar */
+        .christmas-scrollbar::-webkit-scrollbar {
+            width: 12px;
         }
-        .info-panel-new .data-value, .info-panel-new #current-destination {
-            font-size: 1.1em; /* Reduced font size */
-            font-weight: bold;
+        .christmas-scrollbar::-webkit-scrollbar-track {
+            background: #a52a2a;
+            border-radius: 10px;
         }
-        #countdown {
-             font-size: 0.9em;
-             font-weight: bold;
-             color: #90ee90; /* Light green */
-             margin-top: 4px;
-        }
-        
-        .overlay-screen {
-            position: fixed; inset: 0;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            z-index: 1000; transition: opacity 0.5s ease, visibility 0.5s;
-            text-align: center; padding: 20px;
-        }
-        .overlay-screen.hidden { opacity: 0; visibility: hidden; }
-        .overlay-screen h2 {
-            font-family: 'Mountains of Christmas', cursive;
-            font-size: 3em; color: #f0e68c; text-shadow: 2px 2px 4px #000;
-            margin-bottom: 25px;
-        }
-        .time-box {
-            background: rgba(139, 69, 19, 0.5);
-            padding: 15px 20px; border-radius: 15px; text-align: center;
-            min-width: 90px; border: 2px solid #a0522d;
-        }
-        .time-box span {
-            font-size: 2.5em; font-weight: 700; display: block;
-        }
-        .time-box label {
-            font-family: 'Mountains of Christmas', cursive;
-            font-size: 1.2em; text-transform: uppercase; opacity: 0.9;
-            display: block; margin-top: 5px;
+        .christmas-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #d4af37;
+            border-radius: 10px;
+            border: 3px solid #a52a2a;
         }
 
-        .snowflake{position:absolute;top:-5%;color:#fff;font-size:1.5em;animation:fall linear infinite;opacity:0.6;text-shadow:0 0 5px rgba(255,255,255,0.5);z-index:5;}
-        @keyframes fall{to{transform:translateY(105vh);opacity:0}}
+        /* Allerta personalizzata */
+        #custom-alert { transition: opacity 0.3s, transform 0.3s; }
 
+        /* Stile Giochi Bloccati */
+        .building-visual.locked, .skeu-button.locked {
+            cursor: not-allowed;
+            position: relative;
+        }
+        .building-visual.locked::before, .skeu-button.locked::before {
+            content: '🧊';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(135, 206, 250, 0.6); /* LightSkyBlue con trasparenza */
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            backdrop-filter: blur(2px);
+            z-index: 12;
+        }
+        .skeu-button.locked {
+            opacity: 0.9; /* Mantiene il pulsante visibile sotto l'overlay */
+        }
+        .skeu-button.locked::before {
+            font-size: 2.5rem; /* Icona più piccola per i pulsanti */
+        }
     </style>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/cesium/1.133.0/Widgets/widgets.css" rel="stylesheet">
 </head>
-<body>
-    <div id="map"></div>
-    <div id="globe-container" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 2; display: none;"></div>
-    <div id="snow-container"></div>
+<body class="w-screen h-screen text-white day-bg">
 
-    <!-- Overlay Screens -->
-    <div id="loading-screen" class="overlay-screen">
-        <div>
-            <h2 id="loading-title">Sincronizzazione con il Polo Nord...</h2>
-            <!-- Using a simple loader for now -->
-            <p class="text-2xl animate-pulse">🎄...Loading...🎄</p>
-        </div>
-    </div>
-    <div id="preflight-countdown-screen" class="overlay-screen hidden">
-        <h2 id="preflight-title">Il viaggio di Babbo Natale inizia tra:</h2>
-        <div class="countdown-container flex gap-4">
-            <div class="time-box"><span id="countdown-days">0</span><label id="countdown-label-days">Giorni</label></div>
-            <div class="time-box"><span id="countdown-hours">00</span><label id="countdown-label-hours">Ore</label></div>
-            <div class="time-box"><span id="countdown-minutes">00</span><label id="countdown-label-minutes">Minuti</label></div>
-            <div class="time-box"><span id="countdown-seconds">00</span><label id="countdown-label-seconds">Secondi</label></div>
+    <audio id="background-music" src="https://santaclaustracker.net/sounds/SantaClausTracker.net_Theme_(2024).mp3" loop></audio>
+    <button id="music-toggle-btn" class="fixed top-4 right-4 z-50 skeu-button btn-gray p-2 text-2xl flex items-center justify-center w-12 h-12 rounded-full">🔇</button>
+
+    <div id="loading-screen">
+        <div class="flex flex-col items-center">
+            <div class="flex space-x-6 text-6xl">
+                <span class="loader-icon">🎅</span>
+                <span class="loader-icon">🎄</span>
+                <span class="loader-icon">🎁</span>
+            </div>
+            <p class="title-font text-4xl text-yellow-200 mt-8" data-key="loadingText">The village is waking up...</p>
         </div>
     </div>
 
-    <!-- Main UI -->
-    <div id="top-info-wrapper" class="fixed top-4 left-4 right-4 z-10 flex flex-col gap-2">
-        <div class="flex flex-row gap-2">
-            <div id="destination-panel" class="info-panel-new flex-1">
-                <h2 id="destination-title">--</h2>
-                <p id="current-destination">Caricamento...</p>
-                <p id="countdown"></p>
-            </div>
-            <div id="eta-panel" class="info-panel-new hidden flex-1">
-                <h3 id="eta-title" class="text-sm">Tuo Arrivo Stimato</h3>
-                <p id="user-eta" class="data-value">--</p>
+    <div id="moon">🌙</div>
+    <div id="sun">☀️</div>
+
+    <!-- Vista Desktop (schermi grandi) -->
+    <div class="hidden lg:flex flex-col items-center justify-between w-full h-full relative pt-8">
+        <div class="text-center z-20">
+            <h1 class="title-font text-7xl font-bold text-yellow-300" style="text-shadow: 3px 3px 6px #000;">Santa Claus Tracker</h1>
+            <p class="text-lg text-yellow-200 title-font mt-1">by Royal Realm</p>
+            <div id="countdown-desktop" class="mt-4 bg-red-900 bg-opacity-80 p-4 rounded-lg border-4 border-yellow-400 shadow-lg min-h-[150px] flex flex-col justify-center text-white">
+                <h2 id="countdown-title-desktop" class="title-font text-4xl text-white" data-key="countdownTitle"></h2>
+                <div id="timer-desktop" class="text-3xl font-bold text-yellow-300 mt-2"></div>
+                <button id="tracker-btn-desktop" onclick="openTrackerModal()" class="hidden skeu-button btn-green mx-auto mt-2" data-key="goToTracker">Go to Tracker 🚀</button>
+                <div class="mt-3 pt-2 border-t-2 border-yellow-500 border-opacity-50 flex justify-center gap-4">
+                    <a href="javascript:void(0)" onclick="openModal('faqModal')" class="text-xs text-yellow-200 hover:underline" data-key="faqLabel">FAQ</a>
+                    <a href="javascript:void(0)" onclick="openModal('privacyModal')" class="text-xs text-yellow-200 hover:underline" data-key="privacyPolicy">Privacy Policy</a>
+                    <a href="javascript:void(0)" onclick="openModal('termsModal')" class="text-xs text-yellow-200 hover:underline" data-key="termsOfService">Terms of Service</a>
+                    <a href="javascript:void(0)" onclick="openModal('contactModal')" class="text-xs text-yellow-200 hover:underline" data-key="contact">Contact</a>
+                    <a href="javascript:void(0)" onclick="openModal('checkReplyModal')" class="text-xs text-yellow-200 hover:underline" data-key="checkReplyLabel">Check Reply</a>
+                </div>
             </div>
         </div>
-        <div id="stats-container" class="grid grid-cols-2 gap-2">
-            <div id="presents-panel" class="info-panel-new">
-                <h3 id="presents-title">Regali Consegnati</h3>
-                <p id="presents-delivered" class="data-value">0</p>
-            </div>
-            <div id="status-panel" class="info-panel-new">
-                <h3 id="status-title">Stato Corrente</h3>
-                <p id="santa-status-display" class="data-value">Offline</p>
+        <div class="desktop-ground"></div>
+        <div class="relative z-10 w-full max-w-screen-2xl mx-auto flex items-end justify-center px-4 mb-8">
+            <div class="relative w-full">
+                <div id="carousel-container" class="w-full overflow-hidden">
+                    <div id="carousel-track" class="flex transition-transform duration-700 ease-in-out">
+                        <!-- Pagina 1 -->
+                        <div class="flex w-full flex-shrink-0">
+                            <div id="stables" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('stablesModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🦌</span></div>
+                                </div><h3 class="title-font building-label" data-key="stablesLabel">Stables</h3>
+                            </div>
+                            <div id="news" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('newsModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney" style="right: auto; left: 30px;"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">📰</span></div>
+                                </div><h3 class="title-font building-label" data-key="newsLabel">News</h3>
+                            </div>
+                           <div id="post-office" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('postOfficeModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney" style="right: auto; left: 30px;"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">💌</span></div>
+                                </div><h3 class="title-font building-label" data-key="postOfficeLabel">Post Office</h3>
+                            </div>
+                             <div id="snake-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('snakeGameModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🐍</span></div>
+                                </div><h3 class="title-font building-label" data-key="snakeLabel">Snake</h3>
+                            </div>
+                        </div>
+                        <!-- Pagina 2 -->
+                        <div class="flex w-full flex-shrink-0">
+                             <div id="gift-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('giftGameModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney" style="right: auto; left: 30px;"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🎁</span></div>
+                                </div><h3 class="title-font building-label" data-key="giftsLabel">Gifts</h3>
+                            </div>
+                            <div id="memory-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('memoryGameModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🤔</span></div>
+                                </div><h3 class="title-font building-label" data-key="memoryLabel">Memory</h3>
+                            </div>
+                            <div id="whac-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('whacGameModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney" style="right: auto; left: 30px;"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">👹</span></div>
+                                </div><h3 class="title-font building-label" data-key="whacLabel">Whac-a-Grinch</h3>
+                            </div>
+                            <div id="primo-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('primoGameModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🃏</span></div>
+                                </div><h3 class="title-font building-label" data-key="primoLabel">FIRST</h3>
+                            </div>
+                        </div>
+                        <!-- Pagina 3 -->
+                        <div class="flex w-full flex-shrink-0">
+                            <div id="simon-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('simonGameModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">💡</span></div>
+                                </div><h3 class="title-font building-label" data-key="simonLabel">Lights</h3>
+                            </div>
+                            <div id="sorter-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('sorterGameModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney" style="right: auto; left: 30px;"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">✨</span></div>
+                                </div><h3 class="title-font building-label" data-key="sorterLabel">Sorter</h3>
+                            </div>
+                            <div id="quiz-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('quizGameModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">❓</span></div>
+                                </div><h3 class="title-font building-label" data-key="quizLabel">Quiz</h3>
+                            </div>
+                            <div id="g2048-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('g2048GameModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney" style="right: auto; left: 30px;"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🔢</span></div>
+                                </div><h3 class="title-font building-label" data-key="g2048Label">2048</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button id="prev-btn" class="absolute top-1/2 left-[-10px] transform -translate-y-1/2 bg-gray-900 bg-opacity-50 hover:bg-opacity-75 p-2 rounded-full shadow-xl ring-2 ring-white/20 transition-all duration-300 disabled:opacity-0 disabled:cursor-not-allowed z-10">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
+                </button>
+                <button id="next-btn" class="absolute top-1/2 right-[-10px] transform -translate-y-1/2 bg-gray-900 bg-opacity-50 hover:bg-opacity-75 p-2 rounded-full shadow-xl ring-2 ring-white/20 transition-all duration-300 disabled:opacity-0 disabled:cursor-not-allowed z-10">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                </button>
             </div>
         </div>
     </div>
 
-    <div id="bottom-nav-wrapper" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20">
-        <div class="controls-container flex gap-3 p-2 bg-black bg-opacity-30 rounded-full">
-            <button id="toggle-3d-button" class="skeu-button btn-gray flex items-center justify-center w-14 h-14 rounded-full text-2xl" title="Modalità 3D">3D</button>
-            <button id="toggle-follow-button" class="skeu-button btn-green flex items-center justify-center w-14 h-14 rounded-full text-2xl" title="Disattiva Segui Babbo Natale">🛰️</button>
-            <button id="temperature-button" class="skeu-button btn-gray flex items-center justify-center w-14 h-14 rounded-full" title="Temperatura">
-                <p id="santa-temperature" class="text-lg font-bold">--°C</p>
-            </button>
-            <button id="music-toggle-btn" class="skeu-button btn-gray flex items-center justify-center w-14 h-14 rounded-full text-2xl">🔇</button>
+    <!-- Vista Mobile e Tablet -->
+    <div id="sidebar-overlay" class="lg:hidden"></div>
+    <aside id="mobile-sidebar" class="lg:hidden">
+        <h2 class="title-font text-3xl text-yellow-200 mb-6">Menu</h2>
+        <nav class="flex flex-col gap-4">
+            <a href="javascript:void(0)" onclick="openModal('faqModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="faqLabel">FAQ</a>
+            <a href="javascript:void(0)" onclick="openModal('privacyModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="privacyPolicy">Privacy Policy</a>
+            <a href="javascript:void(0)" onclick="openModal('termsModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="termsOfService">Terms of Service</a>
+            <a href="javascript:void(0)" onclick="openModal('contactModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="contact">Contact</a>
+            <a href="javascript:void(0)" onclick="openModal('checkReplyModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="checkReplyLabel">Check Reply</a>
+        </nav>
+    </aside>
+
+    <div class="flex lg:hidden flex-col w-full h-full relative">
+        <button id="sidebar-toggle" class="fixed top-4 left-4 z-50 skeu-button btn-red p-2 text-2xl flex items-center justify-center w-12 h-12 rounded-full">❄️</button>
+        <header class="pt-6 pb-4 text-center z-20 flex-shrink-0">
+            <h1 class="title-font text-4xl md:text-5xl font-bold text-yellow-300" style="text-shadow: 2px 2px 4px #000;">Santa Claus Tracker</h1>
+            <p class="text-md md:text-lg text-yellow-200 title-font">by Royal Realm</p>
+            <div id="countdown-mobile" class="mt-3 bg-red-900 bg-opacity-80 p-2 md:p-3 mx-4 rounded-lg border-2 border-yellow-400 shadow-lg text-white">
+                <h2 id="countdown-title-mobile" class="title-font text-xl md:text-2xl text-white" data-key="countdownTitle"></h2>
+                <div id="timer-mobile" class="text-lg md:text-xl font-bold text-yellow-300"></div>
+                 <button id="tracker-btn-mobile" onclick="openTrackerModal()" class="hidden skeu-button btn-green mx-auto mt-1 text-sm md:text-base" data-key="goToTracker">Go to Tracker 🚀</button>
+            </div>
+        </header>
+        <main class="flex-grow bg-white rounded-t-2xl z-10 p-4 flex flex-col overflow-hidden">
+            <div class="flex-grow overflow-y-auto pr-2 christmas-scrollbar">
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                     <button onclick="openModal('stablesModal')" class="skeu-button btn-brown w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🦌</span><span class="text-sm font-semibold" data-key="stablesLabel">Stables</span></button>
+                     <button onclick="openModal('newsModal')" class="skeu-button btn-red w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">📰</span><span class="text-sm font-semibold" data-key="newsLabel">News</span></button>
+                     <button onclick="openModal('postOfficeModal')" class="skeu-button btn-blue w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">💌</span><span class="text-sm font-semibold" data-key="postOfficeLabel">Post Office</span></button>
+                     <button onclick="openModal('snakeGameModal')" class="skeu-button btn-green w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🐍</span><span class="text-sm font-semibold" data-key="snakeLabel">Snake</span></button>
+                     <button onclick="openModal('giftGameModal')" class="skeu-button btn-brown w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🎁</span><span class="text-sm font-semibold" data-key="giftsLabel">Gifts</span></button>
+                     <button onclick="openModal('memoryGameModal')" class="skeu-button btn-blue w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🤔</span><span class="text-sm font-semibold" data-key="memoryLabel">Memory</span></button>
+                     <button onclick="openModal('whacGameModal')" class="skeu-button btn-teal w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">👹</span><span class="text-sm font-semibold" data-key="whacLabel">Whac-a-Grinch</span></button>
+                     <button onclick="openModal('primoGameModal')" class="skeu-button btn-orange w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🃏</span><span class="text-sm font-semibold" data-key="primoLabel">FIRST</span></button>
+                     <button onclick="openModal('simonGameModal')" class="skeu-button btn-purple w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">💡</span><span class="text-sm font-semibold" data-key="simonLabel">Lights</span></button>
+                     <button onclick="openModal('sorterGameModal')" class="skeu-button btn-pink w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">✨</span><span class="text-sm font-semibold" data-key="sorterLabel">Sorter</span></button>
+                     <button onclick="openModal('quizGameModal')" class="skeu-button btn-medium-purple w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">❓</span><span class="text-sm font-semibold" data-key="quizLabel">Quiz</span></button>
+                     <button onclick="openModal('g2048GameModal')" class="skeu-button btn-dark w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🔢</span><span class="text-sm font-semibold" data-key="g2048Label">2048</span></button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modali -->
+    <div id="snakeGameModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-2xl">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-green-900" data-key="snakeGameTitle">Christmas Snake</h2>
+            <div id="snake-game-container">
+                <canvas id="snake-canvas"></canvas>
+                <div class="snake-game-hud"><div id="snake-score" data-key="score">Score: 0</div></div>
+                <div id="snake-start-screen" class="game-overlay"><p class="text-xl mb-4 p-2" data-key="snakeInstructions">Eat the apples 🍎 to grow!</p><button id="start-snake-btn" class="skeu-button btn-green" data-key="startGame">Start Game</button></div>
+                <div id="snake-over-screen" class="game-overlay hidden"><h3 class="text-3xl font-bold" data-key="gameOver">Game Over!</h3><p class="text-xl mt-2"><span data-key="finalScore">Final Score</span>: <span id="snake-final-score">0</span></p><button id="restart-snake-btn" class="skeu-button btn-green mt-4" data-key="playAgain">Play Again</button></div>
+            </div>
+            <div class="flex justify-end mt-4"><button onclick="closeModal('snakeGameModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
         </div>
     </div>
 
-    <audio id="background-music" autoplay loop>
-        <source src="https://santaclaustracker.net/sounds/SantaClausTracker.net_Theme_(2024).mp3" type="audio/mpeg">
-    </audio>
-
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cesium/1.133.0/Cesium.js"></script>
-    <script>
-
-        // Initialize the 2D map
-        const map = L.map('map', {
-            center: [90, 0], // Centered on the North Pole
-            zoom: 5, // Increased zoom
-            dragging: false, // Will be controlled by script
-            zoomControl: false,
-            attributionControl: false,
-            worldCopyJump: true
-        });
-
-        // Add a satellite tile layer
-        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
-        }).addTo(map);
-
-        // --- CesiumJS Setup ---
-        let viewer;
-        let sleighEntity;
-        let is3DMode = false; // To track the current mode
-        let cesiumInitialized = false; // To track if 3D has been initialized
-        const globeContainer = document.getElementById('globe-container');
-
-        function initCesium() {
-            if (cesiumInitialized) return;
-
-            viewer = new Cesium.Viewer('globe-container', {
-                animation: false,
-                baseLayerPicker: false,
-                fullscreenButton: false,
-                geocoder: false,
-                homeButton: false,
-                infoBox: false,
-                sceneModePicker: false,
-                selectionIndicator: false,
-                timeline: false,
-                navigationHelpButton: false
-                //imageryProvider: Cesium.createWorldImagery(),
-                //terrainProvider: Cesium.createWorldTerrain()
-            });
-
-            viewer.scene.globe.enableLighting = true;
-
-
-            createSleigh();
-
-            // Add markers for any stops that were already visited
-            if (santaData?.destinations) {
-                const now = Date.now();
-                santaData.destinations.forEach(dest => {
-                    if (getTimestamp(dest.arrival) <= now) {
-                        addVisitedMarker3D(dest.location.lat, dest.unwrappedLng, dest.city);
-                    }
-                });
-            }
-
-            cesiumInitialized = true;
-        }
-        
-        // 3D Sleigh model "ropdolfo the reindeer and santa's sleigh" by aayala2606
-        // is licensed under Creative Commons Attribution
-        // http://creativecommons.org/licenses/by/4.0/
-        // Source: https://sketchfab.com/3d-models/ropdolfo-the-reindeer-and-santas-sleigh-1b3a4a2ebb694640a9a33e7aef189214
-        function createSleigh() {
-            const modelUri = '../assets/scene.gltf';
-            sleighEntity = viewer.entities.add({
-                name: 'Sleigh',
-                position: Cesium.Cartesian3.fromDegrees(0, 90, 500000), // Start at North Pole, high altitude
-                model: {
-                    uri: modelUri,
-                    minimumPixelSize: 128,
-                    scale: 1.0
-                }
-            });
-        }
-
-        function addVisitedMarker3D(lat, lon, name) {
-            if (visitedLocations3D.has(name)) return;
-            viewer.entities.add({
-                name: name,
-                position: Cesium.Cartesian3.fromDegrees(lon, lat),
-                point: {
-                    pixelSize: 8,
-                    color: Cesium.Color.GOLD,
-                    outlineColor: Cesium.Color.BLACK,
-                    outlineWidth: 1
-                },
-                label: {
-                    text: name,
-                    font: '12pt Mountains of Christmas',
-                    style: Cesium.LabelStyle.FILL_AND_OUTLINE,
-                    outlineWidth: 2,
-                    verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
-                    pixelOffset: new Cesium.Cartesian2(0, -9)
-                }
-            });
-            visitedLocations3D.add(name);
-        }
-
-        // --- Global Variables & State ---
-        let santaMarker;
-        let followSanta = true;
-        let userLocation = null;
-        let santaData = null;
-        let currentIndex = 0;
-        let loadingScreenHidden = false;
-        let lastStopName = '', lastStopChangeTime = 0;
-        let lastWeatherFetchLocation = '';
-        let userEtaMinutes = Infinity;
-        const visitedLocations = new Set(); // For 2D markers
-        const visitedLocations3D = new Set(); // For 3D markers
-
-        // --- DOM Elements ---
-        const toggle3DButton = document.getElementById('toggle-3d-button');
-        const toggleFollowButton = document.getElementById('toggle-follow-button');
-        const presentsDeliveredElement = document.getElementById('presents-delivered');
-        const currentDestinationElement = document.getElementById('current-destination');
-        const countdownElement = document.getElementById('countdown');
-        const destinationTitleElement = document.getElementById('destination-title');
-        const santaStatusDisplayElement = document.getElementById('santa-status-display');
-        const santaTemperatureElement = document.getElementById('santa-temperature');
-        const loadingScreen = document.getElementById('loading-screen');
-        const preflightCountdownScreen = document.getElementById('preflight-countdown-screen');
-        const mapContainer = document.getElementById('map');
-
-        // --- Translations (simplified for tracker) ---
-        const userLang = navigator.language || navigator.userLanguage;
-        const lang = userLang.startsWith('it') ? 'it' : 'en';
-        const translations = {
-            en: {
-                travelingTo: "Traveling To", currentStop: "Current Stop", departsIn: "Departs in {time}",
-                arrivesIn: "Arrives in {time}", missionAccomplished: "Mission Accomplished!", lastStop: "Last Stop",
-                offline: "Offline", loading: "Loading...", now: "Now!", presentsDelivered: "Presents Delivered",
-                currentStatus: "Current Status", toggleFollowOn: "Disable Santa Follow", toggleFollowOff: "Enable Santa Follow",
-                back: "Back", temperature: "Temperature", syncing: "Synchronizing with North Pole...",
-                trackingBegins: "Santa Tracking Begins In:", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
-                connectionError: "Connection Error", mode3d: "3D Mode", mode2d: "2D Mode",
-                distanceFromYou: "Distance from you",
-                distanceTraveled: "Distance Traveled",
-                distanceFormat: "{dist} km"
-            },
-            it: {
-                travelingTo: "In Viaggio Verso", currentStop: "Fermata Attuale", departsIn: "Partenza tra {time}",
-                arrivesIn: "Arrivo tra {time}", missionAccomplished: "Missione Compiuta!", lastStop: "Ultima Fermata",
-                offline: "Offline", loading: "Caricamento...", now: "Ora!", presentsDelivered: "Regali Consegnati",
-                currentStatus: "Stato Corrente", toggleFollowOn: "Disattiva Segui Babbo Natale", toggleFollowOff: "Attiva Segui Babbo Natale",
-                back: "Indietro", temperature: "Temperatura", syncing: "Sincronizzazione con il Polo Nord...",
-                trackingBegins: "Il monitoraggio di Babbo Natale inizia tra:", days: "Giorni", hours: "Ore", minutes: "Minuti", seconds: "Secondi",
-                connectionError: "Errore di connessione", mode3d: "Modalità 3D", mode2d: "Modalità 2D",
-                distanceFromYou: "Distanza da te",
-                distanceTraveled: "Distanza Percorsa",
-                distanceFormat: "{dist} km"
-            }
-        };
-        function t(key) { return translations[lang][key] || translations['en'][key]; }
-
-        function haversineDistance(coords1, coords2) {
-            function toRad(x) { return x * Math.PI / 180; }
-            const R = 6371; // km
-            const dLat = toRad(coords2.lat - coords1.lat);
-            const dLon = toRad(coords2.lng - coords1.lng);
-            const lat1 = toRad(coords1.lat);
-            const lat2 = toRad(coords2.lat);
-            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-                      Math.sin(dLon / 2) * Math.sin(dLon / 2) * Math.cos(lat1) * Math.cos(lat2); 
-            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)); 
-            return R * c;
-        }
-
-        function calculateTotalDistanceTraveled(now, dest, currentIndex) {
-            if (!dest || dest.length === 0) return 0;
-            
-            let totalDistance = 0;
-            const northPole = { lat: 90, lng: 0 };
-            
-            const firstStop = dest[0];
-            const journeyStart = cetDeadline;
-            const arrivalTimeFirst = getTimestamp(firstStop.arrival);
-
-            if (now < journeyStart) return 0; // Not started yet
-
-            if (now < arrivalTimeFirst) {
-                const flightProgress = (now - journeyStart) / (arrivalTimeFirst - journeyStart);
-                return haversineDistance(northPole, {lat: firstStop.location.lat, lng: firstStop.unwrappedLng}) * flightProgress;
-            }
-            
-            totalDistance += haversineDistance(northPole, {lat: firstStop.location.lat, lng: firstStop.unwrappedLng});
-
-            for (let i = 0; i < currentIndex - 1; i++) {
-                const start = dest[i];
-                const end = dest[i+1];
-                totalDistance += haversineDistance({lat: start.location.lat, lng: start.unwrappedLng}, {lat: end.location.lat, lng: end.unwrappedLng});
-            }
-            
-            const current = dest[currentIndex];
-            if (current) {
-                const departureTimeCurrent = getTimestamp(current.departure);
-                const next = dest[currentIndex + 1];
-                if (now > departureTimeCurrent && next) {
-                    const arrivalTimeNext = getTimestamp(next.arrival);
-                    const flightProgress = (now - departureTimeCurrent) / (arrivalTimeNext - departureTimeCurrent);
-                    totalDistance += haversineDistance({lat: current.location.lat, lng: current.unwrappedLng}, {lat: next.location.lat, lng: next.unwrappedLng}) * flightProgress;
-                }
-            }
-            
-            return totalDistance;
-        }
-
-        // --- Santa Status Data (from old tracker) ---
-        const santaStatusData_en = {"states":[{"status":"Offline","timestamp":1735689600000},{"status":"Checking toys","timestamp":1766217600000},{"status":"Checking list","timestamp":1766242800000},{"status":"Sleeping","timestamp":1766268000000},{"status":"Preparing gifts","timestamp":1766304000000},{"status":"Updating log","timestamp":1766329200000},{"status":"Sleeping","timestamp":1766354400000},{"status":"Inspecting sleigh","timestamp":1766390400000},{"status":"Organizing reindeer","timestamp":1766415600000},{"status":"Sleeping","timestamp":1766440800000},{"status":"Final preparations","timestamp":1766476800000},{"status":"Verifying routes","timestamp":1766502000000},{"status":"Sleeping","timestamp":1766523600000},{"status":"Waking up","timestamp":1766559600000},{"status":"Hot chocolate","timestamp":1766559900000},{"status":"Final list check","timestamp":1766560080000},{"status":"Flight plan","timestamp":1766560260000},{"status":"Supervising packages","timestamp":1766560560000},{"status":"Reindeer inspection","timestamp":1766560860000},{"status":"Visiting stables","timestamp":1766561160000},{"status":"Weather check","timestamp":1766561460000},{"status":"Safety briefing","timestamp":1766561760000},{"status":"Test run","timestamp":1766562060000},{"status":"Cargo check","timestamp":1766562360000},{"status":"Encouraging reindeer","timestamp":1766562660000},{"status":"Delivery schedule","timestamp":1766562960000},{"status":"Polishing sleigh","timestamp":1766563260000},{"status":"Brief rest","timestamp":1766563560000},{"status":"Festive meal","timestamp":1766563860000},{"status":"Reading letters","timestamp":1766564160000},{"status":"Preparing suit","timestamp":1766564460000},{"status":"Checking sack","timestamp":1766564760000},{"status":"Delivery strategies","timestamp":1766565060000},{"status":"Adjusting harnesses","timestamp":1766565360000},{"status":"Listening to carols","timestamp":1766565660000},{"status":"Planning alt. routes","timestamp":1766565960000},{"status":"GPS check","timestamp":1766566260000},{"status":"Final check","timestamp":1766566560000},{"status":"Triple checking list","timestamp":1766566860000},{"status":"Magic dust inspection","timestamp":1766567160000},{"status":"Status updates","timestamp":1766567460000},{"status":"Traffic update","timestamp":1766567760000},{"status":"Magic watch test","timestamp":1766568060000},{"status":"Practicing 'Ho Ho Ho!'","timestamp":1766568360000},{"status":"Letter from Mrs. Claus","timestamp":1766568960000},{"status":"Positioning sleigh","timestamp":1766571360000},{"status":"Boarding sleigh","timestamp":1766573400000},{"status":"On The Move","timestamp":1766574000000},{"status":"Offline","timestamp":1766658060000}]};
-        const santaStatusData_it = {"states":[{"status":"Offline","timestamp":1735689600000},{"status":"Controllo giocattoli","timestamp":1766217600000},{"status":"Controllo lista","timestamp":1766242800000},{"status":"Dormendo","timestamp":1766268000000},{"status":"Prepara i regali","timestamp":1766304000000},{"status":"Aggiorna registro","timestamp":1766329200000},{"status":"Dormendo","timestamp":1766354400000},{"status":"Ispeziona la slitta","timestamp":1766390400000},{"status":"Organizza le renne","timestamp":1766415600000},{"status":"Dormendo","timestamp":1766440800000},{"status":"Ultimi preparativi","timestamp":1766476800000},{"status":"Verifica percorsi","timestamp":1766502000000},{"status":"Dormendo","timestamp":1766523600000},{"status":"Sveglia","timestamp":1766559600000},{"status":"Cioccolata calda","timestamp":1766559900000},{"status":"Ultimo controllo lista","timestamp":1766560080000},{"status":"Piano di volo","timestamp":1766560260000},{"status":"Supervisione pacchi","timestamp":1766560560000},{"status":"Ispezione renne","timestamp":1766560860000},{"status":"Visita alle stalle","timestamp":1766561160000},{"status":"Controllo meteo","timestamp":1766561460000},{"status":"Briefing sicurezza","timestamp":1766561760000},{"status":"Corsa di prova","timestamp":1766562060000},{"status":"Controllo carico","timestamp":1766562360000},{"status":"Incoraggiamento renne","timestamp":1766562660000},{"status":"Programma consegna","timestamp":1766562960000},{"status":"Lucida la slitta","timestamp":1766563260000},{"status":"Breve riposo","timestamp":1766563560000},{"status":"Pasto festivo","timestamp":1766563860000},{"status":"Legge le lettere","timestamp":1766564160000},{"status":"Prepara l'abito","timestamp":1766564460000},{"status":"Controllo sacco","timestamp":1766564760000},{"status":"Strategie consegna","timestamp":1766565060000},{"status":"Regolazione imbracature","timestamp":1766565360000},{"status":"Ascolta canti","timestamp":1766565660000},{"status":"Pianifica rotte alt.","timestamp":1766565960000},{"status":"Controllo GPS","timestamp":1766566260000},{"status":"Controllo finale","timestamp":1766566560000},{"status":"Controllo triplo lista","timestamp":1766566860000},{"status":"Ispezione polvere magica","timestamp":1766567160000},{"status":"Aggiornamenti stato","timestamp":1766567460000},{"status":"Aggiornamento traffico","timestamp":1766567760000},{"status":"Test orologio magico","timestamp":1766568060000},{"status":"Pratica 'Oh Oh Oh!'","timestamp":1766568360000},{"status":"Lettera di Mamma Natale","timestamp":1766568960000},{"status":"Posiziona la slitta","timestamp":1766571360000},{"status":"Sale sulla slitta","timestamp":1766573400000},{"status":"In Viaggio","timestamp":1766574000000},{"status":"Offline","timestamp":1766658060000}]};
-        const santaStatusData = lang === 'it' ? santaStatusData_it : santaStatusData_en;
-        const cetDeadline = new Date('2025-12-24T08:00:00+01:00').getTime();
-
-        function initMusic() {
-            const musicToggleBtn = document.getElementById('music-toggle-btn');
-            const audio = document.getElementById('background-music');
-            if (!audio || !musicToggleBtn) return;
-
-            const playPromise = audio.play();
-            if (playPromise !== undefined) {
-                playPromise.then(() => musicToggleBtn.textContent = '🔊')
-                        .catch(() => musicToggleBtn.textContent = '🔇');
-            }
-            musicToggleBtn.addEventListener('click', () => audio.paused ? audio.play() : audio.pause());
-            audio.onplay = () => musicToggleBtn.textContent = '🔊';
-            audio.onpause = () => musicToggleBtn.textContent = '🔇';
-        }
-
-        function createSantaMarker() {
-            const santaIcon = L.divIcon({
-                html: '🎅',
-                className: 'text-4xl',
-                iconSize: [40, 40],
-                iconAnchor: [20, 20]
-            });
-            santaMarker = L.marker([90, 0], { icon: santaIcon, zIndexOffset: 1000 }).addTo(map);
-        }
-        
-        function createSnowflakes() {
-            const container = document.getElementById('snow-container');
-            for (let i = 0; i < 50; i++) {
-                const flake = document.createElement('div');
-                flake.className = 'snowflake';
-                flake.textContent = '❄️';
-                flake.style.left = `${Math.random()*100}vw`;
-                flake.style.animationDuration = `${5+Math.random()*10}s`;
-                flake.style.animationDelay = `${Math.random()*10}s`;
-                flake.style.fontSize = `${0.5+Math.random()}em`;
-                container.appendChild(flake);
-            }
-        }
-
-        function getTimestamp(t) { return new Date(t).getTime(); }
-        function getTimeRemaining(t) {
-            const d = t - Date.now(); if (d <= 0) return t('now');
-            const s=Math.floor((d/1000)%60), m=Math.floor((d/1000/60)%60), h=Math.floor((d/(1000*60*60))%24);
-            return `${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
-        }
-        function updateCountdownDisplay(t) {
-            const d = t - Date.now(); if (d <= 0) return;
-            document.getElementById('countdown-days').textContent = Math.floor(d/(1000*60*60*24));
-            document.getElementById('countdown-hours').textContent = String(Math.floor((d/(1000*60*60))%24)).padStart(2,'0');
-            document.getElementById('countdown-minutes').textContent = String(Math.floor((d/1000/60)%60)).padStart(2,'0');
-            document.getElementById('countdown-seconds').textContent = String(Math.floor((d/1000)%60)).padStart(2,'0');
-        }
-        
-        function addVisitedMarker2D(lat, lon, name) {
-            if (visitedLocations.has(name)) return;
-            const giftIcon = L.divIcon({ html: '🎁', className: 'text-2xl', iconSize: [30, 30] });
-            L.marker([lat, lon], { icon: giftIcon }).addTo(map).bindTooltip(name);
-            visitedLocations.add(name);
-        }
-
-        function toggleFollow() {
-            followSanta = !followSanta;
-            toggleFollowButton.textContent = followSanta ? '🛰️' : '🕹️';
-            toggleFollowButton.title = followSanta ? t('toggleFollowOn') : t('toggleFollowOff');
-
-            // For 3D mode, the follow logic is handled within the updateSantaPosition loop
-            // by setting viewer.trackedEntity.
-            // For 2D mode, we handle it here.
-            if (!is3DMode) {
-                if (followSanta) {
-                    map.dragging.disable();
-                    if(santaMarker) {
-                       const currentLatLng = santaMarker.getLatLng();
-                       map.setView(currentLatLng, 5, { animate: true, pan: { duration: 1 } });
-                    }
-                } else {
-                    map.dragging.enable();
-                }
-            }
-        }
-
-        function toggleViewMode() {
-            is3DMode = !is3DMode;
-            
-            if (is3DMode) {
-                initCesium(); // Initialize on first click
-                
-                // Force follow mode ON
-                followSanta = true; 
-                toggleFollowButton.textContent = '🛰️'; 
-                toggleFollowButton.title = t('toggleFollowOn');
-                
-                // Explicitly set the tracked entity here
-                if (sleighEntity) {
-                    viewer.trackedEntity = sleighEntity;
-                }
-
-                mapContainer.style.display = 'none';
-                globeContainer.style.display = 'block';
-                toggle3DButton.textContent = '2D';
-                toggle3DButton.title = t('mode2d');
-            } else {
-                if (viewer) {
-                    viewer.trackedEntity = undefined; // Stop tracking when switching to 2D
-                }
-                mapContainer.style.display = 'block';
-                globeContainer.style.display = 'none';
-                toggle3DButton.textContent = '3D';
-                toggle3DButton.title = t('mode3d');
-                map.dragging.disable(); // Keep consistent with followSanta state
-                 if (!followSanta) {
-                    map.dragging.enable();
-                }
-            }
-        }
-
-        async function fetchAndUpdateTemperature(lat, lon) {
-            const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current_weather=true`;
-            try {
-                const response = await fetch(apiUrl);
-                if (!response.ok) throw new Error('Network response was not ok');
-                const data = await response.json();
-                const temp = Math.round(data.current_weather.temperature);
-                santaTemperatureElement.textContent = `${temp}°C`;
-            } catch (error) {
-                console.error("Failed to fetch weather:", error);
-                santaTemperatureElement.textContent = "--°C";
-            }
-        }
-        
-        function updateUIText() {
-            document.documentElement.lang = lang;
-            document.title = "Santa Tracker";
-            document.getElementById('loading-title').textContent = t('syncing');
-            document.getElementById('preflight-title').textContent = t('trackingBegins');
-            document.getElementById('countdown-label-days').textContent = t('days');
-            document.getElementById('countdown-label-hours').textContent = t('hours');
-            document.getElementById('countdown-label-minutes').textContent = t('minutes');
-            document.getElementById('countdown-label-seconds').textContent = t('seconds');
-            document.getElementById('presents-title').textContent = t('presentsDelivered');
-            document.getElementById('status-title').textContent = t('currentStatus');
-            currentDestinationElement.textContent = t('loading');
-            toggleFollowButton.title = t('toggleFollowOn');
-            document.getElementById('temperature-button').title = t('temperature');
-            toggle3DButton.title = t('mode3d');
-        }
-
-        function updateSantaStatus(now) {
-            if (!santaStatusData?.states) return t('offline');
-            let currentStatus = t('offline');
-            for (const state of santaStatusData.states) {
-                if (state.timestamp <= now) { currentStatus = state.status; } else { break; }
-            }
-            return currentStatus;
-        }
-
-        function initGeolocation() {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(position => {
-                    userLocation = {
-                        lat: position.coords.latitude,
-                        lng: position.coords.longitude
-                    };
-                    document.getElementById('eta-panel').classList.remove('hidden');
-                }, () => {
-                    console.error("Geolocation permission denied or failed.");
-                });
-            }
-        }
-
-        function formatEtaMessage(minutes) {
-            if (minutes <= 0) {
-                return "Babbo Natale è nella tua zona!";
-            }
-            if (minutes <= 30) {
-                return "Babbo Natale sta arrivando! Preparati!";
-            }
-            if (minutes <= 60) {
-                return `Arrivo stimato tra circa ${Math.round(minutes)} minuti`;
-            }
-            
-            const hours = Math.floor(minutes / 60);
-            const remainingMinutes = minutes % 60;
-            
-            if (remainingMinutes < 15) {
-                return `Arrivo stimato tra circa ${hours} ore`;
-            } else if (remainingMinutes < 45) {
-                return `Arrivo stimato tra circa ${hours} ore e mezza`;
-            } else {
-                return `Arrivo stimato tra circa ${hours + 1} ore`;
-            }
-        }
-
-        function updateUserETA(now, dest, userLoc) {
-            const etaPanel = document.getElementById('eta-panel');
-            const userEtaElement = document.getElementById('user-eta');
-
-            if (!userLoc || dest.length < 2) {
-                etaPanel.classList.add('hidden');
-                return;
-            }
-
-            let closestSegment = {
-                distance: Infinity,
-                etaMinutes: Infinity
-            };
-
-            const userPos = Cesium.Cartesian3.fromDegrees(userLoc.lng, userLoc.lat, 0);
-
-            for (let i = 0; i < dest.length - 1; i++) {
-                const startDest = dest[i];
-                const endDest = dest[i+1];
-
-                const startPos = Cesium.Cartesian3.fromDegrees(startDest.unwrappedLng, startDest.location.lat, 0);
-                const endPos = Cesium.Cartesian3.fromDegrees(endDest.unwrappedLng, endDest.location.lat, 0);
-
-                const ab = Cesium.Cartesian3.subtract(endPos, startPos, new Cesium.Cartesian3());
-                const ap = Cesium.Cartesian3.subtract(userPos, startPos, new Cesium.Cartesian3());
-                
-                const dot_ap_ab = Cesium.Cartesian3.dot(ap, ab);
-                const dot_ab_ab = Cesium.Cartesian3.dot(ab, ab);
-
-                let t = 0;
-                if (dot_ab_ab > 0) {
-                    t = dot_ap_ab / dot_ab_ab;
-                }
-                
-                let closestPointOnSegment;
-                if (t < 0) {
-                    closestPointOnSegment = startPos;
-                } else if (t > 1) {
-                    closestPointOnSegment = endPos;
-                } else {
-                    const scaled_ab = Cesium.Cartesian3.multiplyByScalar(ab, t, new Cesium.Cartesian3());
-                    closestPointOnSegment = Cesium.Cartesian3.add(startPos, scaled_ab, new Cesium.Cartesian3());
-                }
-
-                const distance = Cesium.Cartesian3.distance(userPos, closestPointOnSegment);
-
-                if (distance < closestSegment.distance) {
-                    const departureTime = getTimestamp(startDest.departure);
-                    const segmentDuration = getTimestamp(endDest.arrival) - departureTime;
-                    const timeToClosestPoint = Math.max(0, Math.min(1, t)) * segmentDuration;
-                    const etaTimestamp = departureTime + timeToClosestPoint;
-                    
-                    closestSegment = {
-                        distance: distance,
-                        etaMinutes: (etaTimestamp - now) / (1000 * 60),
-                    };
-                }
-            }
-
-            userEtaMinutes = closestSegment.etaMinutes; // Update global ETA
-
-            if (userEtaMinutes < 0) {
-                 etaPanel.classList.add('hidden');
-            } else {
-                etaPanel.classList.remove('hidden');
-                userEtaElement.textContent = formatEtaMessage(userEtaMinutes);
-            }
-        }
-
-        function updateSantaPosition() {
-            const now = Date.now();
-            const currentStatus = updateSantaStatus(now);
-
-            if (now < cetDeadline) {
-                if (preflightCountdownScreen.classList.contains('hidden')) preflightCountdownScreen.classList.remove('hidden');
-                updateCountdownDisplay(cetDeadline);
-            } else {
-                if (!preflightCountdownScreen.classList.contains('hidden')) preflightCountdownScreen.classList.add('hidden');
-            }
-
-            if (!santaData?.destinations) { 
-                requestAnimationFrame(updateSantaPosition); 
-                return; 
-            };
-            
-            const dest = santaData.destinations;
-            let currentLat, currentLng, presentsToShow = 0, countdownText = '', destTitleText = '--', destNameText = t('loading');
-
-            if (currentIndex >= dest.length) {
-                destNameText = t('missionAccomplished');
-                presentsToShow = dest.length > 0 ? dest[dest.length - 1].presentsDelivered || 0 : 0;
-                const lastDest = dest[dest.length - 1];
-                currentLat = lastDest.location.lat;
-                currentLng = lastDest.unwrappedLng; // Use unwrapped Lng
-            } else {
-                const current = dest[currentIndex];
-                const next = dest[currentIndex + 1];
-                const arrivalTimeCurrent = getTimestamp(current.arrival);
-                
-                if (now >= arrivalTimeCurrent) {
-                    addVisitedMarker2D(current.location.lat, current.unwrappedLng, current.city);
-                    if (cesiumInitialized) {
-                        addVisitedMarker3D(current.location.lat, current.unwrappedLng, current.city);
-                    }
-                }
-                
-                const departureTimeCurrent = getTimestamp(current.departure);
-                const arrivalTimeNext = next ? getTimestamp(next.arrival) : null;
-                const prevPresents = currentIndex > 0 ? (dest[currentIndex - 1].presentsDelivered || 0) : 0;
-                presentsToShow = prevPresents;
-                destNameText = `${current.city}, ${current.region}`;
-                
-                if (now < arrivalTimeCurrent) { // Traveling to the first stop
-                    destTitleText = t('travelingTo');
-                    const firstStop = dest[0];
-                    const journeyStart = cetDeadline;
-                    const flightProgress = Math.min(Math.max((now - journeyStart) / (getTimestamp(firstStop.arrival) - journeyStart), 0), 1);
-                    currentLat = 90 + flightProgress * (firstStop.location.lat - 90);
-                    
-                    const startLng = 0; // North Pole
-                    const endLng = firstStop.unwrappedLng;
-                    currentLng = startLng + flightProgress * (endLng - startLng);
-                    
-                    const firstStopPresents = firstStop.presentsDelivered || 0;
-                    presentsToShow = firstStopPresents * flightProgress;
-
-                    countdownText = t('arrivesIn').replace('{time}', getTimeRemaining(getTimestamp(firstStop.arrival)));
-                } 
-                else if (now >= arrivalTimeCurrent && arrivalTimeNext && now < arrivalTimeNext) {
-                    const segDuration = arrivalTimeNext - arrivalTimeCurrent;
-                    const segProgress = Math.min((now - arrivalTimeCurrent) / segDuration, 1);
-                    presentsToShow = prevPresents + ((current.presentsDelivered || 0) - prevPresents) * segProgress;
-
-                    if (now < departureTimeCurrent) {
-                        destTitleText = t('currentStop');
-                        currentLat = current.location.lat; 
-                        currentLng = current.unwrappedLng;
-                        if (now >= cetDeadline) countdownText = t('departsIn').replace('{time}', getTimeRemaining(departureTimeCurrent));
-                    } else {
-                        destTitleText = t('travelingTo');
-                        destNameText = `${next.city}, ${next.region}`;
-                        const flightProgress = (now - departureTimeCurrent) / (arrivalTimeNext - departureTimeCurrent);
-                        currentLat = current.location.lat + flightProgress * (next.location.lat - current.location.lat);
-                        
-                        const startLng = current.unwrappedLng;
-                        const endLng = next.unwrappedLng;
-                        currentLng = startLng + flightProgress * (endLng - startLng);
-                        
-                        countdownText = t('arrivesIn').replace('{time}', getTimeRemaining(arrivalTimeNext));
-                    }
-                }
-                else if (arrivalTimeNext && now >= arrivalTimeNext) {
-                    presentsToShow = current.presentsDelivered || 0;
-                    currentIndex++;
-                    requestAnimationFrame(updateSantaPosition); return;
-                }
-                else if (!arrivalTimeNext && now >= arrivalTimeCurrent) {
-                    destTitleText = t('lastStop');
-                    currentLat = current.location.lat; 
-                    currentLng = current.unwrappedLng;
-                    countdownText = t('missionAccomplished');
-                    presentsToShow = current.presentsDelivered || 0;
-                }
-            }
-
-            if (!loadingScreenHidden && destNameText !== t('loading')) {
-                loadingScreen.classList.add('hidden'); 
-                loadingScreenHidden = true;
-            }
-
-            if (loadingScreenHidden) {
-                updateUserETA(now, dest, userLocation);
-                destinationTitleElement.textContent = destTitleText;
-                currentDestinationElement.textContent = destNameText;
-                countdownElement.textContent = countdownText;
-                presentsDeliveredElement.textContent = Math.floor(presentsToShow).toLocaleString(lang);
-                
-                const isTraveling = (destTitleText === t('travelingTo'));
-                const statusTitleElement = document.getElementById('status-title');
-
-                if (isTraveling && userLocation && currentLat !== undefined && currentLng !== undefined) {
-                    if (userEtaMinutes < 0) {
-                        // Santa has passed the user
-                        statusTitleElement.textContent = t('distanceTraveled');
-                        const totalDist = calculateTotalDistanceTraveled(now, dest, currentIndex);
-                        santaStatusDisplayElement.textContent = t('distanceFormat').replace('{dist}', Math.round(totalDist));
-                    } else {
-                        // Santa is on the way
-                        statusTitleElement.textContent = t('distanceFromYou');
-                        const santaLocation = { lat: currentLat, lng: currentLng };
-                        const distance = haversineDistance(userLocation, santaLocation);
-                        santaStatusDisplayElement.textContent = t('distanceFormat').replace('{dist}', Math.round(distance));
-                    }
-                } else {
-                    // Not traveling or no user location
-                    statusTitleElement.textContent = t('currentStatus');
-                    santaStatusDisplayElement.textContent = currentStatus;
-                }
-
-                if (destNameText !== lastWeatherFetchLocation && currentLat !== undefined) {
-                    fetchAndUpdateTemperature(currentLat, currentLng);
-                    lastWeatherFetchLocation = destNameText;
-                }
-            }
-
-            if (currentLat !== undefined && currentLng !== undefined) {
-                // Update 2D map
-                const newLatLng = [currentLat, currentLng];
-                santaMarker.setLatLng(newLatLng);
-                if (followSanta && !is3DMode) {
-                    map.setView(newLatLng, 5, { animate: true, pan: { duration: 1 } });
-                }
-
-                // Update 3D map
-                if (cesiumInitialized && sleighEntity) {
-                    const isMoving = (destTitleText === t('travelingTo'));
-                    const altitude = 7000; // Altitude in meters
-                    const santaPosition = Cesium.Cartesian3.fromDegrees(currentLng, currentLat, altitude);
-                    sleighEntity.position = santaPosition;
-
-                    if (isMoving && dest[currentIndex + 1]) {
-                        const nextDest = dest[currentIndex + 1];
-                        const nextPosition = Cesium.Cartesian3.fromDegrees(nextDest.unwrappedLng, nextDest.location.lat, altitude);
-                        const velocity = Cesium.Cartesian3.subtract(nextPosition, santaPosition, new Cesium.Cartesian3());
-                        Cesium.Cartesian3.normalize(velocity, velocity);
-
-                        const up = Cesium.Cartesian3.normalize(santaPosition, new Cesium.Cartesian3());
-                        const east = Cesium.Cartesian3.cross(Cesium.Cartesian3.UNIT_Z, up, new Cesium.Cartesian3());
-                        const north = Cesium.Cartesian3.cross(up, east, new Cesium.Cartesian3());
-                        
-                        const heading = Cesium.Math.toDegrees(Math.atan2(Cesium.Cartesian3.dot(velocity, east), Cesium.Cartesian3.dot(velocity, north)));
-                        const pitch = 0;
-                        const roll = 0;
-
-                        // Add 90 degrees to heading to correct model's orientation
-                        const hpr = new Cesium.HeadingPitchRoll(Cesium.Math.toRadians(heading - 90), pitch, roll);
-                        const orientation = Cesium.Transforms.headingPitchRollQuaternion(santaPosition, hpr);
-                        sleighEntity.orientation = orientation;
-                    }
-
-                    if (followSanta && is3DMode) {
-                        viewer.trackedEntity = sleighEntity;
-                    } else if (!followSanta && is3DMode) {
-                        viewer.trackedEntity = undefined; // Untrack
-                    }
-                }
-            }
-            requestAnimationFrame(updateSantaPosition);
-        }
-
-        function main() {
-            initGeolocation();
-            updateUIText();
-            createSnowflakes();
-            createSantaMarker(); // 2D
-            initMusic();
-            
-            // Set initial follow mode state
-            map.dragging.disable();
-            toggleFollowButton.textContent = '🛰️';
-            toggleFollowButton.title = t('toggleFollowOn');
-            
-            toggle3DButton.addEventListener('click', toggleViewMode);
-            toggleFollowButton.addEventListener('click', toggleFollow);
-
-            fetch('https://api.npoint.io/c71f47d6f9762105a5d0').then(res => res.json())
-            .then(data => {
-                if (!data.destinations?.length) throw new Error('No destinations found.');
-                
-                let lastUnwrappedLng = 0;
-                data.destinations.forEach(dest => {
-                    const l1 = lastUnwrappedLng;
-                    const l2 = dest.location.lng;
-                    const k = Math.round((l1 - l2) / 360);
-                    dest.unwrappedLng = l2 + 360 * k;
-                    lastUnwrappedLng = dest.unwrappedLng;
-                });
-                
-                santaData = data;
-                updateSantaPosition();
-            }).catch(error => {
-                console.error('Errore caricamento dati:', error);
-                loadingScreen.classList.add('hidden');
-                currentDestinationElement.textContent = t('connectionError');
-            });
-        }
-
-        main();
-    </script>
+    <div id="giftGameModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-2xl">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center" style="color:#8b4513" data-key="giftGameTitle">Gift Catch</h2>
+            <div id="gift-game-container">
+                <canvas id="gift-game-canvas"></canvas>
+                <div class="gift-game-hud"><div id="gift-game-score" data-key="score">Score: 0</div><div id="gift-game-lives">❤️❤️❤️</div></div>
+                <div id="gift-game-start-screen" class="game-overlay"><p class="text-xl mb-4 p-2" data-key="giftInstructions">Catch the gifts 🎁 and avoid the coal ⚫!</p><button id="start-gift-game-btn" class="skeu-button btn-brown" data-key="startGame">Start Game</button></div>
+                <div id="gift-game-over-screen" class="game-overlay hidden"><h3 class="text-3xl font-bold" data-key="gameOver">Game Over!</h3><p class="text-xl mt-2"><span data-key="finalScore">Final Score</span>: <span id="gift-final-score">0</span></p><button id="restart-gift-game-btn" class="skeu-button btn-brown mt-4" data-key="playAgain">Play Again</button></div>
+            </div>
+            <div class="flex justify-end mt-4"><button onclick="closeModal('giftGameModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="memoryGameModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-md">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-blue-900" data-key="memoryGameTitle">Christmas Memory</h2>
+            <div id="memory-game-board"></div>
+            <div id="memory-win-message" class="hidden text-center text-2xl font-bold text-green-700 my-4" data-key="youWin">You Win!</div>
+            <div class="flex justify-between mt-4">
+                <button id="restart-memory-btn" class="skeu-button btn-blue" data-key="newGame">New Game</button>
+                <button onclick="closeModal('memoryGameModal')" class="skeu-button btn-gray" data-key="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="whacGameModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-md">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-teal-800" data-key="whacGameTitle">Whac-a-Grinch</h2>
+            <div class="flex justify-between items-center bg-gray-200 p-2 rounded-lg mb-4">
+                <div class="text-lg font-bold"><span data-key="score">Score</span> <span id="whac-score">0</span></div>
+                <div class="text-lg font-bold"><span data-key="time">Time</span>: <span id="whac-time">30</span>s</div>
+            </div>
+            <div id="whac-game-board"></div>
+            <div id="whac-start-screen" class="game-overlay"><p class="text-xl mb-4 p-2" data-key="whacInstructions">Whac the Grinch 👹 as many times as you can!</p><button id="start-whac-btn" class="skeu-button btn-teal" data-key="start">Start!</button></div>
+            <div class="flex justify-end mt-4"><button onclick="closeModal('whacGameModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="postOfficeModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-8 rounded-lg max-w-md w-full">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-blue-900" data-key="postOfficeTitle">Post Office</h2>
+            <p class="mb-4 text-center" data-key="postOfficeDesc">Write your letter to Santa!</p>
+            <textarea id="letter-text" class="w-full h-48 p-3 border-2 border-gray-400 rounded-md bg-gray-100 shadow-inner" data-key-placeholder="letterPlaceholder"></textarea>
+            <div class="flex justify-between items-center mt-6"><button onclick="sendLetter()" class="skeu-button btn-blue" data-key="sendLetter">Send Letter</button><button onclick="closeModal('postOfficeModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="checkReplyModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50">
+        <div class="modal-content text-gray-800 p-8 w-screen h-screen">
+            <h2 class="title-font text-3xl font-bold mb-4 text-center text-gray-800" data-key="checkReplyTitle">Check for a Reply</h2>
+            <p class="mb-4 text-center" data-key="checkReplyDesc">Enter your letter ID below to see if Santa has replied.</p>
+            <div class="mb-4">
+                <label for="letter-id-input" class="block mb-1 font-semibold text-gray-700" data-key="yourLetterId">Your Letter ID:</label>
+                <input type="text" id="letter-id-input" class="w-full p-2 border-2 border-gray-400 rounded-md bg-gray-100 shadow-inner" placeholder="Paste your ID here...">
+            </div>
+            <div id="reply-display-area" class="hidden mt-4 p-4 bg-green-100 border border-green-200 rounded-lg overflow-y-auto christmas-scrollbar" style="max-height: 50vh;">
+                 <h3 class="font-bold text-lg" data-key="yourLetterTitle">Your Letter:</h3>
+                 <p id="original-letter-text" class="mb-4 whitespace-pre-wrap"></p>
+                 <h3 class="font-bold text-lg" data-key="santasReplyTitle">Santa's Reply:</h3>
+                 <p id="reply-text" class="whitespace-pre-wrap"></p>
+                 <p id="no-reply-yet" class="hidden font-semibold text-center" data-key="noReplyYet">Santa hasn't replied yet. Check back soon!</p>
+            </div>
+             <p id="letter-not-found" class="hidden font-semibold text-center text-red-600" data-key="letterNotFound">Letter not found. Please check your ID.</p>
+            <div class="flex justify-between items-center mt-6">
+                <button onclick="checkReply()" class="skeu-button btn-blue" data-key="checkReplyButton">Check Reply</button>
+                <button onclick="closeModal('checkReplyModal')" class="skeu-button btn-gray" data-key="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="showIdModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-8 rounded-lg max-w-md w-full text-center">
+            <h2 class="title-font text-3xl font-bold mb-4 text-center text-green-800" data-key="letterIdTitle">Letter Sent!</h2>
+            <p class="mb-4" data-key="letterIdDesc">Here is your unique letter ID. Save it somewhere safe to check for a reply later!</p>
+            <div class="bg-gray-200 p-3 rounded-lg font-mono text-lg break-all" id="letter-id-display"></div>
+            <p class="text-xs mt-2 text-gray-600" data-key="letterIdWarning">You will not be able to see this ID again once you close this window.</p>
+            <div class="flex justify-center mt-6">
+                <button onclick="closeModal('showIdModal')" class="skeu-button btn-green" data-key="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="newsModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-8 rounded-lg max-w-lg w-full">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-red-800" data-key="newsTitle">North Pole News</h2>
+            <div id="news-content" class="text-left bg-red-100 p-4 rounded-md shadow-inner border border-red-200 min-h-[150px]">
+                <p id="news-date" class="text-sm text-gray-600 mb-2 font-semibold"></p>
+                <h3 id="news-headline" class="font-bold text-2xl text-red-800"></h3>
+                <p id="news-body" class="mt-2"></p>
+            </div>
+            <div class="flex justify-between mt-6"><button onclick="getLatestNews(true)" class="skeu-button btn-red" data-key="newEdition">New Edition</button><button onclick="closeModal('newsModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="stablesModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-8 rounded-lg max-w-lg w-full">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center" style="color: #654321;" data-key="stablesTitle">Reindeer Stables</h2>
+            <div id="reindeerFact" class="p-4 bg-blue-100 rounded-lg text-center min-h-[120px] flex items-center justify-center border-2 border-blue-200 shadow-inner"></div>
+            <div class="flex justify-between mt-6"><button onclick="showReindeerFact()" class="skeu-button btn-brown" data-key="newFact">New Fact</button><button onclick="closeModal('stablesModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="primoGameModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-4 md:p-6 rounded-lg w-full max-w-4xl">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-orange-700" data-key="primoLabel">FIRST</h2>
+            <div id="pg-game-board" class="pg-game-board">
+                <!-- Mano CPU -->
+                <div>
+                    <p class="text-center font-bold" data-key="cpuHand">Elf's Hand (CPU)</p>
+                    <div id="pg-cpu-hand" class="pg-hand"></div>
+                </div>
+                <!-- Area di Gioco -->
+                <div class="pg-play-area">
+                    <div class="text-center">
+                        <p class="font-bold mb-2" data-key="drawPile">Deck</p>
+                        <div id="pg-draw-pile" class="pg-card pg-card-back"></div>
+                    </div>
+                    <div class="text-center">
+                        <p class="font-bold mb-2" data-key="discardPile">Discard</p>
+                        <div id="pg-discard-pile" class="pg-hand"></div>
+                    </div>
+                </div>
+                <!-- Mano Giocatore -->
+                <div>
+                    <div id="pg-game-status" class="pg-game-status"></div>
+                    <div id="pg-player-hand" class="pg-hand player-hand"></div>
+                </div>
+            </div>
+            <div class="flex justify-between items-center mt-4">
+                <button id="pg-new-game-btn" class="skeu-button btn-orange" data-key="newGame">New Game</button>
+                <button id="pg-primo-btn" class="hidden skeu-button btn-yellow-bright animate-pulse" data-key="primoButton">FIRST!</button>
+                <button onclick="closeModal('primoGameModal')" class="skeu-button btn-gray" data-key="close">Close</button>
+            </div>
+            <!-- Overlay Scelta Colore -->
+            <div id="pg-color-picker" class="hidden items-center justify-center">
+                <div>
+                    <div onclick="primoGame.selectColor('red')" class="pg-color-box" style="background-color: #c82333;"></div>
+                    <div onclick="primoGame.selectColor('green')" class="pg-color-box" style="background-color: #218838;"></div>
+                    <div onclick="primoGame.selectColor('blue')" class="pg-color-box" style="background-color: #0069d9;"></div>
+                    <div onclick="primoGame.selectColor('yellow')" class="pg-color-box" style="background-color: #e0a800;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NUOVI GIOCHI -->
+    <div id="simonGameModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-md">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center" style="color:#6a0dad" data-key="simonGameTitle">Christmas Lights</h2>
+            <div class="text-center mb-4">
+                <p class="text-lg font-bold"><span data-key="score">Score</span>: <span id="simon-score">0</span></p>
+                <p id="simon-status" class="min-h-[24px]"></p>
+            </div>
+            <div id="simon-game-container">
+                <div id="simon-light-green" class="simon-light"></div>
+                <div id="simon-light-red" class="simon-light"></div>
+                <div id="simon-light-yellow" class="simon-light"></div>
+                <div id="simon-light-blue" class="simon-light"></div>
+            </div>
+             <div id="simon-start-screen" class="game-overlay"><p class="text-xl mb-4 p-2" data-key="simonInstructions">Repeat the sequence of lights!</p><button id="start-simon-btn" class="skeu-button btn-purple" data-key="startGame">Start Game</button></div>
+            <div class="flex justify-end mt-4"><button onclick="closeModal('simonGameModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="sorterGameModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-3xl">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center" style="color:#ff69b4" data-key="sorterGameTitle">Ornament Sorter</h2>
+            <div class="flex justify-between items-center bg-gray-200 p-2 rounded-lg mb-4">
+                <div class="text-lg font-bold"><span data-key="score">Score</span>: <span id="sorter-score">0</span></div>
+                <p data-key="sorterInstructions">Drag the ornaments to the matching box!</p>
+                <div class="text-lg font-bold"><span data-key="time">Time</span>: <span id="sorter-time">60</span>s</div>
+            </div>
+            <div id="sorter-game-container">
+                <div id="sorter-source"></div>
+                <div id="sorter-targets">
+                    <div class="sorter-box" data-color="red" style="background-color: #ffcccb;">🔴</div>
+                    <div class="sorter-box" data-color="blue" style="background-color: #add8e6;">🔵</div>
+                    <div class="sorter-box" data-color="green" style="background-color: #90ee90;">🟢</div>
+                </div>
+            </div>
+            <div id="sorter-start-screen" class="game-overlay"><button id="start-sorter-btn" class="skeu-button btn-pink" data-key="startGame">Start Game</button></div>
+            <div class="flex justify-end mt-4"><button onclick="closeModal('sorterGameModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="quizGameModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-2xl">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center" style="color:#9370DB" data-key="quizGameTitle">Christmas Quiz</h2>
+            <div id="quiz-game-container">
+                <div id="quiz-start-screen">
+                    <p class="text-xl text-center mb-4 p-2" data-key="quizInstructions">Test your Christmas knowledge!</p>
+                    <button id="start-quiz-btn" class="skeu-button btn-medium-purple mx-auto block" data-key="startGame">Start Quiz</button>
+                </div>
+                <div id="quiz-main-screen" class="hidden">
+                    <div class="flex justify-between items-center bg-gray-200 p-2 rounded-lg mb-4">
+                        <div class="text-lg font-bold"><span data-key="score">Score</span>: <span id="quiz-score">0</span></div>
+                        <div class="text-lg font-bold"><span id="quiz-question-counter"></span></div>
+                    </div>
+                    <p id="quiz-question" class="text-center font-bold text-xl mb-4"></p>
+                    <div id="quiz-answers" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    <div id="quiz-feedback"></div>
+                </div>
+                <div id="quiz-over-screen" class="hidden text-center">
+                    <h3 class="text-3xl font-bold" data-key="gameOver">Game Over!</h3>
+                    <p id="quiz-final-score" class="text-xl mt-2"></p>
+                    <button id="restart-quiz-btn" class="skeu-button btn-medium-purple mt-4" data-key="playAgain">Play Again</button>
+                </div>
+            </div>
+            <div class="flex justify-end mt-4"><button onclick="closeModal('quizGameModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="g2048GameModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-md">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center" style="color:#333" data-key="g2048GameTitle">Christmas 2048</h2>
+            <div class="flex justify-between items-center bg-gray-200 p-2 rounded-lg mb-4">
+                <div class="text-lg font-bold"><span data-key="score">Score</span>: <span id="g2048-score">0</span></div>
+                <button id="restart-g2048-btn" class="skeu-button btn-dark" data-key="newGame">New Game</button>
+            </div>
+            <div id="g2048-board"></div>
+            <p class="text-center mt-2" data-key="g2048Instructions">Use arrow keys or swipe to merge tiles!</p>
+            <div id="g2048-over-screen" class="game-overlay hidden"><h3 class="text-3xl font-bold" data-key="gameOver">Game Over!</h3><button onclick="g2048Game.start()" class="skeu-button btn-dark mt-4" data-key="playAgain">Play Again</button></div>
+            <div class="flex justify-end mt-4"><button onclick="closeModal('g2048GameModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <!-- Modali Informative -->
+    <div id="faqModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-8 rounded-lg max-w-2xl w-full">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-gray-800" data-key="faqTitle">Frequently Asked Questions</h2>
+            <div class="text-left max-h-[60vh] overflow-y-auto pr-4" data-key="faqContent">
+                <!-- Content will be injected by JS -->
+            </div>
+            <div class="flex justify-end mt-6"><button onclick="closeModal('faqModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="privacyModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-8 rounded-lg max-w-2xl w-full">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-gray-800" data-key="privacyPolicy">Privacy Policy</h2>
+            <div class="text-left max-h-[60vh] overflow-y-auto pr-4" data-key="privacyContent">
+                <!-- Content will be injected by JS -->
+            </div>
+            <div class="flex justify-end mt-6"><button onclick="closeModal('privacyModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="termsModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-8 rounded-lg max-w-2xl w-full">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-gray-800" data-key="termsOfService">Terms of Service</h2>
+            <div class="text-left max-h-[60vh] overflow-y-auto pr-4" data-key="termsContent">
+                <!-- Content will be injected by JS -->
+            </div>
+            <div class="flex justify-end mt-6"><button onclick="closeModal('termsModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="contactModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-8 rounded-lg max-w-lg w-full">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-gray-800" data-key="contact">Contact</h2>
+            <p class="text-center" data-key="contactDesc">For any questions or feedback, please contact the tech support elves!</p>
+            <p class="text-center mt-4 font-bold text-lg"><a href="mailto:support@santaclaustracker.net" class="text-blue-700 hover:underline">support@santaclaustracker.net</a></p>
+            <div class="flex justify-end mt-6"><button onclick="closeModal('contactModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="custom-alert" class="hidden fixed top-5 right-5 bg-green-600 text-white p-4 rounded-lg shadow-2xl z-50 opacity-0 transform -translate-y-10">
+        <p id="custom-alert-message"></p>
+    </div>
+
+    <!-- Tracker Modal -->
+    <div id="trackerModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-[9999] p-2">
+        <div class="modal-content w-full h-full p-0 relative overflow-hidden">
+            <iframe id="tracker-iframe" src="about:blank" class="w-full h-full border-0"></iframe>
+            <button onclick="closeModal('trackerModal')" class="skeu-button btn-red text-2xl w-12 h-12 flex items-center justify-center absolute top-6 right-6 z-10">&times;</button>
+        </div>
+    </div>
+
+    <script src="js/script.js" defer></script>
 </body>
 </html>
