@@ -819,7 +819,8 @@
                         const pitch = 0;
                         const roll = 0;
 
-                        const hpr = new Cesium.HeadingPitchRoll(Cesium.Math.toRadians(heading), pitch, roll);
+                        // Add 90 degrees to heading to correct model's orientation
+                        const hpr = new Cesium.HeadingPitchRoll(Cesium.Math.toRadians(heading - 90), pitch, roll);
                         const orientation = Cesium.Transforms.headingPitchRollQuaternion(santaPosition, hpr);
                         sleighEntity.orientation = orientation;
                     }
@@ -849,7 +850,7 @@
             toggle3DButton.addEventListener('click', toggleViewMode);
             toggleFollowButton.addEventListener('click', toggleFollow);
 
-            fetch('https://api.npoint.io/954b7c858ef7dd00d82e').then(res => res.json())
+            fetch('https://api.npoint.io/c71f47d6f9762105a5d0').then(res => res.json())
             .then(data => {
                 if (!data.destinations?.length) throw new Error('No destinations found.');
                 
