@@ -1,0 +1,3 @@
+127.0.0.1 - - [12/Sep/2025 08:45:16] "GET /tracker/index.html HTTP/1.1" 200 -
+127.0.0.1 - - [12/Sep/2025 08:45:20] "GET /assets/scene.gltf HTTP/1.1" 200 -
+127.0.0.1 - - [12/Sep/2025 08:45:22] "GET /assets/scene.bin HTTP/1.1" 200 -
