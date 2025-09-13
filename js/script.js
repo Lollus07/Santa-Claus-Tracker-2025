@@ -68,6 +68,7 @@ function initApp() {
     initDayNightCycle();
     initSidebar();
     initGameLocks();
+    initPostOffice();
     initSnakeGame();
     initGiftGame();
     initMemoryGame();
@@ -323,6 +324,20 @@ function openModal(modalId) {
     if (modalId === 'memoryGameModal' && !memoryGame.gameStarted) { memoryGame.start(); }
     if (modalId === 'whacGameModal' && !whacGame.isRunning) { whacGame.showStartScreen(); }
     if (modalId === 'newsModal') { getLatestNews(); }
+    if (modalId === 'preTrackingModal') { displayPreTrackingTimes(); }
+    if (modalId === 'postOfficeModal') {
+        // Reset to write tab
+        document.getElementById('writeView')?.classList.remove('hidden');
+        document.getElementById('checkView')?.classList.add('hidden');
+        const writeTab = document.getElementById('writeTab');
+        const checkTab = document.getElementById('checkTab');
+        if(writeTab && checkTab) {
+            writeTab.classList.add('border-blue-700', 'text-blue-800');
+            writeTab.classList.remove('border-transparent', 'text-gray-500');
+            checkTab.classList.add('border-transparent', 'text-gray-500');
+            checkTab.classList.remove('border-blue-700', 'text-blue-800');
+        }
+    }
     if (modalId === 'primoGameModal' && !primoGame.gameInProgress) { primoGame.start(); }
     if (modalId === 'simonGameModal' && !simonGame.gameOn) { simonGame.showStartScreen(); }
     if (modalId === 'sorterGameModal' && !sorterGame.isRunning) { sorterGame.showStartScreen(); }
@@ -425,6 +440,34 @@ function showCustomAlert(messageKey, type = 'success') {
 }
 
 // --- Post Office ---
+function initPostOffice() {
+    const writeTab = document.getElementById('writeTab');
+    const checkTab = document.getElementById('checkTab');
+    const writeView = document.getElementById('writeView');
+    const checkView = document.getElementById('checkView');
+
+    if (!writeTab || !checkTab || !writeView || !checkView) return;
+
+    writeTab.addEventListener('click', () => {
+        writeView.classList.remove('hidden');
+        checkView.classList.add('hidden');
+        writeTab.classList.add('border-blue-700', 'text-blue-800');
+        writeTab.classList.remove('border-transparent', 'text-gray-500');
+        checkTab.classList.add('border-transparent', 'text-gray-500');
+        checkTab.classList.remove('border-blue-700', 'text-blue-800');
+    });
+
+    checkTab.addEventListener('click', () => {
+        checkView.classList.remove('hidden');
+        writeView.classList.add('hidden');
+        checkTab.classList.add('border-blue-700', 'text-blue-800');
+        checkTab.classList.remove('border-transparent', 'text-gray-500');
+        writeTab.classList.add('border-transparent', 'text-gray-500');
+        writeTab.classList.remove('border-blue-700', 'text-blue-800');
+    });
+}
+
+
 async function sendLetter() {
     const letterInput = document.getElementById('letter-text');
     if (!letterInput) return;
@@ -436,7 +479,7 @@ async function sendLetter() {
         return;
     }
 
-    const sendButton = document.querySelector('#postOfficeModal button[onclick="sendLetter()"]');
+    const sendButton = document.querySelector('#writeView .skeu-button[data-key="sendLetter"]');
     sendButton.disabled = true;
     sendButton.textContent = translations.sending || 'Sending...';
 
@@ -462,23 +505,25 @@ async function sendLetter() {
 }
 
 async function checkReply() {
-    const idInput = document.getElementById('letter-id-input');
+    const modal = document.getElementById('postOfficeModal');
+    const idInput = modal.querySelector('#letter-id-input');
     const letterId = idInput.value.trim();
 
     if (!letterId) {
-        return; // Or show a specific alert
+        return;
     }
 
-    const displayArea = document.getElementById('reply-display-area');
-    const originalLetterText = document.getElementById('original-letter-text');
-    const replyText = document.getElementById('reply-text');
-    const noReplyYet = document.getElementById('no-reply-yet');
-    const notFoundError = document.getElementById('letter-not-found');
-    const checkButton = document.querySelector('#checkReplyModal button[onclick="checkReply()"]');
+    const displayArea = modal.querySelector('#reply-display-area');
+    const originalLetterText = modal.querySelector('#original-letter-text');
+    const replyText = modal.querySelector('#reply-text');
+    const statusEl = modal.querySelector('#reply-status');
+    const checkButton = modal.querySelector('#checkView .skeu-button[data-key="checkReplyButton"]');
 
     checkButton.disabled = true;
     displayArea.classList.add('hidden');
-    notFoundError.classList.add('hidden');
+    statusEl.textContent = translations.sending || 'Checking...';
+    statusEl.className = 'font-semibold text-center text-gray-600';
+
 
     try {
         const docRef = db.collection('letterine').doc(letterId);
@@ -490,19 +535,20 @@ async function checkReply() {
 
             if (data.reply) {
                 replyText.innerHTML = data.reply;
-                replyText.classList.remove('hidden');
-                noReplyYet.classList.add('hidden');
+                statusEl.textContent = '';
+                displayArea.classList.remove('hidden');
             } else {
-                replyText.classList.add('hidden');
-                noReplyYet.classList.remove('hidden');
+                statusEl.textContent = translations.noReplyYet || "Santa hasn't replied yet. Check back soon!";
+                statusEl.className = 'font-semibold text-center text-yellow-700';
             }
-            displayArea.classList.remove('hidden');
         } else {
-            notFoundError.classList.remove('hidden');
+            statusEl.textContent = translations.letterNotFound || 'Letter not found. Please check your ID.';
+            statusEl.className = 'font-semibold text-center text-red-600';
         }
     } catch (error) {
         console.error("Error checking reply: ", error);
-        notFoundError.classList.remove('hidden'); // Show generic not found for security
+        statusEl.textContent = translations.letterNotFound || 'Letter not found. Please check your ID.';
+        statusEl.className = 'font-semibold text-center text-red-600';
     } finally {
         checkButton.disabled = false;
     }
@@ -539,6 +585,57 @@ function showReindeerFact() {
     if (!factElement || !translations.reindeerFacts) return;
     const facts = translations.reindeerFacts;
     factElement.innerHTML = `<p class="text-lg font-semibold">${facts[Math.floor(Math.random() * facts.length)]}</p>`;
+}
+
+let preTrackingTimesDisplayed = false;
+function displayPreTrackingTimes() {
+    if (preTrackingTimesDisplayed) return;
+
+    const listElement = document.getElementById('pre-tracking-times-list');
+    if (!listElement) return;
+
+    const timeZones = [
+        { city: 'Los Angeles', timeZone: 'America/Los_Angeles' },
+        { city: 'New York', timeZone: 'America/New_York' },
+        { city: 'London', timeZone: 'Europe/London' },
+        { city: 'Paris', timeZone: 'Europe/Paris' },
+        { city: 'Moscow', timeZone: 'Europe/Moscow' },
+        { city: 'Dubai', timeZone: 'Asia/Dubai' },
+        { city: 'New Delhi', timeZone: 'Asia/Kolkata' },
+        { city: 'Beijing', timeZone: 'Asia/Shanghai' },
+        { city: 'Tokyo', timeZone: 'Asia/Tokyo' },
+        { city: 'Sydney', timeZone: 'Australia/Sydney' },
+        { city: 'Auckland', timeZone: 'Pacific/Auckland' },
+        { city: 'Honolulu', timeZone: 'Pacific/Honolulu' }
+    ];
+
+    const currentYear = new Date().getFullYear();
+    // 8:00 AM CET is 7:00 AM UTC. Month is 11 for December.
+    const startTimeUTC = new Date(Date.UTC(currentYear, 11, 24, 7, 0, 0));
+
+    listElement.innerHTML = ''; // Clear previous entries
+
+    const formatter = new Intl.DateTimeFormat(currentLang, {
+        hour: 'numeric',
+        minute: 'numeric',
+        timeZoneName: 'short'
+    });
+
+    timeZones.forEach(tz => {
+        const localTime = new Intl.DateTimeFormat(currentLang, {
+            timeZone: tz.timeZone,
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        }).format(startTimeUTC);
+
+        const item = document.createElement('div');
+        item.classList.add('flex', 'justify-between', 'py-2', 'border-b', 'border-gray-300');
+        item.innerHTML = `<span class="font-semibold">${tz.city}</span><span>${localTime}</span>`;
+        listElement.appendChild(item);
+    });
+
+    preTrackingTimesDisplayed = true;
 }
 
 // --- Game Logic ---
