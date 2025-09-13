@@ -461,6 +461,7 @@
                     <a href="javascript:void(0)" onclick="openModal('contactModal')" class="text-xs text-yellow-200 hover:underline" data-key="contact">Contact</a>
                     <a href="javascript:void(0)" onclick="openModal('familyGuideModal')" class="text-xs text-yellow-200 hover:underline" data-key="familyGuideLabel">Family Guide</a>
                     <a href="javascript:void(0)" onclick="openModal('preTrackingModal')" class="text-xs text-yellow-200 hover:underline" data-key="preTrackingLabel">Pre-Tracking Times</a>
+                    <a href="javascript:void(0)" onclick="openModal('updatesModal')" class="text-xs text-yellow-200 hover:underline" data-key="updatesLabel">Updates</a>
                 </div>
             </div>
         </div>
@@ -561,6 +562,7 @@
             <a href="javascript:void(0)" onclick="openModal('contactModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="contact">Contact</a>
             <a href="javascript:void(0)" onclick="openModal('familyGuideModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="familyGuideLabel">Family Guide</a>
             <a href="javascript:void(0)" onclick="openModal('preTrackingModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="preTrackingLabel">Pre-Tracking Times</a>
+            <a href="javascript:void(0)" onclick="openModal('updatesModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="updatesLabel">Updates</a>
         </nav>
     </aside>
 
@@ -866,6 +868,16 @@
                 <!-- Content will be injected by JS -->
             </div>
             <div class="flex justify-end mt-6"><button onclick="closeModal('familyGuideModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <div id="updatesModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-8 rounded-lg max-w-2xl w-full">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center text-gray-800" data-key="updatesTitle">Updates</h2>
+            <div class="text-left max-h-[60vh] overflow-y-auto pr-4 christmas-scrollbar" data-key="updatesContent">
+                <!-- Content will be injected by JS -->
+            </div>
+            <div class="flex justify-end mt-6"><button onclick="closeModal('updatesModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
         </div>
     </div>
 

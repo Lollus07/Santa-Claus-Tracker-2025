@@ -610,7 +610,7 @@ function displayPreTrackingTimes() {
     ];
 
     const currentYear = new Date().getFullYear();
-    // 8:00 AM CET is 7:00 AM UTC. Month is 11 for December.
+    // Pre-tracking starts at 7:00 AM UTC on December 24th.
     const startTimeUTC = new Date(Date.UTC(currentYear, 11, 24, 7, 0, 0));
 
     listElement.innerHTML = ''; // Clear previous entries
