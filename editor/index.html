@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor di percorsi natalizio v1.0.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.14.0/Sortable.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-url: url('https://www.transparenttextures.com/patterns/light-snow.png');
+            --bg-color: #f0f4f8;
+            --text-color: #1a202c;
+            --text-muted-color: #718096;
+            --header-color: #b91c1c;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --input-bg: rgba(0, 0, 0, 0.05);
+            --input-focus-ring: #b91c1c;
+            --scrollbar-thumb: #b91c1c;
+            --scrollbar-thumb-hover: #991b1b;
+            --scrollbar-track: rgba(0, 0, 0, 0.1);
+        }
+
+        .dark {
+            --bg-url: url('https://www.transparenttextures.com/patterns/dark-snow.png');
+            --bg-color: #000;
+            --text-color: #e2e8f0;
+            --text-muted-color: #a0aec0;
+            --header-color: #c81e1e;
+            --glass-bg: rgba(30, 30, 30, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.25);
+            --input-bg: rgba(255, 255, 255, 0.15);
+            --input-focus-ring: #c81e1e;
+            --scrollbar-thumb: #c81e1e;
+            --scrollbar-thumb-hover: #a81818;
+            --scrollbar-track: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            background-image: var(--bg-url);
+            color: var(--text-color);
+            transition: background-color 0.3s ease;
+            overflow: hidden;
+        }
+        .snow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10;
+        }
+        .snow-particle {
+            position: absolute; width: 5px; height: 5px; background: white; border-radius: 50%; opacity: 0.8; animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0); opacity: 0.8; }
+            100% { transform: translateY(110vh) translateX(10vw); opacity: 0; }
+        }
+        h1, h2 {
+            font-family: 'Mountains of Christmas', cursive;
+            color: var(--header-color);
+        }
+        .glassmorphism {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2), inset 0 0 1px 1px rgba(255, 255, 255, 0.2);
+        }
+        .leaflet-container { height: 100%; width: 100%; }
+        .drag-handle { cursor: move; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+        ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
+
+        .btn-festive {
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .btn-festive:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .stop-item {
+             transition: all 0.3s ease;
+             border-color: rgba(255, 255, 255, 0.2);
+        }
+        .stop-item:hover {
+            background-color: rgba(100, 100, 100, 0.1);
+            transform: scale(1.02);
+        }
+        #sidebar { transition: transform 0.3s ease-in-out; }
+        #toast { transition: opacity 0.5s, transform 0.5s; }
+        .fa-spinner { animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Input Styles */
+        input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type=number] { -moz-appearance: textfield; }
+        .dark input[type="datetime-local"] { color-scheme: dark; }
+        :not(.dark) input[type="datetime-local"] { color-scheme: light; }
+    </style>
+</head>
+<body class="overflow-hidden">
+    <div class="snow"></div>
+    <div class="relative h-screen w-screen flex">
+        <div id="map" class="flex-grow h-full w-full"></div>
+        <button id="menuToggle" class="md:hidden absolute top-4 right-4 bg-red-600 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center btn-festive z-[1010]">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+        <div id="sidebar" class="absolute top-0 right-0 h-full w-full max-w-sm px-4 pb-4 pt-20 md:p-4 flex flex-col glassmorphism transform md:relative md:translate-x-0 z-[1000]">
+            <div class="flex justify-between items-center mb-2">
+                <h1 class="text-4xl font-bold">Editor Percorso</h1>
+                <button id="themeToggle" class="text-2xl w-12 h-12 rounded-full flex items-center justify-center hover:bg-white/20 transition-colors">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <div class="text-center mb-4 text-[var(--text-muted-color)] text-sm">
+                <p>by Royal Realm - v1.0.0</p>
+            </div>
+            
+            <div class="flex space-x-2 mb-4">
+                <button id="addStopBtn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 flex-1 flex items-center justify-center btn-festive"><i class="fas fa-gift mr-2"></i> Aggiungi</button>
+                <button id="importBtn" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 flex-1 flex items-center justify-center btn-festive"><i class="fas fa-sleigh mr-2"></i> Importa</button>
+                <button id="exportBtn" class="bg-yellow-500 text-gray-800 px-4 py-2 rounded-lg hover:bg-yellow-600 flex-1 flex items-center justify-center btn-festive"><i class="fas fa-holly-berry mr-2"></i> Esporta</button>
+            </div>
+            
+            <div id="loader" class="text-center py-4">Caricamento percorso...</div>
+            <div id="stopsList" class="flex-grow overflow-y-auto pr-2 hidden"></div>
+        </div>
+    </div>
+
+    <div id="addStopModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-[1020] p-4"></div>
+    
+    <div id="importModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-[1020] p-4">
+        <div class="p-6 rounded-lg shadow-xl w-full max-w-md glassmorphism">
+            <h2 class="text-3xl font-bold mb-4 text-center">Importa Lista</h2>
+            <div class="mb-4">
+                <label for="importUrl" class="block text-sm font-medium">Importa da URL</label>
+                <input type="url" id="importUrl" class="mt-1 block w-full border-0 bg-[var(--input-bg)] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--input-focus-ring)] sm:text-sm" placeholder="https://...">
+            </div>
+             <button id="confirmImportUrl" class="w-full bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 btn-festive mb-4">Carica da Link</button>
+            <div class="relative flex py-2 items-center"><div class="flex-grow border-t border-gray-400"></div><span class="flex-shrink mx-4 text-gray-400">o</span><div class="flex-grow border-t border-gray-400"></div></div>
+             <button id="triggerImportFile" class="w-full bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 btn-festive mt-4">Carica da File</button>
+             <input type="file" id="importFile" class="hidden" accept=".json">
+            <div class="flex justify-end mt-6"><button id="cancelImport" class="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400 btn-festive">Chiudi</button></div>
+        </div>
+    </div>
+
+    <div id="exportModal" class="fixed inset-0 bg-black bg-opacity-60 hidden items-center justify-center z-[1020] p-4">
+        <div class="p-6 rounded-lg shadow-xl w-full max-w-sm glassmorphism">
+            <h2 class="text-3xl font-bold mb-6 text-center">Scegli Formato Esportazione</h2>
+            <div class="flex flex-col space-y-4">
+                <button id="exportAsArrayBtn" class="w-full bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 btn-festive text-lg"><i class="fas fa-list-ol mr-2"></i> Array (GST)</button>
+                <button id="exportAsObjectBtn" class="w-full bg-purple-600 text-white px-4 py-3 rounded-lg hover:bg-purple-700 btn-festive text-lg"><i class="fas fa-code-branch mr-2"></i> Oggetto (TEBCC)</button>
+            </div>
+            <div class="flex justify-end mt-8"><button id="cancelExport" class="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400 btn-festive">Annulla</button></div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-5 bg-green-500 text-white py-2 px-4 rounded-lg shadow-md opacity-0 transform translate-y-10 z-[1030]">Messaggio toast!</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            let detectedFormat = 'object'; 
+
+            const snowContainer = document.querySelector('.snow');
+            for (let i = 0; i < 50; i++) {
+                const snowParticle = document.createElement('div');
+                snowParticle.className = 'snow-particle';
+                snowParticle.style.left = `${Math.random() * 100}vw`;
+                snowParticle.style.animationDuration = `${Math.random() * 5 + 5}s`;
+                snowParticle.style.animationDelay = `${Math.random() * 5}s`;
+                const size = `${Math.random() * 3 + 2}px`;
+                snowParticle.style.width = size;
+                snowParticle.style.height = size;
+                snowContainer.appendChild(snowParticle);
+            }
+
+            const map = L.map('map').setView([0, 0], 2);
+            let stops = [];
+            let markers = L.featureGroup().addTo(map);
+            let polyline;
+            let sortable;
+
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const stopsListEl = document.getElementById('stopsList');
+            const loaderEl = document.getElementById('loader');
+            const addStopBtn = document.getElementById('addStopBtn');
+            const addStopModalEl = document.getElementById('addStopModal');
+            const importBtn = document.getElementById('importBtn');
+            const importModalEl = document.getElementById('importModal');
+            const exportBtn = document.getElementById('exportBtn');
+            const importFileEl = document.getElementById('importFile');
+            const triggerImportFileBtn = document.getElementById('triggerImportFile');
+            const confirmImportUrlBtn = document.getElementById('confirmImportUrl');
+            const cancelImportBtn = document.getElementById('cancelImport');
+            const toastEl = document.getElementById('toast');
+            
+            // --- Theme Management ---
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = themeToggle.querySelector('i');
+            let currentTheme = 'dark'; 
+
+            const lightTileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO' });
+            const darkTileLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO' });
+
+            function setTheme(theme) {
+                localStorage.setItem('theme', theme);
+                currentTheme = theme;
+                if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    themeIcon.classList.replace('fa-moon', 'fa-sun');
+                    if (map.hasLayer(lightTileLayer)) map.removeLayer(lightTileLayer);
+                    darkTileLayer.addTo(map);
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    themeIcon.classList.replace('fa-sun', 'fa-moon');
+                    if (map.hasLayer(darkTileLayer)) map.removeLayer(darkTileLayer);
+                    lightTileLayer.addTo(map);
+                }
+            }
+            themeToggle.addEventListener('click', () => setTheme(currentTheme === 'dark' ? 'light' : 'dark'));
+
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+
+            // --- Funzioni di utilità ---
+            const showToast = (message, isError = false) => {
+                toastEl.textContent = message;
+                toastEl.className = `fixed bottom-5 right-5 text-white py-2 px-4 rounded-lg shadow-md opacity-0 transform translate-y-10 z-[1030] ${isError ? 'bg-red-500' : 'bg-green-500'}`;
+                toastEl.classList.remove('opacity-0', 'translate-y-10');
+                setTimeout(() => toastEl.classList.add('opacity-0', 'translate-y-10'), 3000);
+            };
+
+            function downloadJSON(data, filename) {
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+                document.body.appendChild(a).click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Esportazione completata!');
+            }
+            
+            const handleResize = () => {
+                if (window.innerWidth < 768) sidebar.classList.add('translate-x-full');
+                else sidebar.classList.remove('translate-x-full');
+                setTimeout(() => map.invalidateSize(), 350);
+            };
+
+            menuToggle.addEventListener('click', e => { e.stopPropagation(); sidebar.classList.toggle('translate-x-full'); });
+            document.getElementById('map').addEventListener('click', () => { if (window.innerWidth < 768 && !sidebar.classList.contains('translate-x-full')) sidebar.classList.add('translate-x-full'); });
+            window.addEventListener('resize', handleResize);
+            
+             // --- Funzioni di conversione data/ora ---
+             function unixToDateTimeLocalString(unix) { return unix ? new Date((unix * 1000) - (new Date().getTimezoneOffset() * 60000)).toISOString().slice(0, 16) : ''; }
+             function dateTimeLocalStringToUnix(str) { return Math.floor(new Date(str).getTime() / 1000); }
+             function formatDisplayDate(unix) { return unix ? new Date(unix * 1000).toLocaleString('it-IT', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'N/D'; }
+
+            // --- Funzioni principali ---
+            const processLoadedData = (data) => {
+                if (!data || !data.destinations) {
+                    showToast('Formato JSON non valido o manca la chiave "destinations".', true);
+                    loaderEl.style.display = 'block';
+                    loaderEl.innerText = "Formato dati non valido.";
+                    return;
+                }
+                detectedFormat = Array.isArray(data.destinations) ? 'array' : 'object';
+                let rawStops = Object.values(data.destinations);
+
+                let processedStops = rawStops.map(stop => ({
+                    ...stop,
+                    lat: stop.lat ?? stop.location?.lat,
+                    lng: stop.lng ?? stop.location?.lng,
+                    unixarrival: stop.unixarrival ?? (stop.arrival / 1000),
+                    unixdeparture: stop.unixdeparture ?? (stop.departure ? stop.departure / 1000 : null),
+                })).filter(stop => stop.lat != null && stop.lng != null);
+
+                if (processedStops.length > 0) {
+                    const dataYear = new Date(processedStops[0].unixarrival * 1000).getFullYear();
+                    const currentYear = new Date().getFullYear();
+                    if (dataYear !== currentYear) {
+                        showToast(`Date aggiornate dal ${dataYear} al ${currentYear}!`);
+                        processedStops.forEach(stop => {
+                            const arrivalDate = new Date(stop.unixarrival * 1000);
+                            arrivalDate.setFullYear(currentYear);
+                            stop.unixarrival = Math.floor(arrivalDate.getTime() / 1000);
+                            if (stop.unixdeparture) {
+                                const departureDate = new Date(stop.unixdeparture * 1000);
+                                departureDate.setFullYear(currentYear);
+                                stop.unixdeparture = Math.floor(departureDate.getTime() / 1000);
+                            }
+                        });
+                    }
+                }
+                stops = processedStops.map((stop, index) => ({ ...stop, id: Date.now() + index }));
+                loaderEl.style.display = 'none';
+                stopsListEl.classList.remove('hidden');
+                sortAndRender();
+                showToast(`Percorso caricato in formato ${detectedFormat}!`);
+            };
+            
+            async function loadRouteFromUrl(url) {
+                 loaderEl.style.display = 'block';
+                 loaderEl.innerText = 'Caricamento percorso...';
+                 stopsListEl.classList.add('hidden');
+                 try {
+                    const response = await fetch(url);
+                    if (!response.ok) throw new Error(`Errore HTTP: ${response.status}`);
+                    processLoadedData(await response.json());
+                 } catch (error) {
+                    loaderEl.innerText = "Errore nel caricamento del percorso.";
+                    showToast(`Errore: ${error.message}`, true);
+                 }
+            }
+            
+            function sortAndRender() {
+                stops.sort((a, b) => a.unixarrival - b.unixarrival);
+                renderStopsList();
+                updateMap();
+            }
+
+            function renderStopsList() {
+                stopsListEl.innerHTML = '';
+                stops.forEach((stop, index) => {
+                    const stopEl = document.createElement('div');
+                    stopEl.className = 'stop-item p-3 border-b border-[var(--glass-border)]';
+                    stopEl.dataset.id = stop.id;
+                    const presentsDelivered = stop.presentsDelivered || stop.eggsdelivered || 0;
+                    const isGift = presentsDelivered > 0;
+                    let departureHTML = ('unixdeparture' in stop || 'departure' in stop) ? `<div class="text-sm text-[var(--text-muted-color)] mt-1">Partenza: <input type="datetime-local" value="${unixToDateTimeLocalString(stop.unixdeparture)}" class="departure-time-input bg-transparent border-0 p-0 focus:ring-1 focus:ring-[var(--input-focus-ring)] rounded" style="color-scheme: inherit;"></div>` : '';
+                    const regionDisplay = stop.region ? `${stop.region}${stop.countrycode ? ` (${stop.countrycode.toUpperCase()})` : ''}` : '';
+
+                    stopEl.innerHTML = `<div class="flex items-start">
+                            <div class="drag-handle text-[var(--text-muted-color)] mr-3 pt-1"><i class="fas fa-grip-vertical"></i></div>
+                            <div class="flex-shrink-0 w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center font-bold mr-3 text-sm">${index + 1}</div>
+                            <div class="flex-grow">
+                                <input type="text" value="${stop.city}" class="stop-name-input font-semibold bg-transparent border-0 p-0 focus:ring-1 focus:ring-[var(--input-focus-ring)] rounded w-full">
+                                <div class="text-xs text-gray-400 truncate">${regionDisplay}</div>
+                                <div class="text-sm text-[var(--text-muted-color)] mt-1">Arrivo: <input type="datetime-local" value="${unixToDateTimeLocalString(stop.unixarrival)}" class="arrival-time-input bg-transparent border-0 p-0 focus:ring-1 focus:ring-[var(--input-focus-ring)] rounded"></div>
+                                ${departureHTML}
+                                <div class="gift-container ${isGift ? 'flex' : 'hidden'} items-center mt-2 text-yellow-400 text-sm">
+                                    <i class="fas fa-gift mr-2"></i><span class="presents-display cursor-pointer">${new Intl.NumberFormat('it-IT').format(presentsDelivered)}</span><input type="number" value="${presentsDelivered}" class="presents-input bg-transparent border-0 p-0 w-24 focus:ring-1 focus:ring-yellow-400 rounded hidden">
+                                </div></div>
+                            <button class="delete-stop-btn text-red-400 hover:text-red-200 transition duration-200 ml-3"><i class="fas fa-trash-alt"></i></button>
+                        </div>`;
+                    stopsListEl.appendChild(stopEl);
+                });
+                addEventListenersToStops();
+                if (sortable) sortable.destroy();
+                sortable = new Sortable(stopsListEl, { handle: '.drag-handle', animation: 150, onEnd: evt => { const [moved] = stops.splice(evt.oldIndex, 1); stops.splice(evt.newIndex, 0, moved); sortAndRender(); } });
+            }
+
+            function addEventListenersToStops() {
+                document.querySelectorAll('.stop-item').forEach(el => {
+                    const stop = stops.find(s => s.id == el.dataset.id);
+                    if (!stop) return;
+                    el.querySelector('.stop-name-input').addEventListener('change', e => { stop.city = e.target.value; updateMap(); });
+                    el.querySelector('.arrival-time-input').addEventListener('change', e => { stop.unixarrival = dateTimeLocalStringToUnix(e.target.value); if ('unixdeparture' in stop || 'departure' in stop) { stop.unixdeparture = stop.unixarrival + 60; } sortAndRender(); });
+                    const depInput = el.querySelector('.departure-time-input');
+                    if(depInput) depInput.addEventListener('change', e => { stop.unixdeparture = dateTimeLocalStringToUnix(e.target.value); sortAndRender(); });
+                    
+                    const pDisplay = el.querySelector('.presents-display');
+                    const pInput = el.querySelector('.presents-input');
+                    pDisplay.addEventListener('click', () => { pDisplay.classList.add('hidden'); pInput.classList.remove('hidden'); pInput.focus(); pInput.select(); });
+                    const handlePresentsUpdate = e => {
+                        const val = parseInt(e.target.value.replace(/\./g, ''), 10) || 0;
+                        stop.presentsDelivered = stop.eggsdelivered = val;
+                        pDisplay.textContent = new Intl.NumberFormat('it-IT').format(val);
+                        el.querySelector('.gift-container').classList.toggle('hidden', val <= 0);
+                        pInput.value = val;
+                        updateMap();
+                        pInput.classList.add('hidden');
+                        pDisplay.classList.remove('hidden');
+                    };
+                    pInput.addEventListener('blur', handlePresentsUpdate);
+                    pInput.addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+                    el.querySelector('.delete-stop-btn').addEventListener('click', () => { stops = stops.filter(s => s.id != stop.id); sortAndRender(); });
+                });
+            }
+
+            function updateMap() {
+                markers.clearLayers();
+                if (polyline) map.removeLayer(polyline);
+                if (stops.length === 0) return;
+                const latLngs = stops.map(s => (s.lat && s.lng) ? [s.lat, s.lng] : null).filter(Boolean);
+                stops.forEach((stop, index) => {
+                    if (stop.lat && stop.lng) {
+                        const presents = stop.presentsDelivered || stop.eggsdelivered || 0;
+                        let popup = `<b>${index + 1}. ${stop.city}</b>${stop.region ? `<br><small>${stop.region}</small>`:''}<br>Arrivo: ${formatDisplayDate(stop.unixarrival)}`;
+                        if (stop.unixdeparture) popup += `<br>Partenza: ${formatDisplayDate(stop.unixdeparture)}`;
+                        if (presents > 0) popup += `<br>Regali: ${new Intl.NumberFormat('it-IT').format(presents)}`;
+                        const icon = L.divIcon({ html: `<div class="w-6 h-6 bg-red-600 text-white rounded-full flex items-center justify-center font-bold border-2 border-white shadow-lg text-xs">${index + 1}</div>`, className: 'custom-div-icon', iconSize: [24, 24], iconAnchor: [12, 12] });
+                        markers.addLayer(L.marker([stop.lat, stop.lng], { icon }).bindPopup(popup));
+                    }
+                });
+                if (latLngs.length > 1) {
+                    polyline = L.polyline(latLngs, { color: '#fca5a5', weight: 3, dashArray: '5, 10' }).addTo(map);
+                    try { map.fitBounds(markers.getBounds().pad(0.2)); } catch (e) { console.warn(e); }
+                } else if (latLngs.length === 1) { map.setView(latLngs[0], 13); }
+            }
+            
+            loadRouteFromUrl('https://firebasestorage.googleapis.com/v0/b/santa-tracker-firebase.appspot.com/o/route%2Fsanta_en.json?alt=media&2018b');
+            
+            addStopBtn.addEventListener('click', () => {
+                addStopModalEl.classList.add('flex');
+                addStopModalEl.classList.remove('hidden');
+                addStopModalEl.innerHTML = `<div class="p-6 rounded-lg shadow-xl w-full max-w-md glassmorphism">
+                        <h2 class="text-3xl font-bold mb-4 text-center">Nuovo Regalo da Consegnare</h2>
+                        <div class="mb-4 relative"><label for="stopNameInput" class="block text-sm font-medium">Nome fermata</label><div class="flex items-center"><input type="text" id="stopNameInput" class="mt-1 block w-full border-0 bg-[var(--input-bg)] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--input-focus-ring)] sm:text-sm" placeholder="Es: Roma, Italia"><div id="geocoding-spinner" class="absolute right-3 top-7 hidden"><i class="fas fa-spinner fa-spin"></i></div></div></div>
+                        <div class="grid grid-cols-2 gap-4 mb-4"><div><label for="stopLatInput" class="block text-sm font-medium">Latitudine</label><input type="number" id="stopLatInput" class="mt-1 block w-full border-0 bg-[var(--input-bg)] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--input-focus-ring)] sm:text-sm" placeholder="Autocompletato"></div><div><label for="stopLngInput" class="block text-sm font-medium">Longitudine</label><input type="number" id="stopLngInput" class="mt-1 block w-full border-0 bg-[var(--input-bg)] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--input-focus-ring)] sm:text-sm" placeholder="Autocompletato"></div></div>
+                        <input type="hidden" id="stopRegionInput"><input type="hidden" id="stopCountryCodeInput">
+                        <div class="mb-4"><label for="stopTimeInput" class="block text-sm font-medium">Data e Ora di Arrivo</label><input type="datetime-local" id="stopTimeInput" class="mt-1 block w-full border-0 bg-[var(--input-bg)] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--input-focus-ring)] sm:text-sm"></div>
+                        <div class="mb-4"><label for="stopPresentsInput" class="block text-sm font-medium">Regali Consegnati</label><input type="number" id="stopPresentsInput" class="mt-1 block w-full border-0 bg-[var(--input-bg)] rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--input-focus-ring)] sm:text-sm" value="0" min="0" disabled></div>
+                        <div class="flex justify-end space-x-2"><button id="cancelAddStopBtn" class="bg-gray-300 text-gray-800 px-4 py-2 rounded-lg hover:bg-gray-400 btn-festive">Annulla</button><button id="confirmAddStopBtn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 btn-festive">Aggiungi</button></div>
+                    </div>`;
+
+                document.getElementById('stopNameInput').addEventListener('blur', async e => {
+                    if (!e.target.value.trim()) return;
+                    document.getElementById('geocoding-spinner').classList.remove('hidden');
+                    try {
+                        const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(e.target.value)}&format=json&limit=1&addressdetails=1&accept-language=en`);
+                        const data = await res.json();
+                        if (data && data.length > 0) {
+                            const { lat, lon, address } = data[0];
+                            document.getElementById('stopLatInput').value = parseFloat(lat).toFixed(6);
+                            document.getElementById('stopLngInput').value = parseFloat(lon).toFixed(6);
+                            document.getElementById('stopRegionInput').value = address.country || '';
+                            document.getElementById('stopCountryCodeInput').value = address.country_code || '';
+                            showToast('Coordinate trovate!');
+                        } else showToast('Città non trovata. Inserisci coordinate manuali.', true);
+                    } catch (err) { showToast('Errore geocoding.', true); } 
+                    finally { document.getElementById('geocoding-spinner').classList.add('hidden'); }
+                });
+                document.getElementById('stopTimeInput').addEventListener('change', e => {
+                    const presentsInput = document.getElementById('stopPresentsInput');
+                    presentsInput.disabled = false;
+                    const newTime = dateTimeLocalStringToUnix(e.target.value);
+                    if (!newTime || stops.length < 2) { presentsInput.value = 0; return; }
+                    let prevStop = null, nextStop = null;
+                    for(const s of stops) { const p = s.presentsDelivered || s.eggsdelivered || 0; if (s.unixarrival < newTime && p > 0) prevStop = s; if (s.unixarrival > newTime && p > 0 && !nextStop) nextStop = s; }
+                    if(prevStop && nextStop) {
+                        const p1 = prevStop.presentsDelivered || prevStop.eggsdelivered || 0, p2 = nextStop.presentsDelivered || nextStop.eggsdelivered || 0;
+                        const ratio = (newTime - prevStop.unixarrival) / (nextStop.unixarrival - prevStop.unixarrival);
+                        presentsInput.value = Math.round(p1 + ratio * (p2 - p1));
+                    } else if (prevStop) { presentsInput.value = prevStop.presentsDelivered || prevStop.eggsdelivered || 0; }
+                });
+                document.getElementById('cancelAddStopBtn').addEventListener('click', () => addStopModalEl.classList.add('hidden'));
+                document.getElementById('confirmAddStopBtn').addEventListener('click', () => {
+                    const name = document.getElementById('stopNameInput').value, lat = parseFloat(document.getElementById('stopLatInput').value), lng = parseFloat(document.getElementById('stopLngInput').value), timeStr = document.getElementById('stopTimeInput').value;
+                    if (name && !isNaN(lat) && !isNaN(lng) && timeStr) {
+                        const arrival = dateTimeLocalStringToUnix(timeStr);
+                        stops.push({ id: Date.now(), city: name, lat, lng, region: document.getElementById('stopRegionInput').value, countrycode: document.getElementById('stopCountryCodeInput').value, unixarrival: arrival, unixdeparture: arrival + 60, presentsDelivered: parseInt(document.getElementById('stopPresentsInput').value) || 0, isNew: true });
+                        sortAndRender(); addStopModalEl.classList.add('hidden'); showToast('Fermata aggiunta!');
+                    } else { showToast('Compila tutti i campi!', true); }
+                });
+            });
+
+            map.on('click', e => { if(!addStopModalEl.classList.contains('hidden')) { document.getElementById('stopLatInput').value = e.latlng.lat.toFixed(6); document.getElementById('stopLngInput').value = e.latlng.lng.toFixed(6); } });
+
+            importBtn.addEventListener('click', () => importModalEl.classList.remove('hidden'));
+            cancelImportBtn.addEventListener('click', () => importModalEl.classList.add('hidden'));
+            triggerImportFileBtn.addEventListener('click', () => importFileEl.click());
+            importFileEl.addEventListener('change', e => { const f = e.target.files[0]; if (f) { const r = new FileReader(); r.onload = ev => { try { processLoadedData(JSON.parse(ev.target.result)); } catch { showToast('File JSON non valido.', true) } }; r.readAsText(f); importModalEl.classList.add('hidden'); } });
+            confirmImportUrlBtn.addEventListener('click', () => { const url = document.getElementById('importUrl').value; if (url) { loadRouteFromUrl(url); importModalEl.classList.add('hidden'); } else { showToast('Inserisci un URL valido.', true); } });
+            
+            const createCleanStop = (stop, format) => {
+                const baseObj = (format === 'object') ? { weather: {}, unixarrival: 0, city: "", region: "", countrycode: "", eggsdelivered: 0, carrotseaten: 0, lat: 0, lng: 0, population: 0, population_year: "", elevation: 0, timezone: "", srclink: "", descr: "", "distance-km": 0, "distance-mi": 0, "speed-kph": 0.0, "speed-mph": 0.0 } : { id: "", city: "", region: "", arrival: 0, details: {}, location: {lat:0, lng:0}, departure: 0, population: "", presentsDelivered: 0 };
+                let cleanStop = { ...baseObj, ...stop };
+                if (format === 'object') {
+                    const p = stop.presentsDelivered || stop.eggsdelivered || 0;
+                    cleanStop.unixarrival = stop.unixarrival || (stop.arrival ? stop.arrival / 1000 : 0);
+                    cleanStop.presentsDelivered = undefined;
+                    cleanStop.eggsdelivered = p;
+                    cleanStop.lat = stop.lat || stop.location?.lat || 0;
+                    cleanStop.lng = stop.lng || stop.location?.lng || 0;
+                } else {
+                    cleanStop.arrival = (stop.unixarrival || 0) * 1000;
+                    cleanStop.departure = (stop.unixdeparture || 0) * 1000;
+                    cleanStop.location = { lat: stop.lat || stop.location?.lat || 0, lng: stop.lng || stop.location?.lng || 0 };
+                    cleanStop.presentsDelivered = stop.presentsDelivered || stop.eggsdelivered || 0;
+                }
+                ['id', 'isNew', 'lat', 'lng', 'unixarrival', 'unixdeparture'].forEach(k => delete cleanStop[k]);
+                return cleanStop;
+            };
+
+            const exportData = (format) => {
+                 if (format === 'array') downloadJSON({ destinations: stops.map(s => createCleanStop(s, 'array')) }, "percorso_array_GST.json");
+                 else downloadJSON({ destinations: stops.reduce((acc, s, i) => { acc[i] = createCleanStop(s, 'object'); return acc; }, {}) }, "percorso_oggetto_TEBCC.json");
+                 document.getElementById('exportModal').classList.add('hidden');
+            }
+            exportBtn.addEventListener('click', () => {
+                const modal = document.getElementById('exportModal');
+                modal.classList.remove('hidden');
+                document.getElementById('exportAsArrayBtn').onclick = () => exportData('array');
+                document.getElementById('exportAsObjectBtn').onclick = () => exportData('object');
+                document.getElementById('cancelExport').onclick = () => modal.classList.add('hidden');
+            });
+            handleResize();
+        });
+    </script>
+</body>
+</html>
