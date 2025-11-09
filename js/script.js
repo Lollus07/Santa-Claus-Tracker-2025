@@ -276,25 +276,55 @@ function initSidebar() {
 }
 
 function isGameLocked(modalId) {
-    const gameId = modalId.replace('GameModal', '').replace('Modal','');
-    const gamesToLock = ['simon', 'sorter', 'quiz', 'g2048'];
-    const currentMonth = new Date().getMonth(); // Gennaio = 0, Novembre = 10
-    const unlockMonth = 10;
-    return gamesToLock.includes(gameId) && currentMonth < unlockMonth;
+    const gameId = modalId.replace('GameModal', '').replace('Modal', '');
+    const today = new Date();
+    const currentMonth = today.getMonth(); // Gennaio = 0, Dicembre = 11
+    const currentDay = today.getDate();
+
+    const gamesToLock = {
+        'simon': { month: 10, day: 1 }, // sbloccato dal 1 novembre
+        'sorter': { month: 10, day: 1 },
+        'quiz': { month: 10, day: 1 },
+        'g2048': { month: 10, day: 1 },
+        'game1': { month: 11, day: 1 },
+        'game2': { month: 11, day: 4 },
+        'game3': { month: 11, day: 8 },
+        'game4': { month: 11, day: 12 }
+    };
+
+    if (gamesToLock[gameId]) {
+        const unlockDate = gamesToLock[gameId];
+        if (currentMonth < unlockDate.month || (currentMonth === unlockDate.month && currentDay < unlockDate.day)) {
+            return true;
+        }
+    }
+    return false;
 }
 
 function initGameLocks() {
-    const currentMonth = new Date().getMonth();
-    const unlockMonth = 10;
-    const gamesToLock = ['simon', 'sorter', 'quiz', 'g2048'];
+    const today = new Date();
+    const currentMonth = today.getMonth();
+    const currentDay = today.getDate();
 
-    if (currentMonth < unlockMonth) {
-        gamesToLock.forEach(gameId => {
+    const gamesToLock = {
+        'simon': { month: 10, day: 1 },
+        'sorter': { month: 10, day: 1 },
+        'quiz': { month: 10, day: 1 },
+        'g2048': { month: 10, day: 1 },
+        'game1': { month: 11, day: 1 },
+        'game2': { month: 11, day: 4 },
+        'game3': { month: 11, day: 8 },
+        'game4': { month: 11, day: 12 }
+    };
+
+    for (const gameId in gamesToLock) {
+        const unlockDate = gamesToLock[gameId];
+        if (currentMonth < unlockDate.month || (currentMonth === unlockDate.month && currentDay < unlockDate.day)) {
             const desktopBuilding = document.getElementById(gameId + '-game');
             if (desktopBuilding) desktopBuilding.querySelector('.building-visual')?.classList.add('locked');
-            const mobileButton = document.querySelector(`button[onclick*="'${gameId}GameModal'"]`);
+            const mobileButton = document.querySelector(`button[onclick*="'${gameId}Modal'"]`);
             if (mobileButton) mobileButton.classList.add('locked');
-        });
+        }
     }
 }
 
@@ -395,7 +425,7 @@ function initCarousel() {
     if (!track) return;
 
     let currentPage = 0;
-    const totalPages = 3;
+    const totalPages = 4;
 
     const updateButtons = () => {
         prevBtn.disabled = currentPage === 0;
@@ -555,29 +585,39 @@ async function checkReply() {
 }
 
 // --- News & Stables ---
-function getWeekNumber(d) {
-    d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-    d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
-    var yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-    return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-}
-
 function getLatestNews(showAlert = false) {
-    if (!translations.weeklyNews) return;
-    const week = getWeekNumber(new Date());
-    const newsData = translations.weeklyNews;
-    const currentNews = newsData[week] || newsData.default;
+    if (!translations.dailyNews) return;
 
     const today = new Date();
-    const dayOfWeek = today.getDay();
-    const diffToMonday = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
-    const mondayDate = new Date(today.setDate(diffToMonday));
-    const formattedDate = new Intl.DateTimeFormat(currentLang, { day: 'numeric', month: 'long', year: 'numeric' }).format(mondayDate);
+    const month = today.getMonth() + 1; // 1-12
+    const day = today.getDate(); // 1-31
+    const dateKey = `${month}-${day}`;
 
-    document.getElementById('news-date').textContent = translations.newsEdition.replace('{date}', formattedDate);
-    document.getElementById('news-headline').textContent = currentNews.headline;
-    document.getElementById('news-body').textContent = currentNews.body;
-    if (showAlert) showCustomAlert("newsUpdated");
+    const newsData = translations.dailyNews;
+    const currentNews = newsData[dateKey] || newsData.default;
+
+    const formattedDate = new Intl.DateTimeFormat(currentLang, { month: 'long', day: 'numeric' }).format(today);
+
+    // Update the news title with the dynamic date
+    const newsTitle = document.querySelector('#newsModal .modal-content h2');
+    if (newsTitle) {
+        let titleText = translations.newsTitle || 'North Pole News ({date})';
+        newsTitle.textContent = titleText.replace('{date}', formattedDate);
+    }
+
+    const newsHeadlineEl = document.getElementById('news-headline');
+    if (newsHeadlineEl) {
+        newsHeadlineEl.textContent = currentNews.headline;
+    }
+
+    const newsBodyEl = document.getElementById('news-body');
+    if (newsBodyEl) {
+        newsBodyEl.textContent = currentNews.body;
+    }
+
+    if (showAlert) {
+        showCustomAlert("newsUpdated");
+    }
 }
 
 function showReindeerFact() {
