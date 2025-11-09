@@ -275,57 +275,73 @@ function initSidebar() {
     document.getElementById('sidebar-overlay').addEventListener('click', toggleSidebar);
 }
 
-function isGameLocked(modalId) {
-    const gameId = modalId.replace('GameModal', '').replace('Modal', '');
-    const today = new Date();
-    const currentMonth = today.getMonth(); // Gennaio = 0, Dicembre = 11
-    const currentDay = today.getDate();
+// NEW Advent Calendar Logic
+const adventGames = {
+    'rocketGameModal': { day: 1, month: 11 }, // Dec 1
+    'forza4GameModal': { day: 2, month: 11 }, // Dec 2
+    'crismasCardGameModal': { day: 3, month: 11 }, // Dec 3
+    'danceGameModal': { day: 4, month: 11 }  // Dec 4
+};
 
-    const gamesToLock = {
-        'simon': { month: 10, day: 1 }, // sbloccato dal 1 novembre
-        'sorter': { month: 10, day: 1 },
-        'quiz': { month: 10, day: 1 },
-        'g2048': { month: 10, day: 1 },
-        'game1': { month: 11, day: 1 },
-        'game2': { month: 11, day: 4 },
-        'game3': { month: 11, day: 8 },
-        'game4': { month: 11, day: 12 }
-    };
+function getGameLockStatus(modalId) {
+    const gameId = modalId.replace('GameModal', '').replace('Modal','');
+    const now = new Date();
+    const currentMonth = now.getMonth(); // Jan is 0
+    const currentDay = now.getDate();
+    const currentYear = now.getFullYear();
 
-    if (gamesToLock[gameId]) {
-        const unlockDate = gamesToLock[gameId];
-        if (currentMonth < unlockDate.month || (currentMonth === unlockDate.month && currentDay < unlockDate.day)) {
-            return true;
+    // Original game lock logic (November lock)
+    const gamesToLock = ['simon', 'sorter', 'quiz', 'g2048'];
+    const unlockMonth = 10; // November
+    if (gamesToLock.includes(gameId) && currentMonth < unlockMonth) {
+        return { locked: true, messageKey: 'gameLocked' };
+    }
+
+    // New Advent Calendar logic
+    const adventGameData = adventGames[modalId];
+    if (adventGameData) {
+        const unlockDate = new Date(currentYear, adventGameData.month, adventGameData.day);
+        if (now < unlockDate) {
+            const formattedDate = new Intl.DateTimeFormat(currentLang, { day: 'numeric', month: 'long' }).format(unlockDate);
+            const message = (translations.alerts?.adventGameLocked || "This game will unlock on {date}.").replace('{date}', formattedDate);
+            return { locked: true, message: message, isCustomMessage: true };
         }
     }
-    return false;
+
+    return { locked: false };
 }
 
+
 function initGameLocks() {
-    const today = new Date();
-    const currentMonth = today.getMonth();
-    const currentDay = today.getDate();
+    const now = new Date();
+    const currentMonth = now.getMonth();
+    const currentYear = now.getFullYear();
 
-    const gamesToLock = {
-        'simon': { month: 10, day: 1 },
-        'sorter': { month: 10, day: 1 },
-        'quiz': { month: 10, day: 1 },
-        'g2048': { month: 10, day: 1 },
-        'game1': { month: 11, day: 1 },
-        'game2': { month: 11, day: 4 },
-        'game3': { month: 11, day: 8 },
-        'game4': { month: 11, day: 12 }
-    };
+    // Original lock
+    const unlockMonth = 10; // November
+    const gamesToLock = ['simon', 'sorter', 'quiz', 'g2048'];
 
-    for (const gameId in gamesToLock) {
-        const unlockDate = gamesToLock[gameId];
-        if (currentMonth < unlockDate.month || (currentMonth === unlockDate.month && currentDay < unlockDate.day)) {
+    if (currentMonth < unlockMonth) {
+        gamesToLock.forEach(gameId => {
             const desktopBuilding = document.getElementById(gameId + '-game');
             if (desktopBuilding) desktopBuilding.querySelector('.building-visual')?.classList.add('locked');
-            const mobileButton = document.querySelector(`button[onclick*="'${gameId}Modal'"]`);
+            const mobileButton = document.querySelector(`button[onclick*="'${gameId}GameModal'"]`);
+            if (mobileButton) mobileButton.classList.add('locked');
+        });
+    }
+
+    // New advent lock
+    Object.keys(adventGames).forEach(modalId => {
+        const gameData = adventGames[modalId];
+        const unlockDate = new Date(currentYear, gameData.month, gameData.day);
+        if (now < unlockDate) {
+            const gameId = modalId.replace('GameModal', '');
+            const desktopBuilding = document.getElementById(gameId + '-game');
+            if (desktopBuilding) desktopBuilding.querySelector('.building-visual')?.classList.add('locked');
+            const mobileButton = document.querySelector(`button[onclick*="'${modalId}'"]`);
             if (mobileButton) mobileButton.classList.add('locked');
         }
-    }
+    });
 }
 
 function openTrackerModal() {
@@ -339,8 +355,13 @@ function openTrackerModal() {
 }
 
 function openModal(modalId) {
-    if (isGameLocked(modalId)) {
-        showCustomAlert('gameLocked', 'info');
+    const lockStatus = getGameLockStatus(modalId);
+    if (lockStatus.locked) {
+        if (lockStatus.isCustomMessage) {
+            showCustomAlert(lockStatus.message, 'info');
+        } else {
+            showCustomAlert(lockStatus.messageKey, 'info');
+        }
         return;
     }
     const modal = document.getElementById(modalId);
@@ -380,6 +401,13 @@ function openModal(modalId) {
             audio.pause();
         }
     }
+    // New iframe games
+    if (modalId === 'rocketGameModal') {
+        document.getElementById('rocket-game-iframe').src = 'https://www.simmer.io/embed/96924/104256';
+    }
+    if (modalId === 'forza4GameModal') {
+        document.getElementById('forza4-game-iframe').src = 'https://www.simmer.io/embed/37841/88761';
+    }
 }
 
 function closeModal(modalId) {
@@ -405,11 +433,23 @@ function closeModal(modalId) {
              audio.play();
         }
     }
+    // New iframe games
+    if (modalId === 'rocketGameModal') {
+        document.getElementById('rocket-game-iframe').src = 'about:blank';
+    }
+    if (modalId === 'forza4GameModal') {
+        document.getElementById('forza4-game-iframe').src = 'about:blank';
+    }
 }
 
 function handleBuildingClick(modalId, element) {
-    if (isGameLocked(modalId)) {
-        showCustomAlert('gameLocked', 'info');
+    const lockStatus = getGameLockStatus(modalId);
+    if (lockStatus.locked) {
+        if (lockStatus.isCustomMessage) {
+            showCustomAlert(lockStatus.message, 'info');
+        } else {
+            showCustomAlert(lockStatus.messageKey, 'info');
+        }
         return;
     }
     element.classList.add('is-clicked');
@@ -589,35 +629,19 @@ function getLatestNews(showAlert = false) {
     if (!translations.dailyNews) return;
 
     const today = new Date();
-    const month = today.getMonth() + 1; // 1-12
-    const day = today.getDate(); // 1-31
+    const month = today.getMonth() + 1; // Month is 0-indexed
+    const day = today.getDate();
     const dateKey = `${month}-${day}`;
 
     const newsData = translations.dailyNews;
     const currentNews = newsData[dateKey] || newsData.default;
 
-    const formattedDate = new Intl.DateTimeFormat(currentLang, { month: 'long', day: 'numeric' }).format(today);
+    const formattedDate = new Intl.DateTimeFormat(currentLang, { day: 'numeric', month: 'long', year: 'numeric' }).format(today);
 
-    // Update the news title with the dynamic date
-    const newsTitle = document.querySelector('#newsModal .modal-content h2');
-    if (newsTitle) {
-        let titleText = translations.newsTitle || 'North Pole News ({date})';
-        newsTitle.textContent = titleText.replace('{date}', formattedDate);
-    }
-
-    const newsHeadlineEl = document.getElementById('news-headline');
-    if (newsHeadlineEl) {
-        newsHeadlineEl.textContent = currentNews.headline;
-    }
-
-    const newsBodyEl = document.getElementById('news-body');
-    if (newsBodyEl) {
-        newsBodyEl.textContent = currentNews.body;
-    }
-
-    if (showAlert) {
-        showCustomAlert("newsUpdated");
-    }
+    document.getElementById('news-date').textContent = formattedDate;
+    document.getElementById('news-headline').textContent = currentNews.headline;
+    document.getElementById('news-body').textContent = currentNews.body;
+    if (showAlert) showCustomAlert("newsUpdated");
 }
 
 function showReindeerFact() {

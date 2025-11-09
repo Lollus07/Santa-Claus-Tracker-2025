@@ -211,6 +211,10 @@
         #sorter-game .building-base { background-color: #ff69b4; }
         #quiz-game .building-base { background-color: #9370DB; }
         #g2048-game .building-base { background-color: #333; }
+        #rocket-game .building-base { background-color: #00ced1; }
+        #forza4-game .building-base { background-color: #ffc107; }
+        #stacker-game .building-base { background-color: #17a2b8; }
+        #snowball-game .building-base { background-color: #6f42c1; }
 
         /* Stile Modali (comune) */
         .modal-backdrop {
@@ -264,6 +268,8 @@
         .btn-cyan { background-color: #00ced1; }
         .btn-dark { background-color: #333; }
         .btn-medium-purple { background-color: #9370DB; }
+        .btn-info { background-color: #17a2b8; }
+        .btn-purple-dark { background-color: #6f42c1; }
 
         .game-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.6); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border-radius: 8px; }
 
@@ -541,25 +547,25 @@
                         </div>
                         <!-- Pagina 4 - Nuovi Giochi -->
                         <div class="flex w-full flex-shrink-0">
-                            <div id="game1-game" class="building-container">
-                                <div class="building-visual" onclick="handleBuildingClick('game1Modal', this.parentElement)">
-                                    <div class="roof"><div class="chimney"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🎁</span></div>
-                                </div><h3 class="title-font building-label" data-key="game1Label">Game 1</h3>
+                            <div id="rocket-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('rocketModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🚀</span></div>
+                                </div><h3 class="title-font building-label" data-key="rocketLabel">Rocket</h3>
                             </div>
-                            <div id="game2-game" class="building-container">
-                                <div class="building-visual" onclick="handleBuildingClick('game2Modal', this.parentElement)">
-                                    <div class="roof"><div class="chimney" style="right: auto; left: 30px;"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🎄</span></div>
-                                </div><h3 class="title-font building-label" data-key="game2Label">Game 2</h3>
+                            <div id="forza4-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('forza4Modal', this.parentElement)">
+                                    <div class="roof"><div class="chimney" style="right: auto; left: 30px;"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🔵</span></div>
+                                </div><h3 class="title-font building-label" data-key="forza4Label">Forza 4</h3>
                             </div>
-                            <div id="game3-game" class="building-container">
-                                <div class="building-visual" onclick="handleBuildingClick('game3Modal', this.parentElement)">
-                                    <div class="roof"><div class="chimney"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">❄️</span></div>
-                                </div><h3 class="title-font building-label" data-key="game3Label">Game 3</h3>
+                            <div id="stacker-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('stackerModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🏗️</span></div>
+                                </div><h3 class="title-font building-label" data-key="stackerLabel">Stacker</h3>
                             </div>
-                            <div id="game4-game" class="building-container">
-                                <div class="building-visual" onclick="handleBuildingClick('game4Modal', this.parentElement)">
-                                    <div class="roof"><div class="chimney" style="right: auto; left: 30px;"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🔔</span></div>
-                                </div><h3 class="title-font building-label" data-key="game4Label">Game 4</h3>
+                            <div id="snowball-game" class="building-container">
+                                <div class="building-visual" onclick="handleBuildingClick('snowballModal', this.parentElement)">
+                                    <div class="roof"><div class="chimney" style="right: auto; left: 30px;"></div></div><div class="building-base"><span class="text-5xl" style="text-shadow: 2px 2px 4px #000;">🥎</span></div>
+                                </div><h3 class="title-font building-label" data-key="snowballLabel">Snowball</h3>
                             </div>
                         </div>
                     </div>
@@ -615,10 +621,10 @@
                      <button onclick="openModal('sorterGameModal')" class="skeu-button btn-pink w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">✨</span><span class="text-sm font-semibold" data-key="sorterLabel">Sorter</span></button>
                      <button onclick="openModal('quizGameModal')" class="skeu-button btn-medium-purple w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">❓</span><span class="text-sm font-semibold" data-key="quizLabel">Quiz</span></button>
                      <button onclick="openModal('g2048GameModal')" class="skeu-button btn-dark w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🔢</span><span class="text-sm font-semibold" data-key="g2048Label">2048</span></button>
-                     <button onclick="openModal('game1Modal')" class="skeu-button btn-green w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🎁</span><span class="text-sm font-semibold" data-key="game1Label">Game 1</span></button>
-                     <button onclick="openModal('game2Modal')" class="skeu-button btn-red w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🎄</span><span class="text-sm font-semibold" data-key="game2Label">Game 2</span></button>
-                     <button onclick="openModal('game3Modal')" class="skeu-button btn-blue w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">❄️</span><span class="text-sm font-semibold" data-key="game3Label">Game 3</span></button>
-                     <button onclick="openModal('game4Modal')" class="skeu-button btn-yellow-bright w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🔔</span><span class="text-sm font-semibold" data-key="game4Label">Game 4</span></button>
+                     <button onclick="handleBuildingClick('rocketModal')" class="skeu-button btn-cyan w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🚀</span><span class="text-sm font-semibold" data-key="rocketLabel">Rocket</span></button>
+                     <button onclick="handleBuildingClick('forza4Modal')" class="skeu-button btn-yellow-bright w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🔵</span><span class="text-sm font-semibold" data-key="forza4Label">Forza 4</span></button>
+                     <button onclick="handleBuildingClick('stackerModal')" class="skeu-button btn-info w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🏗️</span><span class="text-sm font-semibold" data-key="stackerLabel">Stacker</span></button>
+                     <button onclick="handleBuildingClick('snowballModal')" class="skeu-button btn-purple-dark w-full h-32 flex flex-col items-center justify-center gap-1"><span class="text-4xl">🥎</span><span class="text-sm font-semibold" data-key="snowballLabel">Snowball</span></button>
                 </div>
             </div>
         </main>
@@ -876,42 +882,6 @@
         </div>
     </div>
 
-    <!-- Game 1 Modal -->
-    <div id="game1Modal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
-        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-md">
-            <h2 class="title-font text-4xl font-bold mb-4 text-center" data-key="game1Title">Game 1</h2>
-            <p class="text-center" data-key="game1Wip">This game is under construction. Come back later!</p>
-            <div class="flex justify-end mt-4"><button onclick="closeModal('game1Modal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
-        </div>
-    </div>
-
-    <!-- Game 2 Modal -->
-    <div id="game2Modal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
-        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-md">
-            <h2 class="title-font text-4xl font-bold mb-4 text-center" data-key="game2Title">Game 2</h2>
-            <p class="text-center" data-key="game2Wip">This game is under construction. Come back later!</p>
-            <div class="flex justify-end mt-4"><button onclick="closeModal('game2Modal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
-        </div>
-    </div>
-
-    <!-- Game 3 Modal -->
-    <div id="game3Modal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
-        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-md">
-            <h2 class="title-font text-4xl font-bold mb-4 text-center" data-key="game3Title">Game 3</h2>
-            <p class="text-center" data-key="game3Wip">This game is under construction. Come back later!</p>
-            <div class="flex justify-end mt-4"><button onclick="closeModal('game3Modal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
-        </div>
-    </div>
-
-    <!-- Game 4 Modal -->
-    <div id="game4Modal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
-        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-md">
-            <h2 class="title-font text-4xl font-bold mb-4 text-center" data-key="game4Title">Game 4</h2>
-            <p class="text-center" data-key="game4Wip">This game is under construction. Come back later!</p>
-            <div class="flex justify-end mt-4"><button onclick="closeModal('game4Modal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
-        </div>
-    </div>
-
     <!-- Modali Informative -->
     <div id="preTrackingModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
         <div class="modal-content text-gray-800 p-8 rounded-lg max-w-2xl w-full">
@@ -936,7 +906,7 @@
 
     <div id="updatesModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
         <div class="modal-content text-gray-800 p-8 rounded-lg max-w-2xl w-full">
-            <h2 class="title-font text-4xl font-bold mb-4 text-center text-gray-800" data-key="updatesTitle">Updates</h2>
+            <h2 id="updatesTitle" class="title-font text-4xl font-bold mb-4 text-center text-gray-800" data-key="updatesTitle">Updates</h2>
             <div class="text-left max-h-[60vh] overflow-y-auto pr-4 christmas-scrollbar" data-key="updatesContent">
                 <!-- Content will be injected by JS -->
             </div>
@@ -992,6 +962,51 @@
         <div class="modal-content w-full h-full p-0 relative overflow-hidden">
             <iframe id="tracker-iframe" src="about:blank" class="w-full h-full border-0"></iframe>
             <button onclick="closeModal('trackerModal')" class="skeu-button btn-red text-2xl w-12 h-12 flex items-center justify-center absolute top-6 right-6 z-10">&times;</button>
+        </div>
+    </div>
+
+    <!-- Rocket Modal -->
+    <div id="rocketModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-2">
+        <div class="modal-content w-full h-full p-0 relative overflow-hidden">
+            <iframe id="rocket-iframe" src="about:blank" data-src="https://santaclaustracker.net/present-bounce/" class="w-full h-full border-0"></iframe>
+            <button onclick="closeModal('rocketModal')" class="skeu-button btn-red text-2xl w-12 h-12 flex items-center justify-center absolute top-6 right-6 z-10">&times;</button>
+        </div>
+    </div>
+
+    <!-- Forza 4 Modal -->
+    <div id="forza4Modal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-2">
+        <div class="modal-content w-full h-full p-0 relative overflow-hidden">
+            <iframe id="forza4-iframe" src="about:blank" data-src="https://santaclaustracker.net/four-in-a-row/" class="w-full h-full border-0"></iframe>
+            <button onclick="closeModal('forza4Modal')" class="skeu-button btn-red text-2xl w-12 h-12 flex items-center justify-center absolute top-6 right-6 z-10">&times;</button>
+        </div>
+    </div>
+
+    <!-- Stacker Modal -->
+    <div id="stackerModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-sm text-center">
+            <h2 class="title-font text-4xl font-bold mb-4" style="color:#17a2b8" data-key="stackerTitle">Gift Stacker</h2>
+            <div id="stacker-game-container" class="relative w-full aspect-square bg-gray-800 rounded-lg overflow-hidden border-4 border-gray-600">
+                <canvas id="stacker-canvas"></canvas>
+                <div id="stacker-score" class="absolute top-2 right-3 text-white text-2xl font-bold">0</div>
+                <div id="stacker-start-screen" class="game-overlay"><p class="text-xl mb-4" data-key="stackerInstructions">Stack the gifts as high as you can!</p><button id="start-stacker-btn" class="skeu-button btn-info" data-key="start">Start</button></div>
+                <div id="stacker-over-screen" class="game-overlay hidden"><h3 class="text-3xl font-bold" data-key="gameOver">Game Over!</h3><p class="text-xl mt-2"><span data-key="finalScore">Final Score</span>: <span id="stacker-final-score">0</span></p><button id="restart-stacker-btn" class="skeu-button btn-info mt-4" data-key="playAgain">Play Again</button></div>
+            </div>
+            <div class="flex justify-end mt-4"><button onclick="closeModal('stackerModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <!-- Snowball Fight Modal -->
+    <div id="snowballModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-6 rounded-lg w-full max-w-2xl">
+            <h2 class="title-font text-4xl font-bold mb-4 text-center" style="color:#6f42c1" data-key="snowballTitle">Snowball Fight</h2>
+             <div class="flex justify-between items-center bg-gray-200 p-2 rounded-lg mb-4">
+                <div class="text-lg font-bold"><span data-key="score">Score</span>: <span id="snowball-score">0</span></div>
+                <div class="text-lg font-bold"><span data-key="time">Time</span>: <span id="snowball-time">45</span>s</div>
+            </div>
+            <div id="snowball-game-container" class="relative w-full aspect-[4/3] bg-cover bg-center rounded-lg border-4 border-gray-600" style="background-image: url('https://santaclaustracker.net/images/backgrounds/snow-field.svg');">
+                <div id="snowball-start-screen" class="game-overlay"><p class="text-xl mb-4 p-2" data-key="snowballInstructions">Hit the elves with snowballs!</p><button id="start-snowball-btn" class="skeu-button btn-purple-dark" data-key="start">Start!</button></div>
+            </div>
+            <div class="flex justify-end mt-4"><button onclick="closeModal('snowballModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
         </div>
     </div>
 
