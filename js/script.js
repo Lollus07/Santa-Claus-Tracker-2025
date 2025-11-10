@@ -78,6 +78,8 @@ function initApp() {
     initSorterGame();
     initQuizGame();
     initG2048Game();
+    initStackerGame();
+    initSnowballGame();
 
     // Hide the loading screen after a delay
     setTimeout(() => {
@@ -275,17 +277,50 @@ function initSidebar() {
     document.getElementById('sidebar-overlay').addEventListener('click', toggleSidebar);
 }
 
-function isGameLocked(modalId) {
+// NEW Advent Calendar Logic
+const adventGames = {
+    'rocketModal': { day: 1, month: 11 }, // Dec 1
+    'forza4Modal': { day: 4, month: 11 }, // Dec 4
+    'stackerModal': { day: 8, month: 11 }, // Dec 8
+    'snowballModal': { day: 12, month: 11 }  // Dec 12
+};
+
+function getGameLockStatus(modalId) {
     const gameId = modalId.replace('GameModal', '').replace('Modal','');
+    const now = new Date();
+    const currentMonth = now.getMonth(); // Jan is 0
+    const currentDay = now.getDate();
+    const currentYear = now.getFullYear();
+
+    // Original game lock logic (November lock)
     const gamesToLock = ['simon', 'sorter', 'quiz', 'g2048'];
-    const currentMonth = new Date().getMonth(); // Gennaio = 0, Novembre = 10
-    const unlockMonth = 10;
-    return gamesToLock.includes(gameId) && currentMonth < unlockMonth;
+    const unlockMonth = 10; // November
+    if (gamesToLock.includes(gameId) && currentMonth < unlockMonth) {
+        return { locked: true, messageKey: 'gameLocked' };
+    }
+
+    // New Advent Calendar logic
+    const adventGameData = adventGames[modalId];
+    if (adventGameData) {
+        const unlockDate = new Date(currentYear, adventGameData.month, adventGameData.day);
+        if (now < unlockDate) {
+            const formattedDate = new Intl.DateTimeFormat(currentLang, { day: 'numeric', month: 'long' }).format(unlockDate);
+            const message = (translations.alerts?.adventGameLocked || "This game will unlock on {date}.").replace('{date}', formattedDate);
+            return { locked: true, message: message, isCustomMessage: true };
+        }
+    }
+
+    return { locked: false };
 }
 
+
 function initGameLocks() {
-    const currentMonth = new Date().getMonth();
-    const unlockMonth = 10;
+    const now = new Date();
+    const currentMonth = now.getMonth();
+    const currentYear = now.getFullYear();
+
+    // Original lock
+    const unlockMonth = 10; // November
     const gamesToLock = ['simon', 'sorter', 'quiz', 'g2048'];
 
     if (currentMonth < unlockMonth) {
@@ -296,6 +331,19 @@ function initGameLocks() {
             if (mobileButton) mobileButton.classList.add('locked');
         });
     }
+
+    // New advent lock
+    Object.keys(adventGames).forEach(modalId => {
+        const gameData = adventGames[modalId];
+        const unlockDate = new Date(currentYear, gameData.month, gameData.day);
+        if (now < unlockDate) {
+            const gameId = modalId.replace('Modal', ''); // Correctly derive gameId
+            const desktopBuilding = document.getElementById(gameId + '-game');
+            if (desktopBuilding) desktopBuilding.querySelector('.building-visual')?.classList.add('locked');
+            const mobileButton = document.querySelector(`button[onclick*="'${modalId}'"]`);
+            if (mobileButton) mobileButton.classList.add('locked');
+        }
+    });
 }
 
 function openTrackerModal() {
@@ -309,8 +357,13 @@ function openTrackerModal() {
 }
 
 function openModal(modalId) {
-    if (isGameLocked(modalId)) {
-        showCustomAlert('gameLocked', 'info');
+    const lockStatus = getGameLockStatus(modalId);
+    if (lockStatus.locked) {
+        if (lockStatus.isCustomMessage) {
+            showCustomAlert(lockStatus.message, 'info');
+        } else {
+            showCustomAlert(lockStatus.messageKey, 'info');
+        }
         return;
     }
     const modal = document.getElementById(modalId);
@@ -343,6 +396,14 @@ function openModal(modalId) {
     if (modalId === 'sorterGameModal' && !sorterGame.isRunning) { sorterGame.showStartScreen(); }
     if (modalId === 'quizGameModal' && !quizGame.isRunning) { quizGame.showStartScreen(); }
     if (modalId === 'g2048GameModal' && !g2048Game.gameStarted) { g2048Game.start(); }
+    if (modalId === 'stackerModal' && !stackerGame.isRunning) { stackerGame.showStartScreen(); }
+    if (modalId === 'snowballModal' && !snowballGame.isRunning) { snowballGame.showStartScreen(); }
+
+    // Handle iframe games
+    const iframe = modal.querySelector('iframe');
+    if (iframe && iframe.dataset.src && iframe.src !== iframe.dataset.src) {
+        iframe.src = iframe.dataset.src;
+    }
 
     if (modalId === 'trackerModal') {
         const audio = document.getElementById('background-music');
@@ -375,11 +436,21 @@ function closeModal(modalId) {
              audio.play();
         }
     }
+    // New iframe games
+    const iframe = modal.querySelector('iframe');
+    if (iframe) {
+        iframe.src = 'about:blank';
+    }
 }
 
 function handleBuildingClick(modalId, element) {
-    if (isGameLocked(modalId)) {
-        showCustomAlert('gameLocked', 'info');
+    const lockStatus = getGameLockStatus(modalId);
+    if (lockStatus.locked) {
+        if (lockStatus.isCustomMessage) {
+            showCustomAlert(lockStatus.message, 'info');
+        } else {
+            showCustomAlert(lockStatus.messageKey, 'info');
+        }
         return;
     }
     element.classList.add('is-clicked');
@@ -395,7 +466,7 @@ function initCarousel() {
     if (!track) return;
 
     let currentPage = 0;
-    const totalPages = 3;
+    const totalPages = 4;
 
     const updateButtons = () => {
         prevBtn.disabled = currentPage === 0;
@@ -555,26 +626,20 @@ async function checkReply() {
 }
 
 // --- News & Stables ---
-function getWeekNumber(d) {
-    d = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
-    d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
-    var yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-    return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-}
-
 function getLatestNews(showAlert = false) {
-    if (!translations.weeklyNews) return;
-    const week = getWeekNumber(new Date());
-    const newsData = translations.weeklyNews;
-    const currentNews = newsData[week] || newsData.default;
+    if (!translations.dailyNews) return;
 
     const today = new Date();
-    const dayOfWeek = today.getDay();
-    const diffToMonday = today.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1);
-    const mondayDate = new Date(today.setDate(diffToMonday));
-    const formattedDate = new Intl.DateTimeFormat(currentLang, { day: 'numeric', month: 'long', year: 'numeric' }).format(mondayDate);
+    const month = today.getMonth() + 1; // Month is 0-indexed
+    const day = today.getDate();
+    const dateKey = `${month}-${day}`;
 
-    document.getElementById('news-date').textContent = translations.newsEdition.replace('{date}', formattedDate);
+    const newsData = translations.dailyNews;
+    const currentNews = newsData[dateKey] || newsData.default;
+
+    const formattedDate = new Intl.DateTimeFormat(currentLang, { day: 'numeric', month: 'long', year: 'numeric' }).format(today);
+
+    document.getElementById('news-date').textContent = formattedDate;
     document.getElementById('news-headline').textContent = currentNews.headline;
     document.getElementById('news-body').textContent = currentNews.body;
     if (showAlert) showCustomAlert("newsUpdated");
@@ -1947,3 +2012,221 @@ const g2048Game = {
     }
 };
 function initG2048Game() { g2048Game.init(); }
+
+// --- Stacker Game ---
+const stackerGame = {
+    isRunning: false, score: 0,
+    dom: {
+        canvas: document.getElementById('stacker-canvas'),
+        score: document.getElementById('stacker-score'),
+        startScreen: document.getElementById('stacker-start-screen'),
+        overScreen: document.getElementById('stacker-over-screen'),
+        finalScore: document.getElementById('stacker-final-score'),
+    },
+    ctx: null,
+    stack: [],
+    boxHeight: 20,
+    currentBox: { x: 0, y: 0, width: 100, speed: 2, direction: 1 },
+    animationFrameId: null,
+
+    init() {
+        if (!this.dom.canvas) return;
+        this.ctx = this.dom.canvas.getContext('2d');
+        this.dom.canvas.width = 300;
+        this.dom.canvas.height = 300;
+        document.getElementById('start-stacker-btn').addEventListener('click', () => this.start());
+        document.getElementById('restart-stacker-btn').addEventListener('click', () => this.start());
+        this.dom.canvas.addEventListener('click', () => this.placeBox());
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && this.isRunning) this.placeBox();
+        });
+    },
+
+    showStartScreen() {
+        this.isRunning = false;
+        this.dom.startScreen.classList.remove('hidden');
+        this.dom.overScreen.classList.add('hidden');
+        this.ctx.clearRect(0, 0, this.dom.canvas.width, this.dom.canvas.height);
+        this.dom.score.textContent = '0';
+    },
+
+    start() {
+        this.isRunning = true;
+        this.score = 0;
+        this.stack = [{ x: 0, y: this.dom.canvas.height - this.boxHeight, width: this.dom.canvas.width }]; // Base
+        this.currentBox.width = 120;
+        this.currentBox.speed = 2;
+        this.dom.score.textContent = this.score;
+        this.dom.startScreen.classList.add('hidden');
+        this.dom.overScreen.classList.add('hidden');
+        this.newBox();
+        this.gameLoop();
+    },
+
+    newBox() {
+        this.currentBox.y = this.dom.canvas.height - (this.stack.length + 1) * this.boxHeight;
+        this.currentBox.x = 0;
+        this.currentBox.direction = 1;
+        if (this.stack.length > 5) this.currentBox.speed = 3;
+        if (this.stack.length > 10) this.currentBox.speed = 4;
+    },
+
+    placeBox() {
+        if (!this.isRunning) return;
+        const prevBox = this.stack[this.stack.length - 1];
+        const overlapStart = Math.max(this.currentBox.x, prevBox.x);
+        const overlapEnd = Math.min(this.currentBox.x + this.currentBox.width, prevBox.x + prevBox.width);
+        const overlapWidth = overlapEnd - overlapStart;
+
+        if (overlapWidth > 0) {
+            this.score++;
+            this.dom.score.textContent = this.score;
+            this.currentBox.x = overlapStart;
+            this.currentBox.width = overlapWidth;
+            this.stack.push({ ...this.currentBox });
+
+            if (this.currentBox.y > this.boxHeight) {
+                this.newBox();
+            } else {
+                this.gameOver();
+            }
+        } else {
+            this.gameOver();
+        }
+    },
+
+    gameOver() {
+        this.isRunning = false;
+        cancelAnimationFrame(this.animationFrameId);
+        this.dom.finalScore.textContent = this.score;
+        this.dom.overScreen.classList.remove('hidden');
+    },
+
+    gameLoop() {
+        if (!this.isRunning) return;
+        this.currentBox.x += this.currentBox.speed * this.currentBox.direction;
+        if (this.currentBox.x + this.currentBox.width > this.dom.canvas.width || this.currentBox.x < 0) {
+            this.currentBox.direction *= -1;
+        }
+
+        this.draw();
+        this.animationFrameId = requestAnimationFrame(() => this.gameLoop());
+    },
+
+    draw() {
+        this.ctx.clearRect(0, 0, this.dom.canvas.width, this.dom.canvas.height);
+
+        // Draw stack
+        this.stack.forEach((box, index) => {
+            this.ctx.fillStyle = `hsl(${200 + index * 10}, 70%, 50%)`;
+            this.ctx.fillRect(box.x, box.y, box.width, this.boxHeight);
+        });
+
+        // Draw current box
+        this.ctx.fillStyle = `hsl(${200 + this.stack.length * 10}, 90%, 60%)`;
+        this.ctx.fillRect(this.currentBox.x, this.currentBox.y, this.currentBox.width, this.boxHeight);
+    }
+};
+function initStackerGame() { stackerGame.init(); }
+
+// --- Snowball Fight Game ---
+const snowballGame = {
+    isRunning: false, score: 0, timeLeft: 45,
+    dom: {
+        container: document.getElementById('snowball-game-container'),
+        score: document.getElementById('snowball-score'),
+        time: document.getElementById('snowball-time'),
+        startScreen: document.getElementById('snowball-start-screen'),
+    },
+    timerId: null, elfIntervalId: null,
+
+    init() {
+        document.getElementById('start-snowball-btn').addEventListener('click', () => this.start());
+        this.dom.container.addEventListener('click', e => this.throwSnowball(e));
+    },
+
+    showStartScreen() {
+        this.isRunning = false;
+        this.dom.startScreen.classList.remove('hidden');
+        this.dom.container.innerHTML = ''; // Clear elves
+        this.dom.container.appendChild(this.dom.startScreen);
+        this.dom.score.textContent = '0';
+        this.dom.time.textContent = '45';
+    },
+
+    start() {
+        this.isRunning = true;
+        this.score = 0;
+        this.timeLeft = 45;
+        this.dom.score.textContent = this.score;
+        this.dom.time.textContent = this.timeLeft;
+        this.dom.startScreen.classList.add('hidden');
+
+        this.timerId = setInterval(() => this.countdown(), 1000);
+        this.elfIntervalId = setInterval(() => this.spawnElf(), 1200);
+    },
+
+    stop() {
+        this.isRunning = false;
+        clearInterval(this.timerId);
+        clearInterval(this.elfIntervalId);
+        showCustomAlert('snowballTimeUp', 'info', { score: this.score });
+        setTimeout(() => this.showStartScreen(), 1500);
+    },
+
+    countdown() {
+        this.timeLeft--;
+        this.dom.time.textContent = this.timeLeft;
+        if (this.timeLeft <= 0) {
+            this.stop();
+        }
+    },
+
+    spawnElf() {
+        if (!this.isRunning) return;
+        const elf = document.createElement('div');
+        elf.style.position = 'absolute';
+        elf.style.fontSize = '3rem';
+        elf.textContent = '🧝';
+        elf.style.transition = 'transform 0.2s';
+
+        const positions = [
+            { bottom: '5%', left: '10%' }, { bottom: '30%', left: '80%' },
+            { bottom: '10%', left: '50%' }, { bottom: '40%', left: '20%' },
+            { bottom: '20%', left: '90%' }, { bottom: '50%', left: '60%' }
+        ];
+        const pos = positions[Math.floor(Math.random() * positions.length)];
+        elf.style.left = pos.left;
+        elf.style.bottom = pos.bottom;
+
+        elf.onclick = (e) => {
+            e.stopPropagation();
+            this.score++;
+            this.dom.score.textContent = this.score;
+            elf.textContent = '💥';
+            setTimeout(() => elf.remove(), 200);
+        };
+
+        this.dom.container.appendChild(elf);
+        setTimeout(() => {
+            if (elf.parentElement) elf.remove();
+        }, 2000 + Math.random() * 1000);
+    },
+
+    throwSnowball(e) {
+        if (!this.isRunning || e.target !== this.dom.container) return;
+        const snowball = document.createElement('div');
+        snowball.style.position = 'absolute';
+        snowball.textContent = '🥎';
+        snowball.style.fontSize = '2rem';
+        snowball.style.pointerEvents = 'none';
+
+        const rect = this.dom.container.getBoundingClientRect();
+        snowball.style.left = `${e.clientX - rect.left - 16}px`;
+        snowball.style.top = `${e.clientY - rect.top - 16}px`;
+
+        this.dom.container.appendChild(snowball);
+        setTimeout(() => snowball.remove(), 200);
+    }
+};
+function initSnowballGame() { snowballGame.init(); }
