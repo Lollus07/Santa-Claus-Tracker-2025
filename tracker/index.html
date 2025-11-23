@@ -47,7 +47,6 @@
         .btn-red { background-color: #c84040; }
         .btn-green { background-color: #228b22; }
         .btn-gray { background-color: #6c757d; }
-
         .info-panel-new {
             background: rgba(165, 42, 42, 0.8); /* Brownish-red from homepage */
             border: 4px solid #f0e68c; /* Khaki-yellow border */
@@ -58,7 +57,6 @@
             color: #fff;
             text-shadow: 1px 1px 2px #000;
         }
-
         .info-panel-new h2, .info-panel-new h3 {
             font-family: 'Mountains of Christmas', cursive;
             font-size: 1em; /* Reduced font size */
@@ -76,7 +74,6 @@
              color: #90ee90; /* Light green */
              margin-top: 4px;
         }
-        
         .overlay-screen {
             position: fixed; inset: 0;
             background: rgba(0, 0, 0, 0.7);
@@ -104,10 +101,8 @@
             font-size: 1.2em; text-transform: uppercase; opacity: 0.9;
             display: block; margin-top: 5px;
         }
-
         .snowflake{position:absolute;top:-5%;color:#fff;font-size:1.5em;animation:fall linear infinite;opacity:0.6;text-shadow:0 0 5px rgba(255,255,255,0.5);z-index:5;}
         @keyframes fall{to{transform:translateY(105vh);opacity:0}}
-
     </style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/cesium/1.133.0/Widgets/widgets.css" rel="stylesheet">
@@ -116,7 +111,6 @@
     <div id="map"></div>
     <div id="globe-container" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 2; display: none;"></div>
     <div id="snow-container"></div>
-
     <!-- Overlay Screens -->
     <div id="loading-screen" class="overlay-screen">
         <div>
@@ -134,7 +128,6 @@
             <div class="time-box"><span id="countdown-seconds">00</span><label id="countdown-label-seconds">Secondi</label></div>
         </div>
     </div>
-
     <!-- Main UI -->
     <div id="top-info-wrapper" class="fixed top-4 left-4 right-4 z-10 flex flex-col gap-2">
         <div class="flex flex-row gap-2">
@@ -159,7 +152,6 @@
             </div>
         </div>
     </div>
-
     <div id="bottom-nav-wrapper" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-20">
         <div class="controls-container flex gap-3 p-2 bg-black bg-opacity-30 rounded-full">
             <button id="toggle-3d-button" class="skeu-button btn-gray flex items-center justify-center w-14 h-14 rounded-full text-2xl" title="Modalità 3D">3D</button>
@@ -170,15 +162,12 @@
             <button id="music-toggle-btn" class="skeu-button btn-gray flex items-center justify-center w-14 h-14 rounded-full text-2xl">🔇</button>
         </div>
     </div>
-
     <audio id="background-music" autoplay loop>
         <source src="https://santaclaustracker.net/sounds/SantaClausTracker.net_Theme_(2024).mp3" type="audio/mpeg">
     </audio>
-
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cesium/1.133.0/Cesium.js"></script>
     <script>
-
         // Initialize the 2D map
         const map = L.map('map', {
             center: [90, 0], // Centered on the North Pole
@@ -188,22 +177,18 @@
             attributionControl: false,
             worldCopyJump: true
         });
-
         // Add a satellite tile layer
         L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
             attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
         }).addTo(map);
-
         // --- CesiumJS Setup ---
         let viewer;
         let sleighEntity;
         let is3DMode = false; // To track the current mode
         let cesiumInitialized = false; // To track if 3D has been initialized
         const globeContainer = document.getElementById('globe-container');
-
         function initCesium() {
             if (cesiumInitialized) return;
-
             viewer = new Cesium.Viewer('globe-container', {
                 animation: false,
                 baseLayerPicker: false,
@@ -218,12 +203,8 @@
                 //imageryProvider: Cesium.createWorldImagery(),
                 //terrainProvider: Cesium.createWorldTerrain()
             });
-
             viewer.scene.globe.enableLighting = true;
-
-
             createSleigh();
-
             // Add markers for any stops that were already visited
             if (santaData?.destinations) {
                 const now = Date.now();
@@ -233,10 +214,8 @@
                     }
                 });
             }
-
             cesiumInitialized = true;
         }
-        
         // 3D Sleigh model "ropdolfo the reindeer and santa's sleigh" by aayala2606
         // is licensed under Creative Commons Attribution
         // http://creativecommons.org/licenses/by/4.0/
@@ -253,7 +232,6 @@
                 }
             });
         }
-
         function addVisitedMarker3D(lat, lon, name) {
             if (visitedLocations3D.has(name)) return;
             viewer.entities.add({
@@ -276,7 +254,6 @@
             });
             visitedLocations3D.add(name);
         }
-
         // --- Global Variables & State ---
         let santaMarker;
         let followSanta = true;
@@ -289,7 +266,6 @@
         let userEtaMinutes = Infinity;
         const visitedLocations = new Set(); // For 2D markers
         const visitedLocations3D = new Set(); // For 3D markers
-
         // --- DOM Elements ---
         const toggle3DButton = document.getElementById('toggle-3d-button');
         const toggleFollowButton = document.getElementById('toggle-follow-button');
@@ -302,38 +278,184 @@
         const loadingScreen = document.getElementById('loading-screen');
         const preflightCountdownScreen = document.getElementById('preflight-countdown-screen');
         const mapContainer = document.getElementById('map');
-
         // --- Translations (simplified for tracker) ---
-        const userLang = navigator.language || navigator.userLanguage;
-        const lang = userLang.startsWith('it') ? 'it' : 'en';
         const translations = {
-            en: {
-                travelingTo: "Traveling To", currentStop: "Current Stop", departsIn: "Departs in {time}",
-                arrivesIn: "Arrives in {time}", missionAccomplished: "Mission Accomplished!", lastStop: "Last Stop",
-                offline: "Offline", loading: "Loading...", now: "Now!", presentsDelivered: "Presents Delivered",
-                currentStatus: "Current Status", toggleFollowOn: "Disable Santa Follow", toggleFollowOff: "Enable Santa Follow",
-                back: "Back", temperature: "Temperature", syncing: "Synchronizing with North Pole...",
-                trackingBegins: "Santa Tracking Begins In:", days: "Days", hours: "Hours", minutes: "Minutes", seconds: "Seconds",
-                connectionError: "Connection Error", mode3d: "3D Mode", mode2d: "2D Mode",
-                distanceFromYou: "Distance from you",
-                distanceTraveled: "Distance Traveled",
-                distanceFormat: "{dist} km"
-            },
-            it: {
-                travelingTo: "In Viaggio Verso", currentStop: "Fermata Attuale", departsIn: "Partenza tra {time}",
-                arrivesIn: "Arrivo tra {time}", missionAccomplished: "Missione Compiuta!", lastStop: "Ultima Fermata",
-                offline: "Offline", loading: "Caricamento...", now: "Ora!", presentsDelivered: "Regali Consegnati",
-                currentStatus: "Stato Corrente", toggleFollowOn: "Disattiva Segui Babbo Natale", toggleFollowOff: "Attiva Segui Babbo Natale",
-                back: "Indietro", temperature: "Temperatura", syncing: "Sincronizzazione con il Polo Nord...",
-                trackingBegins: "Il monitoraggio di Babbo Natale inizia tra:", days: "Giorni", hours: "Ore", minutes: "Minuti", seconds: "Secondi",
-                connectionError: "Errore di connessione", mode3d: "Modalità 3D", mode2d: "Modalità 2D",
-                distanceFromYou: "Distanza da te",
-                distanceTraveled: "Distanza Percorsa",
-                distanceFormat: "{dist} km"
-            }
-        };
+    "en": {
+        "travelingTo": "Traveling To",
+        "currentStop": "Current Stop",
+        "departsIn": "Departs in {time}",
+        "arrivesIn": "Arrives in {time}",
+        "missionAccomplished": "Mission Accomplished!",
+        "lastStop": "Last Stop",
+        "offline": "Offline",
+        "loading": "Loading...",
+        "now": "Now!",
+        "presentsDelivered": "Presents Delivered",
+        "currentStatus": "Current Status",
+        "toggleFollowOn": "Disable Santa Follow",
+        "toggleFollowOff": "Enable Santa Follow",
+        "back": "Back",
+        "temperature": "Temperature",
+        "syncing": "Synchronizing with North Pole...",
+        "trackingBegins": "Santa Tracking Begins In:",
+        "days": "Days",
+        "hours": "Hours",
+        "minutes": "Minutes",
+        "seconds": "Seconds",
+        "connectionError": "Connection Error",
+        "mode3d": "3D Mode",
+        "mode2d": "2D Mode",
+        "distanceFromYou": "Distance from you",
+        "distanceTraveled": "Distance Traveled",
+        "distanceFormat": "{dist} km"
+    },
+    "it": {
+        "travelingTo": "In Viaggio Verso",
+        "currentStop": "Fermata Attuale",
+        "departsIn": "Partenza tra {time}",
+        "arrivesIn": "Arrivo tra {time}",
+        "missionAccomplished": "Missione Compiuta!",
+        "lastStop": "Ultima Fermata",
+        "offline": "Offline",
+        "loading": "Caricamento...",
+        "now": "Ora!",
+        "presentsDelivered": "Regali Consegnati",
+        "currentStatus": "Stato Corrente",
+        "toggleFollowOn": "Disattiva Segui Babbo Natale",
+        "toggleFollowOff": "Attiva Segui Babbo Natale",
+        "back": "Indietro",
+        "temperature": "Temperatura",
+        "syncing": "Sincronizzazione con il Polo Nord...",
+        "trackingBegins": "Il monitoraggio di Babbo Natale inizia tra:",
+        "days": "Giorni",
+        "hours": "Ore",
+        "minutes": "Minuti",
+        "seconds": "Secondi",
+        "connectionError": "Errore di connessione",
+        "mode3d": "Modalità 3D",
+        "mode2d": "Modalità 2D",
+        "distanceFromYou": "Distanza da te",
+        "distanceTraveled": "Distanza Percorsa",
+        "distanceFormat": "{dist} km"
+    },
+    "es": {
+        "travelingTo": "Viajando a",
+        "currentStop": "Parada Actual",
+        "departsIn": "Sale en {time}",
+        "arrivesIn": "Llega en {time}",
+        "missionAccomplished": "¡Misión Cumplida!",
+        "lastStop": "Última Parada",
+        "offline": "Desconectado",
+        "loading": "Cargando...",
+        "now": "¡Ahora!",
+        "presentsDelivered": "Regalos Entregados",
+        "currentStatus": "Estado Actual",
+        "toggleFollowOn": "Desactivar Seguir",
+        "toggleFollowOff": "Seguir a Santa",
+        "back": "Atrás",
+        "temperature": "Temperatura",
+        "syncing": "Sincronizando con el Polo Norte...",
+        "trackingBegins": "El rastreo comienza en:",
+        "days": "Días",
+        "hours": "Horas",
+        "minutes": "Minutos",
+        "seconds": "Segundos",
+        "connectionError": "Error de conexión",
+        "mode3d": "Modo 3D",
+        "mode2d": "Modo 2D",
+        "distanceFromYou": "Distancia de ti",
+        "distanceTraveled": "Distancia Recorrida",
+        "distanceFormat": "{dist} km"
+    },
+    "fr": {
+        "travelingTo": "En route vers",
+        "currentStop": "Arrêt Actuel",
+        "departsIn": "Départ dans {time}",
+        "arrivesIn": "Arrivée dans {time}",
+        "missionAccomplished": "Mission Accomplie !",
+        "lastStop": "Dernier Arrêt",
+        "offline": "Hors ligne",
+        "loading": "Chargement...",
+        "now": "Maintenant !",
+        "presentsDelivered": "Cadeaux Livrés",
+        "currentStatus": "Statut Actuel",
+        "toggleFollowOn": "Arrêter le Suivi",
+        "toggleFollowOff": "Suivre le Père Noël",
+        "back": "Retour",
+        "temperature": "Température",
+        "syncing": "Synchronisation avec le Pôle Nord...",
+        "trackingBegins": "Le suivi commence dans :",
+        "days": "Jours",
+        "hours": "Heures",
+        "minutes": "Minutes",
+        "seconds": "Secondes",
+        "connectionError": "Erreur de connexion",
+        "mode3d": "Mode 3D",
+        "mode2d": "Mode 2D",
+        "distanceFromYou": "Distance de vous",
+        "distanceTraveled": "Distance Parcourue",
+        "distanceFormat": "{dist} km"
+    },
+    "de": {
+        "travelingTo": "Reist nach",
+        "currentStop": "Aktueller Halt",
+        "departsIn": "Abfahrt in {time}",
+        "arrivesIn": "Ankunft in {time}",
+        "missionAccomplished": "Mission Erfüllt!",
+        "lastStop": "Letzter Halt",
+        "offline": "Offline",
+        "loading": "Lädt...",
+        "now": "Jetzt!",
+        "presentsDelivered": "Geschenke Geliefert",
+        "currentStatus": "Aktueller Status",
+        "toggleFollowOn": "Verfolgung aus",
+        "toggleFollowOff": "Verfolgung an",
+        "back": "Zurück",
+        "temperature": "Temperatur",
+        "syncing": "Synchronisiere mit dem Nordpol...",
+        "trackingBegins": "Verfolgung beginnt in:",
+        "days": "Tage",
+        "hours": "Stunden",
+        "minutes": "Minuten",
+        "seconds": "Sekunden",
+        "connectionError": "Verbindungsfehler",
+        "mode3d": "3D-Modus",
+        "mode2d": "2D-Modus",
+        "distanceFromYou": "Entfernung von dir",
+        "distanceTraveled": "Zurückgelegte Strecke",
+        "distanceFormat": "{dist} km"
+    },
+    "zh": {
+        "travelingTo": "前往",
+        "currentStop": "当前站点",
+        "departsIn": "出发时间 {time}",
+        "arrivesIn": "抵达时间 {time}",
+        "missionAccomplished": "任务完成！",
+        "lastStop": "最后一站",
+        "offline": "离线",
+        "loading": "加载中...",
+        "now": "现在！",
+        "presentsDelivered": "已送达礼物",
+        "currentStatus": "当前状态",
+        "toggleFollowOn": "停止跟随",
+        "toggleFollowOff": "跟随圣诞老人",
+        "back": "返回",
+        "temperature": "温度",
+        "syncing": "正在与北极同步...",
+        "trackingBegins": "追踪开始倒计时：",
+        "days": "天",
+        "hours": "小时",
+        "minutes": "分钟",
+        "seconds": "秒",
+        "connectionError": "连接错误",
+        "mode3d": "3D 模式",
+        "mode2d": "2D 模式",
+        "distanceFromYou": "距离你",
+        "distanceTraveled": "已行驶距离",
+        "distanceFormat": "{dist} km"
+    }
+};
         function t(key) { return translations[lang][key] || translations['en'][key]; }
-
         function haversineDistance(coords1, coords2) {
             function toRad(x) { return x * Math.PI / 180; }
             const R = 6371; // km
@@ -346,32 +468,24 @@
             const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)); 
             return R * c;
         }
-
         function calculateTotalDistanceTraveled(now, dest, currentIndex) {
             if (!dest || dest.length === 0) return 0;
-            
             let totalDistance = 0;
             const northPole = { lat: 90, lng: 0 };
-            
             const firstStop = dest[0];
             const journeyStart = cetDeadline;
             const arrivalTimeFirst = getTimestamp(firstStop.arrival);
-
             if (now < journeyStart) return 0; // Not started yet
-
             if (now < arrivalTimeFirst) {
                 const flightProgress = (now - journeyStart) / (arrivalTimeFirst - journeyStart);
                 return haversineDistance(northPole, {lat: firstStop.location.lat, lng: firstStop.unwrappedLng}) * flightProgress;
             }
-            
             totalDistance += haversineDistance(northPole, {lat: firstStop.location.lat, lng: firstStop.unwrappedLng});
-
             for (let i = 0; i < currentIndex - 1; i++) {
                 const start = dest[i];
                 const end = dest[i+1];
                 totalDistance += haversineDistance({lat: start.location.lat, lng: start.unwrappedLng}, {lat: end.location.lat, lng: end.unwrappedLng});
             }
-            
             const current = dest[currentIndex];
             if (current) {
                 const departureTimeCurrent = getTimestamp(current.departure);
@@ -382,21 +496,1226 @@
                     totalDistance += haversineDistance({lat: current.location.lat, lng: current.unwrappedLng}, {lat: next.location.lat, lng: next.unwrappedLng}) * flightProgress;
                 }
             }
-            
             return totalDistance;
         }
-
         // --- Santa Status Data (from old tracker) ---
-        const santaStatusData_en = {"states":[{"status":"Offline","timestamp":1735689600000},{"status":"Checking toys","timestamp":1766217600000},{"status":"Checking list","timestamp":1766242800000},{"status":"Sleeping","timestamp":1766268000000},{"status":"Preparing gifts","timestamp":1766304000000},{"status":"Updating log","timestamp":1766329200000},{"status":"Sleeping","timestamp":1766354400000},{"status":"Inspecting sleigh","timestamp":1766390400000},{"status":"Organizing reindeer","timestamp":1766415600000},{"status":"Sleeping","timestamp":1766440800000},{"status":"Final preparations","timestamp":1766476800000},{"status":"Verifying routes","timestamp":1766502000000},{"status":"Sleeping","timestamp":1766523600000},{"status":"Waking up","timestamp":1766559600000},{"status":"Hot chocolate","timestamp":1766559900000},{"status":"Final list check","timestamp":1766560080000},{"status":"Flight plan","timestamp":1766560260000},{"status":"Supervising packages","timestamp":1766560560000},{"status":"Reindeer inspection","timestamp":1766560860000},{"status":"Visiting stables","timestamp":1766561160000},{"status":"Weather check","timestamp":1766561460000},{"status":"Safety briefing","timestamp":1766561760000},{"status":"Test run","timestamp":1766562060000},{"status":"Cargo check","timestamp":1766562360000},{"status":"Encouraging reindeer","timestamp":1766562660000},{"status":"Delivery schedule","timestamp":1766562960000},{"status":"Polishing sleigh","timestamp":1766563260000},{"status":"Brief rest","timestamp":1766563560000},{"status":"Festive meal","timestamp":1766563860000},{"status":"Reading letters","timestamp":1766564160000},{"status":"Preparing suit","timestamp":1766564460000},{"status":"Checking sack","timestamp":1766564760000},{"status":"Delivery strategies","timestamp":1766565060000},{"status":"Adjusting harnesses","timestamp":1766565360000},{"status":"Listening to carols","timestamp":1766565660000},{"status":"Planning alt. routes","timestamp":1766565960000},{"status":"GPS check","timestamp":1766566260000},{"status":"Final check","timestamp":1766566560000},{"status":"Triple checking list","timestamp":1766566860000},{"status":"Magic dust inspection","timestamp":1766567160000},{"status":"Status updates","timestamp":1766567460000},{"status":"Traffic update","timestamp":1766567760000},{"status":"Magic watch test","timestamp":1766568060000},{"status":"Practicing 'Ho Ho Ho!'","timestamp":1766568360000},{"status":"Letter from Mrs. Claus","timestamp":1766568960000},{"status":"Positioning sleigh","timestamp":1766571360000},{"status":"Boarding sleigh","timestamp":1766573400000},{"status":"On The Move","timestamp":1766574000000},{"status":"Offline","timestamp":1766658060000}]};
-        const santaStatusData_it = {"states":[{"status":"Offline","timestamp":1735689600000},{"status":"Controllo giocattoli","timestamp":1766217600000},{"status":"Controllo lista","timestamp":1766242800000},{"status":"Dormendo","timestamp":1766268000000},{"status":"Prepara i regali","timestamp":1766304000000},{"status":"Aggiorna registro","timestamp":1766329200000},{"status":"Dormendo","timestamp":1766354400000},{"status":"Ispeziona la slitta","timestamp":1766390400000},{"status":"Organizza le renne","timestamp":1766415600000},{"status":"Dormendo","timestamp":1766440800000},{"status":"Ultimi preparativi","timestamp":1766476800000},{"status":"Verifica percorsi","timestamp":1766502000000},{"status":"Dormendo","timestamp":1766523600000},{"status":"Sveglia","timestamp":1766559600000},{"status":"Cioccolata calda","timestamp":1766559900000},{"status":"Ultimo controllo lista","timestamp":1766560080000},{"status":"Piano di volo","timestamp":1766560260000},{"status":"Supervisione pacchi","timestamp":1766560560000},{"status":"Ispezione renne","timestamp":1766560860000},{"status":"Visita alle stalle","timestamp":1766561160000},{"status":"Controllo meteo","timestamp":1766561460000},{"status":"Briefing sicurezza","timestamp":1766561760000},{"status":"Corsa di prova","timestamp":1766562060000},{"status":"Controllo carico","timestamp":1766562360000},{"status":"Incoraggiamento renne","timestamp":1766562660000},{"status":"Programma consegna","timestamp":1766562960000},{"status":"Lucida la slitta","timestamp":1766563260000},{"status":"Breve riposo","timestamp":1766563560000},{"status":"Pasto festivo","timestamp":1766563860000},{"status":"Legge le lettere","timestamp":1766564160000},{"status":"Prepara l'abito","timestamp":1766564460000},{"status":"Controllo sacco","timestamp":1766564760000},{"status":"Strategie consegna","timestamp":1766565060000},{"status":"Regolazione imbracature","timestamp":1766565360000},{"status":"Ascolta canti","timestamp":1766565660000},{"status":"Pianifica rotte alt.","timestamp":1766565960000},{"status":"Controllo GPS","timestamp":1766566260000},{"status":"Controllo finale","timestamp":1766566560000},{"status":"Controllo triplo lista","timestamp":1766566860000},{"status":"Ispezione polvere magica","timestamp":1766567160000},{"status":"Aggiornamenti stato","timestamp":1766567460000},{"status":"Aggiornamento traffico","timestamp":1766567760000},{"status":"Test orologio magico","timestamp":1766568060000},{"status":"Pratica 'Oh Oh Oh!'","timestamp":1766568360000},{"status":"Lettera di Mamma Natale","timestamp":1766568960000},{"status":"Posiziona la slitta","timestamp":1766571360000},{"status":"Sale sulla slitta","timestamp":1766573400000},{"status":"In Viaggio","timestamp":1766574000000},{"status":"Offline","timestamp":1766658060000}]};
-        const santaStatusData = lang === 'it' ? santaStatusData_it : santaStatusData_en;
+        const allSantaStatusData = {
+    "en": {
+        "states": [
+            {
+                "status": "Santa is resting at the North Pole awaiting the start of preparations.",
+                "timestamp": 1735689600000
+            },
+            {
+                "status": "The elves are performing the final quality check on all trains and dolls.",
+                "timestamp": 1766217600000
+            },
+            {
+                "status": "Santa is checking the Naughty or Nice list for the third time to ensure no mistakes.",
+                "timestamp": 1766242800000
+            },
+            {
+                "status": "Santa is taking a power nap to conserve energy for the big night.",
+                "timestamp": 1766268000000
+            },
+            {
+                "status": "Wrapping the special requests that just arrived via express mail.",
+                "timestamp": 1766304000000
+            },
+            {
+                "status": "Updating the central gift registry with the latest elf reports.",
+                "timestamp": 1766329200000
+            },
+            {
+                "status": "Deep sleep phase: Dreaming of milk and cookies.",
+                "timestamp": 1766354400000
+            },
+            {
+                "status": "Performing a structural integrity check on the sleigh's runners.",
+                "timestamp": 1766390400000
+            },
+            {
+                "status": "Organizing the reindeer team and polishing their antlers.",
+                "timestamp": 1766415600000
+            },
+            {
+                "status": "Resting his eyes... but still listening for sleigh bells.",
+                "timestamp": 1766440800000
+            },
+            {
+                "status": "Overseeing the final preparations in the toy workshop.",
+                "timestamp": 1766476800000
+            },
+            {
+                "status": "Calculating wind shear and optimal flight paths for the Pacific Ocean.",
+                "timestamp": 1766502000000
+            },
+            {
+                "status": "Final nap before the big launch. Do not disturb!",
+                "timestamp": 1766523600000
+            },
+            {
+                "status": "Santa is waking up! The alarm clock (Jingle Bells) just went off.",
+                "timestamp": 1766559600000
+            },
+            {
+                "status": "Enjoying a hot cocoa with extra marshmallows to warm up.",
+                "timestamp": 1766559900000
+            },
+            {
+                "status": "One last look at the Nice List for any last-minute additions.",
+                "timestamp": 1766560080000
+            },
+            {
+                "status": "Locking in the flight plan coordinates into the sleigh's GPS.",
+                "timestamp": 1766560260000
+            },
+            {
+                "status": "Ensuring the magical sack is securely fastened to the sleigh.",
+                "timestamp": 1766560560000
+            },
+            {
+                "status": "Checking each reindeer's harness for comfort and safety.",
+                "timestamp": 1766560860000
+            },
+            {
+                "status": "Giving a pep talk to the reindeer team in the stables.",
+                "timestamp": 1766561160000
+            },
+            {
+                "status": "Reviewing satellite imagery for clear skies over Europe.",
+                "timestamp": 1766561460000
+            },
+            {
+                "status": "Conducting a safety briefing with the head Elf mechanic.",
+                "timestamp": 1766561760000
+            },
+            {
+                "status": "Short test hover to calibrate the sleigh's anti-gravity runners.",
+                "timestamp": 1766562060000
+            },
+            {
+                "status": "Double-checking the weight distribution of the presents.",
+                "timestamp": 1766562360000
+            },
+            {
+                "status": "Feeding Rudolph an extra carrot for a bright nose glow.",
+                "timestamp": 1766562660000
+            },
+            {
+                "status": "Reviewing the precise delivery timestamp for the first 1000 homes.",
+                "timestamp": 1766562960000
+            },
+            {
+                "status": "Elves are polishing the sleigh rails one last time.",
+                "timestamp": 1766563260000
+            },
+            {
+                "status": "Sitting by the fireplace for a moment of quiet reflection.",
+                "timestamp": 1766563560000
+            },
+            {
+                "status": "Eating a hearty meal to fuel up for the journey.",
+                "timestamp": 1766563860000
+            },
+            {
+                "status": "Reading the very last batch of letters from children.",
+                "timestamp": 1766564160000
+            },
+            {
+                "status": "Brushing the lint off the red velvet suit.",
+                "timestamp": 1766564460000
+            },
+            {
+                "status": "Verifying the magic sack's infinite capacity enchantment.",
+                "timestamp": 1766564760000
+            },
+            {
+                "status": "Planning roof landing strategies for slippery tiles.",
+                "timestamp": 1766565060000
+            },
+            {
+                "status": "Tightening the reins and adjusting the harnesses on Dasher and Dancer.",
+                "timestamp": 1766565360000
+            },
+            {
+                "status": "Humming along to Christmas carols playing on the North Pole radio.",
+                "timestamp": 1766565660000
+            },
+            {
+                "status": "Mapping alternative routes in case of heavy fog.",
+                "timestamp": 1766565960000
+            },
+            {
+                "status": "Calibrating the Magic-Nav 3000 positioning system.",
+                "timestamp": 1766566260000
+            },
+            {
+                "status": "Final walk-around inspection of the sleigh and team.",
+                "timestamp": 1766566560000
+            },
+            {
+                "status": "Triple-checking the list. Just to be absolutely sure.",
+                "timestamp": 1766566860000
+            },
+            {
+                "status": "Sprinkling magic flight dust on the reindeer.",
+                "timestamp": 1766567160000
+            },
+            {
+                "status": "Sending status update 'Ready for Launch' to Elf Control.",
+                "timestamp": 1766567460000
+            },
+            {
+                "status": "Checking air traffic reports for clear airspace.",
+                "timestamp": 1766567760000
+            },
+            {
+                "status": "Syncing the Magic Watch with world time zones.",
+                "timestamp": 1766568060000
+            },
+            {
+                "status": "Practicing the 'Ho Ho Ho!' for maximum cheer.",
+                "timestamp": 1766568360000
+            },
+            {
+                "status": "Reading a sweet good luck note from Mrs. Claus.",
+                "timestamp": 1766568960000
+            },
+            {
+                "status": "Taxiing the sleigh to the main runway.",
+                "timestamp": 1766571360000
+            },
+            {
+                "status": "Santa is climbing aboard the sleigh. Here we go!",
+                "timestamp": 1766573400000
+            },
+            {
+                "status": "The sleigh is cruising at hypersonic speed delivering joy.",
+                "timestamp": 1766574000000
+            },
+            {
+                "status": "Mission Complete! Santa has returned to the North Pole.",
+                "timestamp": 1766658060000
+            }
+        ]
+    },
+    "it": {
+        "states": [
+            {
+                "status": "Babbo Natale si sta riposando al Polo Nord in attesa dell'inizio dei preparativi.",
+                "timestamp": 1735689600000
+            },
+            {
+                "status": "Gli elfi stanno effettuando l'ultimo controllo di qualità su tutti i trenini e le bambole.",
+                "timestamp": 1766217600000
+            },
+            {
+                "status": "Babbo Natale sta controllando la lista dei buoni e dei cattivi per la terza volta per evitare errori.",
+                "timestamp": 1766242800000
+            },
+            {
+                "status": "Babbo Natale sta facendo un riposino strategico per accumulare energia.",
+                "timestamp": 1766268000000
+            },
+            {
+                "status": "Impacchettamento delle richieste speciali appena arrivate via posta espressa.",
+                "timestamp": 1766304000000
+            },
+            {
+                "status": "Aggiornamento del registro centrale dei regali con gli ultimi rapporti degli elfi.",
+                "timestamp": 1766329200000
+            },
+            {
+                "status": "Fase di sonno profondo: Sognando latte e biscotti.",
+                "timestamp": 1766354400000
+            },
+            {
+                "status": "Esecuzione di un controllo dell'integrità strutturale sui pattini della slitta.",
+                "timestamp": 1766390400000
+            },
+            {
+                "status": "Organizzazione della squadra delle renne e lucidatura delle loro corna.",
+                "timestamp": 1766415600000
+            },
+            {
+                "status": "Riposando gli occhi... ma ascoltando ancora i campanelli della slitta.",
+                "timestamp": 1766440800000
+            },
+            {
+                "status": "Supervisione dei preparativi finali nel laboratorio dei giocattoli.",
+                "timestamp": 1766476800000
+            },
+            {
+                "status": "Calcolo del vento di taglio e delle rotte di volo ottimali per l'Oceano Pacifico.",
+                "timestamp": 1766502000000
+            },
+            {
+                "status": "Ultimo riposino prima del grande lancio. Non disturbare!",
+                "timestamp": 1766523600000
+            },
+            {
+                "status": "Babbo Natale si sta svegliando! La sveglia (Jingle Bells) è appena suonata.",
+                "timestamp": 1766559600000
+            },
+            {
+                "status": "Gustando una cioccolata calda con extra marshmallow per riscaldarsi.",
+                "timestamp": 1766559900000
+            },
+            {
+                "status": "Un'ultima occhiata alla lista dei buoni per eventuali aggiunte dell'ultimo minuto.",
+                "timestamp": 1766560080000
+            },
+            {
+                "status": "Inserimento delle coordinate del piano di volo nel GPS della slitta.",
+                "timestamp": 1766560260000
+            },
+            {
+                "status": "Assicurandosi che il sacco magico sia fissato saldamente alla slitta.",
+                "timestamp": 1766560560000
+            },
+            {
+                "status": "Controllo dell'imbracatura di ogni renna per comfort e sicurezza.",
+                "timestamp": 1766560860000
+            },
+            {
+                "status": "Discorso di incoraggiamento alla squadra delle renne nelle stalle.",
+                "timestamp": 1766561160000
+            },
+            {
+                "status": "Revisione delle immagini satellitari per cieli sereni sull'Europa.",
+                "timestamp": 1766561460000
+            },
+            {
+                "status": "Conduzione di un briefing sulla sicurezza con il capo meccanico elfo.",
+                "timestamp": 1766561760000
+            },
+            {
+                "status": "Breve volo di prova per calibrare i pattini antigravità della slitta.",
+                "timestamp": 1766562060000
+            },
+            {
+                "status": "Doppio controllo della distribuzione del peso dei regali.",
+                "timestamp": 1766562360000
+            },
+            {
+                "status": "Dando a Rudolph una carota extra per far brillare il naso.",
+                "timestamp": 1766562660000
+            },
+            {
+                "status": "Revisione dell'orario preciso di consegna per le prime 1000 case.",
+                "timestamp": 1766562960000
+            },
+            {
+                "status": "Gli elfi stanno lucidando i corrimano della slitta un'ultima volta.",
+                "timestamp": 1766563260000
+            },
+            {
+                "status": "Seduto accanto al camino per un momento di tranquilla riflessione.",
+                "timestamp": 1766563560000
+            },
+            {
+                "status": "Mangiando un pasto abbondante per fare il pieno di energia per il viaggio.",
+                "timestamp": 1766563860000
+            },
+            {
+                "status": "Leggendo l'ultimo lotto di lettere dai bambini.",
+                "timestamp": 1766564160000
+            },
+            {
+                "status": "Spazzolando via i pelucchi dall'abito di velluto rosso.",
+                "timestamp": 1766564460000
+            },
+            {
+                "status": "Verifica dell'incantesimo di capacità infinita del sacco magico.",
+                "timestamp": 1766564760000
+            },
+            {
+                "status": "Pianificazione delle strategie di atterraggio su tetti con tegole scivolose.",
+                "timestamp": 1766565060000
+            },
+            {
+                "status": "Stringendo le redini e regolando le imbracature su Dasher e Dancer.",
+                "timestamp": 1766565360000
+            },
+            {
+                "status": "Canticchiando le canzoni di Natale trasmesse dalla radio del Polo Nord.",
+                "timestamp": 1766565660000
+            },
+            {
+                "status": "Mappatura di rotte alternative in caso di nebbia fitta.",
+                "timestamp": 1766565960000
+            },
+            {
+                "status": "Calibrazione del sistema di posizionamento Magic-Nav 3000.",
+                "timestamp": 1766566260000
+            },
+            {
+                "status": "Ispezione finale a piedi della slitta e della squadra.",
+                "timestamp": 1766566560000
+            },
+            {
+                "status": "Controllo triplo della lista. Solo per essere assolutamente sicuri.",
+                "timestamp": 1766566860000
+            },
+            {
+                "status": "Spargimento di polvere magica di volo sulle renne.",
+                "timestamp": 1766567160000
+            },
+            {
+                "status": "Invio aggiornamento stato 'Pronto al Lancio' al Controllo Elfi.",
+                "timestamp": 1766567460000
+            },
+            {
+                "status": "Controllo dei rapporti sul traffico aereo per spazio aereo libero.",
+                "timestamp": 1766567760000
+            },
+            {
+                "status": "Sincronizzazione dell'Orologio Magico con i fusi orari mondiali.",
+                "timestamp": 1766568060000
+            },
+            {
+                "status": "Praticando l''Oh Oh Oh!' per la massima allegria.",
+                "timestamp": 1766568360000
+            },
+            {
+                "status": "Leggendo un dolce biglietto di buona fortuna da Mamma Natale.",
+                "timestamp": 1766568960000
+            },
+            {
+                "status": "Rullaggio della slitta verso la pista principale.",
+                "timestamp": 1766571360000
+            },
+            {
+                "status": "Babbo Natale sta salendo sulla slitta. Si parte!",
+                "timestamp": 1766573400000
+            },
+            {
+                "status": "La slitta sta viaggiando a velocità ipersonica portando gioia.",
+                "timestamp": 1766574000000
+            },
+            {
+                "status": "Missione Compiuta! Babbo Natale è tornato al Polo Nord.",
+                "timestamp": 1766658060000
+            }
+        ]
+    },
+    "es": {
+        "states": [
+            {
+                "status": "Santa Claus descansa en el Polo Norte esperando el inicio de los preparativos.",
+                "timestamp": 1735689600000
+            },
+            {
+                "status": "Los elfos realizan el último control de calidad en todos los trenes y muñecas.",
+                "timestamp": 1766217600000
+            },
+            {
+                "status": "Santa revisa la lista de traviesos y buenos por tercera vez para asegurar que no haya errores.",
+                "timestamp": 1766242800000
+            },
+            {
+                "status": "Santa toma una siesta energética para conservar energía para la gran noche.",
+                "timestamp": 1766268000000
+            },
+            {
+                "status": "Envolviendo las solicitudes especiales que acaban de llegar por correo urgente.",
+                "timestamp": 1766304000000
+            },
+            {
+                "status": "Actualizando el registro central de regalos con los últimos informes de los elfos.",
+                "timestamp": 1766329200000
+            },
+            {
+                "status": "Fase de sueño profundo: Soñando con leche y galletas.",
+                "timestamp": 1766354400000
+            },
+            {
+                "status": "Realizando una verificación de integridad estructural en los patines del trineo.",
+                "timestamp": 1766390400000
+            },
+            {
+                "status": "Organizando el equipo de renos y puliendo sus astas.",
+                "timestamp": 1766415600000
+            },
+            {
+                "status": "Descansando los ojos... pero aún escuchando las campanas del trineo.",
+                "timestamp": 1766440800000
+            },
+            {
+                "status": "Supervisando los preparativos finales en el taller de juguetes.",
+                "timestamp": 1766476800000
+            },
+            {
+                "status": "Calculando la cizalladura del viento y las rutas de vuelo óptimas para el Océano Pacífico.",
+                "timestamp": 1766502000000
+            },
+            {
+                "status": "Última siesta antes del gran lanzamiento. ¡No molestar!",
+                "timestamp": 1766523600000
+            },
+            {
+                "status": "¡Santa se está despertando! La alarma (Jingle Bells) acaba de sonar.",
+                "timestamp": 1766559600000
+            },
+            {
+                "status": "Disfrutando de un chocolate caliente con malvaviscos extra para calentarse.",
+                "timestamp": 1766559900000
+            },
+            {
+                "status": "Un último vistazo a la Lista de Buenos para cualquier adición de último minuto.",
+                "timestamp": 1766560080000
+            },
+            {
+                "status": "Fijando las coordenadas del plan de vuelo en el GPS del trineo.",
+                "timestamp": 1766560260000
+            },
+            {
+                "status": "Asegurando que el saco mágico esté bien sujeto al trineo.",
+                "timestamp": 1766560560000
+            },
+            {
+                "status": "Revisando el arnés de cada reno para comodidad y seguridad.",
+                "timestamp": 1766560860000
+            },
+            {
+                "status": "Dando una charla de ánimo al equipo de renos en los establos.",
+                "timestamp": 1766561160000
+            },
+            {
+                "status": "Revisando imágenes satelitales para cielos despejados sobre Europa.",
+                "timestamp": 1766561460000
+            },
+            {
+                "status": "Realizando una sesión informativa de seguridad con el jefe mecánico elfo.",
+                "timestamp": 1766561760000
+            },
+            {
+                "status": "Breve vuelo estacionario de prueba para calibrar los patines antigravedad del trineo.",
+                "timestamp": 1766562060000
+            },
+            {
+                "status": "Verificando dos veces la distribución del peso de los regalos.",
+                "timestamp": 1766562360000
+            },
+            {
+                "status": "Dando a Rudolph una zanahoria extra para que su nariz brille.",
+                "timestamp": 1766562660000
+            },
+            {
+                "status": "Revisando la marca de tiempo de entrega precisa para los primeros 1000 hogares.",
+                "timestamp": 1766562960000
+            },
+            {
+                "status": "Los elfos están puliendo los rieles del trineo una última vez.",
+                "timestamp": 1766563260000
+            },
+            {
+                "status": "Sentado junto a la chimenea para un momento de tranquila reflexión.",
+                "timestamp": 1766563560000
+            },
+            {
+                "status": "Comiendo una comida abundante para cargar energías para el viaje.",
+                "timestamp": 1766563860000
+            },
+            {
+                "status": "Leyendo el último lote de cartas de los niños.",
+                "timestamp": 1766564160000
+            },
+            {
+                "status": "Quitando la pelusa del traje de terciopelo rojo.",
+                "timestamp": 1766564460000
+            },
+            {
+                "status": "Verificando el encantamiento de capacidad infinita del saco mágico.",
+                "timestamp": 1766564760000
+            },
+            {
+                "status": "Planificando estrategias de aterrizaje en techos con tejas resbaladizas.",
+                "timestamp": 1766565060000
+            },
+            {
+                "status": "Apretando las riendas y ajustando los arneses de Dasher y Dancer.",
+                "timestamp": 1766565360000
+            },
+            {
+                "status": "Tarareando villancicos que suenan en la radio del Polo Norte.",
+                "timestamp": 1766565660000
+            },
+            {
+                "status": "Mapeando rutas alternativas en caso de niebla densa.",
+                "timestamp": 1766565960000
+            },
+            {
+                "status": "Calibrando el sistema de posicionamiento Magic-Nav 3000.",
+                "timestamp": 1766566260000
+            },
+            {
+                "status": "Inspección final a pie del trineo y el equipo.",
+                "timestamp": 1766566560000
+            },
+            {
+                "status": "Comprobando la lista por tercera vez. Solo para estar absolutamente seguro.",
+                "timestamp": 1766566860000
+            },
+            {
+                "status": "Esparciendo polvo mágico de vuelo sobre los renos.",
+                "timestamp": 1766567160000
+            },
+            {
+                "status": "Enviando actualización de estado 'Listo para Lanzamiento' al Control de Elfos.",
+                "timestamp": 1766567460000
+            },
+            {
+                "status": "Revisando informes de tráfico aéreo para espacio aéreo despejado.",
+                "timestamp": 1766567760000
+            },
+            {
+                "status": "Sincronizando el Reloj Mágico con las zonas horarias mundiales.",
+                "timestamp": 1766568060000
+            },
+            {
+                "status": "Practicando el '¡Jo Jo Jo!' para máxima alegría.",
+                "timestamp": 1766568360000
+            },
+            {
+                "status": "Leyendo una dulce nota de buena suerte de la Sra. Claus.",
+                "timestamp": 1766568960000
+            },
+            {
+                "status": "Rodando el trineo hacia la pista principal.",
+                "timestamp": 1766571360000
+            },
+            {
+                "status": "Santa está subiendo al trineo. ¡Aquí vamos!",
+                "timestamp": 1766573400000
+            },
+            {
+                "status": "El trineo viaja a velocidad hipersónica entregando alegría.",
+                "timestamp": 1766574000000
+            },
+            {
+                "status": "¡Misión Cumplida! Santa ha regresado al Polo Norte.",
+                "timestamp": 1766658060000
+            }
+        ]
+    },
+    "fr": {
+        "states": [
+            {
+                "status": "Le Père Noël se repose au Pôle Nord en attendant le début des préparatifs.",
+                "timestamp": 1735689600000
+            },
+            {
+                "status": "Les lutins effectuent le dernier contrôle qualité sur tous les trains et poupées.",
+                "timestamp": 1766217600000
+            },
+            {
+                "status": "Le Père Noël vérifie la liste des enfants sages et turbulents pour la troisième fois.",
+                "timestamp": 1766242800000
+            },
+            {
+                "status": "Le Père Noël fait une sieste pour conserver son énergie pour la grande nuit.",
+                "timestamp": 1766268000000
+            },
+            {
+                "status": "Emballage des demandes spéciales qui viennent d'arriver par courrier express.",
+                "timestamp": 1766304000000
+            },
+            {
+                "status": "Mise à jour du registre central des cadeaux avec les derniers rapports des lutins.",
+                "timestamp": 1766329200000
+            },
+            {
+                "status": "Phase de sommeil profond : Rêve de lait et de biscuits.",
+                "timestamp": 1766354400000
+            },
+            {
+                "status": "Vérification de l'intégrité structurelle des patins du traîneau.",
+                "timestamp": 1766390400000
+            },
+            {
+                "status": "Organisation de l'équipe des rennes et polissage de leurs bois.",
+                "timestamp": 1766415600000
+            },
+            {
+                "status": "Repose ses yeux... mais écoute toujours les clochettes du traîneau.",
+                "timestamp": 1766440800000
+            },
+            {
+                "status": "Supervision des derniers préparatifs dans l'atelier de jouets.",
+                "timestamp": 1766476800000
+            },
+            {
+                "status": "Calcul du cisaillement du vent et des trajectoires de vol optimales pour l'océan Pacifique.",
+                "timestamp": 1766502000000
+            },
+            {
+                "status": "Dernière sieste avant le grand lancement. Ne pas déranger !",
+                "timestamp": 1766523600000
+            },
+            {
+                "status": "Le Père Noël se réveille ! Le réveil (Vive le vent) vient de sonner.",
+                "timestamp": 1766559600000
+            },
+            {
+                "status": "Dégustation d'un chocolat chaud avec des guimauves supplémentaires pour se réchauffer.",
+                "timestamp": 1766559900000
+            },
+            {
+                "status": "Un dernier coup d'œil à la liste des enfants sages pour les ajouts de dernière minute.",
+                "timestamp": 1766560080000
+            },
+            {
+                "status": "Verrouillage des coordonnées du plan de vol dans le GPS du traîneau.",
+                "timestamp": 1766560260000
+            },
+            {
+                "status": "S'assurer que le sac magique est solidement fixé au traîneau.",
+                "timestamp": 1766560560000
+            },
+            {
+                "status": "Vérification du harnais de chaque renne pour le confort et la sécurité.",
+                "timestamp": 1766560860000
+            },
+            {
+                "status": "Discours d'encouragement à l'équipe des rennes dans les écuries.",
+                "timestamp": 1766561160000
+            },
+            {
+                "status": "Examen des images satellites pour un ciel dégagé au-dessus de l'Europe.",
+                "timestamp": 1766561460000
+            },
+            {
+                "status": "Tenue d'un briefing de sécurité avec le chef mécanicien lutin.",
+                "timestamp": 1766561760000
+            },
+            {
+                "status": "Court vol stationnaire de test pour calibrer les patins anti-gravité du traîneau.",
+                "timestamp": 1766562060000
+            },
+            {
+                "status": "Double vérification de la répartition du poids des cadeaux.",
+                "timestamp": 1766562360000
+            },
+            {
+                "status": "Donner à Rodolphe une carotte supplémentaire pour un nez bien brillant.",
+                "timestamp": 1766562660000
+            },
+            {
+                "status": "Examen de l'horodatage précis de livraison pour les 1000 premières maisons.",
+                "timestamp": 1766562960000
+            },
+            {
+                "status": "Les lutins polissent les rails du traîneau une dernière fois.",
+                "timestamp": 1766563260000
+            },
+            {
+                "status": "Assis près de la cheminée pour un moment de réflexion tranquille.",
+                "timestamp": 1766563560000
+            },
+            {
+                "status": "Manger un repas copieux pour faire le plein d'énergie pour le voyage.",
+                "timestamp": 1766563860000
+            },
+            {
+                "status": "Lecture du tout dernier lot de lettres d'enfants.",
+                "timestamp": 1766564160000
+            },
+            {
+                "status": "Brossage des peluches sur le costume en velours rouge.",
+                "timestamp": 1766564460000
+            },
+            {
+                "status": "Vérification de l'enchantement de capacité infinie du sac magique.",
+                "timestamp": 1766564760000
+            },
+            {
+                "status": "Planification des stratégies d'atterrissage sur les toits pour les tuiles glissantes.",
+                "timestamp": 1766565060000
+            },
+            {
+                "status": "Serrage des rênes et ajustement des harnais sur Tornade et Danseur.",
+                "timestamp": 1766565360000
+            },
+            {
+                "status": "Fredonner des chants de Noël diffusés à la radio du Pôle Nord.",
+                "timestamp": 1766565660000
+            },
+            {
+                "status": "Cartographie d'itinéraires alternatifs en cas de brouillard épais.",
+                "timestamp": 1766565960000
+            },
+            {
+                "status": "Calibrage du système de positionnement Magic-Nav 3000.",
+                "timestamp": 1766566260000
+            },
+            {
+                "status": "Dernière inspection visuelle du traîneau et de l'équipe.",
+                "timestamp": 1766566560000
+            },
+            {
+                "status": "Triple vérification de la liste. Juste pour être absolument sûr.",
+                "timestamp": 1766566860000
+            },
+            {
+                "status": "Saupoudrage de poussière de vol magique sur les rennes.",
+                "timestamp": 1766567160000
+            },
+            {
+                "status": "Envoi de la mise à jour du statut 'Prêt au décollage' au Contrôle des Lutins.",
+                "timestamp": 1766567460000
+            },
+            {
+                "status": "Vérification des rapports de trafic aérien pour un espace aérien dégagé.",
+                "timestamp": 1766567760000
+            },
+            {
+                "status": "Synchronisation de la Montre Magique avec les fuseaux horaires mondiaux.",
+                "timestamp": 1766568060000
+            },
+            {
+                "status": "Entraînement au 'Ho Ho Ho !' pour un maximum de joie.",
+                "timestamp": 1766568360000
+            },
+            {
+                "status": "Lecture d'un doux mot de bonne chance de la Mère Noël.",
+                "timestamp": 1766568960000
+            },
+            {
+                "status": "Roulage du traîneau vers la piste principale.",
+                "timestamp": 1766571360000
+            },
+            {
+                "status": "Le Père Noël monte à bord du traîneau. C'est parti !",
+                "timestamp": 1766573400000
+            },
+            {
+                "status": "Le traîneau file à vitesse hypersonique pour livrer la joie.",
+                "timestamp": 1766574000000
+            },
+            {
+                "status": "Mission accomplie ! Le Père Noël est retourné au Pôle Nord.",
+                "timestamp": 1766658060000
+            }
+        ]
+    },
+    "de": {
+        "states": [
+            {
+                "status": "Der Weihnachtsmann ruht sich am Nordpol aus und wartet auf den Beginn der Vorbereitungen.",
+                "timestamp": 1735689600000
+            },
+            {
+                "status": "Die Elfen führen die letzte Qualitätskontrolle bei allen Zügen und Puppen durch.",
+                "timestamp": 1766217600000
+            },
+            {
+                "status": "Der Weihnachtsmann überprüft die Liste der artigen und unartigen Kinder zum dritten Mal.",
+                "timestamp": 1766242800000
+            },
+            {
+                "status": "Der Weihnachtsmann macht ein Nickerchen, um Energie für die große Nacht zu sparen.",
+                "timestamp": 1766268000000
+            },
+            {
+                "status": "Verpacken der Sonderwünsche, die gerade per Expresspost eingetroffen sind.",
+                "timestamp": 1766304000000
+            },
+            {
+                "status": "Aktualisierung des zentralen Geschenkeregisters mit den neuesten Berichten der Elfen.",
+                "timestamp": 1766329200000
+            },
+            {
+                "status": "Tiefschlafphase: Träumt von Milch und Keksen.",
+                "timestamp": 1766354400000
+            },
+            {
+                "status": "Durchführung einer Prüfung der strukturellen Integrität der Schlittenkufen.",
+                "timestamp": 1766390400000
+            },
+            {
+                "status": "Organisation des Rentierteams und Polieren ihrer Geweihe.",
+                "timestamp": 1766415600000
+            },
+            {
+                "status": "Ruht seine Augen aus... lauscht aber immer noch auf Schlittenglocken.",
+                "timestamp": 1766440800000
+            },
+            {
+                "status": "Überwachung der letzten Vorbereitungen in der Spielzeugwerkstatt.",
+                "timestamp": 1766476800000
+            },
+            {
+                "status": "Berechnung von windscherung und optimalen Flugrouten für den Pazifischen Ozean.",
+                "timestamp": 1766502000000
+            },
+            {
+                "status": "Letztes Nickerchen vor dem großen Start. Bitte nicht stören!",
+                "timestamp": 1766523600000
+            },
+            {
+                "status": "Der Weihnachtsmann wacht auf! Der Wecker (Jingle Bells) hat gerade geklingelt.",
+                "timestamp": 1766559600000
+            },
+            {
+                "status": "Genießt einen heißen Kakao mit extra Marshmallows zum Aufwärmen.",
+                "timestamp": 1766559900000
+            },
+            {
+                "status": "Ein letzter Blick auf die Liste der Artigen für Ergänzungen in letzter Minute.",
+                "timestamp": 1766560080000
+            },
+            {
+                "status": "Eingabe der Flugplan-Koordinaten in das GPS des Schlittens.",
+                "timestamp": 1766560260000
+            },
+            {
+                "status": "Sicherstellen, dass der magische Sack sicher am Schlitten befestigt ist.",
+                "timestamp": 1766560560000
+            },
+            {
+                "status": "Überprüfung des Geschirrs jedes Rentiers auf Komfort und Sicherheit.",
+                "timestamp": 1766560860000
+            },
+            {
+                "status": "Eine aufmunternde Ansprache an das Rentierteam in den Ställen halten.",
+                "timestamp": 1766561160000
+            },
+            {
+                "status": "Überprüfung von Satellitenbildern auf klaren Himmel über Europa.",
+                "timestamp": 1766561460000
+            },
+            {
+                "status": "Durchführung einer Sicherheitseinweisung mit dem Chef-Elfenmechaniker.",
+                "timestamp": 1766561760000
+            },
+            {
+                "status": "Kurzer Testschwebeflug zur Kalibrierung der Antigravitationskufen des Schlittens.",
+                "timestamp": 1766562060000
+            },
+            {
+                "status": "Doppelte Überprüfung der Gewichtsverteilung der Geschenke.",
+                "timestamp": 1766562360000
+            },
+            {
+                "status": "Rudolph eine extra Karotte geben, damit seine Nase hell leuchtet.",
+                "timestamp": 1766562660000
+            },
+            {
+                "status": "Überprüfung des genauen Lieferzeitpunkts für die ersten 1000 Häuser.",
+                "timestamp": 1766562960000
+            },
+            {
+                "status": "Elfen polieren die Schlittenschienen ein letztes Mal.",
+                "timestamp": 1766563260000
+            },
+            {
+                "status": "Sitzt am Kamin für einen Moment der stillen Reflexion.",
+                "timestamp": 1766563560000
+            },
+            {
+                "status": "Eine herzhafte Mahlzeit essen, um Kraft für die Reise zu tanken.",
+                "timestamp": 1766563860000
+            },
+            {
+                "status": "Lesen des allerletzten Stapels Briefe von Kindern.",
+                "timestamp": 1766564160000
+            },
+            {
+                "status": "Bürsten der Fusseln vom roten Samtanzug.",
+                "timestamp": 1766564460000
+            },
+            {
+                "status": "Überprüfung der Verzauberung für unendliche Kapazität des magischen Sacks.",
+                "timestamp": 1766564760000
+            },
+            {
+                "status": "Planung von Landestrategien für rutschige Dachziegel.",
+                "timestamp": 1766565060000
+            },
+            {
+                "status": "Zügel straffen und Geschirre bei Dasher und Dancer anpassen.",
+                "timestamp": 1766565360000
+            },
+            {
+                "status": "Mitsummen zu Weihnachtsliedern im Nordpol-Radio.",
+                "timestamp": 1766565660000
+            },
+            {
+                "status": "Kartierung alternativer Routen bei dichtem Nebel.",
+                "timestamp": 1766565960000
+            },
+            {
+                "status": "Kalibrierung des Magic-Nav 3000 Positionierungssystems.",
+                "timestamp": 1766566260000
+            },
+            {
+                "status": "Letzter Rundgang zur Inspektion von Schlitten und Team.",
+                "timestamp": 1766566560000
+            },
+            {
+                "status": "Dreifache Überprüfung der Liste. Nur um absolut sicher zu sein.",
+                "timestamp": 1766566860000
+            },
+            {
+                "status": "Streuen von magischem Flugstaub auf die Rentiere.",
+                "timestamp": 1766567160000
+            },
+            {
+                "status": "Senden des Statusupdates 'Bereit zum Start' an die Elfenkontrolle.",
+                "timestamp": 1766567460000
+            },
+            {
+                "status": "Überprüfung der Flugverkehrsberichte auf freien Luftraum.",
+                "timestamp": 1766567760000
+            },
+            {
+                "status": "Synchronisierung der magischen Uhr mit den Weltzeitzonen.",
+                "timestamp": 1766568060000
+            },
+            {
+                "status": "Üben des 'Ho Ho Ho!' für maximale Fröhlichkeit.",
+                "timestamp": 1766568360000
+            },
+            {
+                "status": "Lesen einer süßen Glückwunschnotiz von Frau Claus.",
+                "timestamp": 1766568960000
+            },
+            {
+                "status": "Rollen des Schlittens zur Hauptstartbahn.",
+                "timestamp": 1766571360000
+            },
+            {
+                "status": "Der Weihnachtsmann steigt in den Schlitten. Los geht's!",
+                "timestamp": 1766573400000
+            },
+            {
+                "status": "Der Schlitten fliegt mit Hyperschallgeschwindigkeit und bringt Freude.",
+                "timestamp": 1766574000000
+            },
+            {
+                "status": "Mission erfüllt! Der Weihnachtsmann ist zum Nordpol zurückgekehrt.",
+                "timestamp": 1766658060000
+            }
+        ]
+    },
+    "zh": {
+        "states": [
+            {
+                "status": "圣诞老人正在北极休息，等待准备工作的开始。",
+                "timestamp": 1735689600000
+            },
+            {
+                "status": "精灵们正在对所有的火车和玩偶进行最后的质量检查。",
+                "timestamp": 1766217600000
+            },
+            {
+                "status": "圣诞老人正在第三次检查“好孩子”和“淘气包”名单，以确保万无一失。",
+                "timestamp": 1766242800000
+            },
+            {
+                "status": "圣诞老人正在小睡，为那个重要的夜晚养精蓄锐。",
+                "timestamp": 1766268000000
+            },
+            {
+                "status": "正在包装刚刚通过快递到达的特殊请求礼物。",
+                "timestamp": 1766304000000
+            },
+            {
+                "status": "正在根据精灵的最新报告更新中央礼物登记表。",
+                "timestamp": 1766329200000
+            },
+            {
+                "status": "深度睡眠阶段：正梦见牛奶和饼干。",
+                "timestamp": 1766354400000
+            },
+            {
+                "status": "正在对雪橇的滑行装置进行结构完整性检查。",
+                "timestamp": 1766390400000
+            },
+            {
+                "status": "正在组织驯鹿队伍并擦亮它们的角。",
+                "timestamp": 1766415600000
+            },
+            {
+                "status": "闭目养神……但仍在聆听雪橇的铃声。",
+                "timestamp": 1766440800000
+            },
+            {
+                "status": "正在监督玩具车间的最后准备工作。",
+                "timestamp": 1766476800000
+            },
+            {
+                "status": "正在计算太平洋上空的风切变和最佳飞行路径。",
+                "timestamp": 1766502000000
+            },
+            {
+                "status": "发射前的最后一次小睡。请勿打扰！",
+                "timestamp": 1766523600000
+            },
+            {
+                "status": "圣诞老人醒了！闹钟（铃儿响叮当）刚刚响过。",
+                "timestamp": 1766559600000
+            },
+            {
+                "status": "正在享用一杯加了特多棉花糖的热可可来暖身。",
+                "timestamp": 1766559900000
+            },
+            {
+                "status": "最后看一眼好孩子名单，看看有没有最后时刻的补充。",
+                "timestamp": 1766560080000
+            },
+            {
+                "status": "正在将飞行计划坐标锁定到雪橇的 GPS 中。",
+                "timestamp": 1766560260000
+            },
+            {
+                "status": "确保魔法袋已牢固地固定在雪橇上。",
+                "timestamp": 1766560560000
+            },
+            {
+                "status": "正在检查每只驯鹿的挽具是否舒适和安全。",
+                "timestamp": 1766560860000
+            },
+            {
+                "status": "正在马厩里给驯鹿队做动员讲话。",
+                "timestamp": 1766561160000
+            },
+            {
+                "status": "正在查看卫星图像，确认欧洲上空是否晴朗。",
+                "timestamp": 1766561460000
+            },
+            {
+                "status": "正在与首席精灵机械师进行安全简报。",
+                "timestamp": 1766561760000
+            },
+            {
+                "status": "进行短暂的悬停测试，以校准雪橇的反重力滑行装置。",
+                "timestamp": 1766562060000
+            },
+            {
+                "status": "正在复查礼物的重量分布。",
+                "timestamp": 1766562360000
+            },
+            {
+                "status": "给鲁道夫多喂一根胡萝卜，让它的鼻子更亮。",
+                "timestamp": 1766562660000
+            },
+            {
+                "status": "正在审查前 1000 个家庭的精确送达时间戳。",
+                "timestamp": 1766562960000
+            },
+            {
+                "status": "精灵们正在最后一次擦拭雪橇的栏杆。",
+                "timestamp": 1766563260000
+            },
+            {
+                "status": "坐在壁炉旁静静地沉思片刻。",
+                "timestamp": 1766563560000
+            },
+            {
+                "status": "吃一顿丰盛的大餐，为旅程补充能量。",
+                "timestamp": 1766563860000
+            },
+            {
+                "status": "正在阅读最后一批孩子们的来信。",
+                "timestamp": 1766564160000
+            },
+            {
+                "status": "正在刷掉红天鹅绒套装上的绒毛。",
+                "timestamp": 1766564460000
+            },
+            {
+                "status": "正在验证魔法袋的无限容量魔法。",
+                "timestamp": 1766564760000
+            },
+            {
+                "status": "正在规划针对湿滑瓦片的屋顶着陆策略。",
+                "timestamp": 1766565060000
+            },
+            {
+                "status": "正在收紧缰绳并调整 Dasher 和 Dancer 的挽具。",
+                "timestamp": 1766565360000
+            },
+            {
+                "status": "跟着北极广播里播放的圣诞颂歌哼唱。",
+                "timestamp": 1766565660000
+            },
+            {
+                "status": "正在规划大雾情况下的替代路线。",
+                "timestamp": 1766565960000
+            },
+            {
+                "status": "正在校准 Magic-Nav 3000 定位系统。",
+                "timestamp": 1766566260000
+            },
+            {
+                "status": "正在对雪橇和团队进行最后的巡视检查。",
+                "timestamp": 1766566560000
+            },
+            {
+                "status": "第三次检查名单。只是为了绝对确定。",
+                "timestamp": 1766566860000
+            },
+            {
+                "status": "正在给驯鹿撒上神奇的飞行粉尘。",
+                "timestamp": 1766567160000
+            },
+            {
+                "status": "向精灵控制中心发送状态更新“准备发射”。",
+                "timestamp": 1766567460000
+            },
+            {
+                "status": "正在检查空中交通报告，确保空域畅通。",
+                "timestamp": 1766567760000
+            },
+            {
+                "status": "正在将魔法手表与世界时区同步。",
+                "timestamp": 1766568060000
+            },
+            {
+                "status": "正在练习“吼吼吼！”，以达到最大的欢乐效果。",
+                "timestamp": 1766568360000
+            },
+            {
+                "status": "正在阅读圣诞老奶奶写的一张甜蜜的祝好运便条。",
+                "timestamp": 1766568960000
+            },
+            {
+                "status": "正在将雪橇滑行至主跑道。",
+                "timestamp": 1766571360000
+            },
+            {
+                "status": "圣诞老人正在登上雪橇。我们出发吧！",
+                "timestamp": 1766573400000
+            },
+            {
+                "status": "雪橇正以高超音速巡航，传递欢乐。",
+                "timestamp": 1766574000000
+            },
+            {
+                "status": "任务完成！圣诞老人已返回北极。",
+                "timestamp": 1766658060000
+            }
+        ]
+    }
+};
+        // Determine language code (2 chars)
+        const userLangFull = navigator.language || navigator.userLanguage;
+        let lang = userLangFull.slice(0, 2);
+        const supportedLangs = ['en', 'it', 'es', 'fr', 'de', 'zh'];
+        if (!supportedLangs.includes(lang)) lang = 'en';
+        // Translation helper
+        function t(key) {
+            return (translations[lang] && translations[lang][key]) ? translations[lang][key] : translations['en'][key];
+        }
+        const santaStatusData = allSantaStatusData[lang] || allSantaStatusData['en'];
         const cetDeadline = new Date('2025-12-24T08:00:00+01:00').getTime();
-
         function initMusic() {
             const musicToggleBtn = document.getElementById('music-toggle-btn');
             const audio = document.getElementById('background-music');
             if (!audio || !musicToggleBtn) return;
-
             const playPromise = audio.play();
             if (playPromise !== undefined) {
                 playPromise.then(() => musicToggleBtn.textContent = '🔊')
@@ -406,7 +1725,6 @@
             audio.onplay = () => musicToggleBtn.textContent = '🔊';
             audio.onpause = () => musicToggleBtn.textContent = '🔇';
         }
-
         function createSantaMarker() {
             const santaIcon = L.divIcon({
                 html: '🎅',
@@ -416,7 +1734,6 @@
             });
             santaMarker = L.marker([90, 0], { icon: santaIcon, zIndexOffset: 1000 }).addTo(map);
         }
-        
         function createSnowflakes() {
             const container = document.getElementById('snow-container');
             for (let i = 0; i < 50; i++) {
@@ -430,7 +1747,6 @@
                 container.appendChild(flake);
             }
         }
-
         function getTimestamp(t) { return new Date(t).getTime(); }
         function getTimeRemaining(t) {
             const d = t - Date.now(); if (d <= 0) return t('now');
@@ -444,19 +1760,16 @@
             document.getElementById('countdown-minutes').textContent = String(Math.floor((d/1000/60)%60)).padStart(2,'0');
             document.getElementById('countdown-seconds').textContent = String(Math.floor((d/1000)%60)).padStart(2,'0');
         }
-        
         function addVisitedMarker2D(lat, lon, name) {
             if (visitedLocations.has(name)) return;
             const giftIcon = L.divIcon({ html: '🎁', className: 'text-2xl', iconSize: [30, 30] });
             L.marker([lat, lon], { icon: giftIcon }).addTo(map).bindTooltip(name);
             visitedLocations.add(name);
         }
-
         function toggleFollow() {
             followSanta = !followSanta;
             toggleFollowButton.textContent = followSanta ? '🛰️' : '🕹️';
             toggleFollowButton.title = followSanta ? t('toggleFollowOn') : t('toggleFollowOff');
-
             // For 3D mode, the follow logic is handled within the updateSantaPosition loop
             // by setting viewer.trackedEntity.
             // For 2D mode, we handle it here.
@@ -472,23 +1785,18 @@
                 }
             }
         }
-
         function toggleViewMode() {
             is3DMode = !is3DMode;
-            
             if (is3DMode) {
                 initCesium(); // Initialize on first click
-                
                 // Force follow mode ON
                 followSanta = true; 
                 toggleFollowButton.textContent = '🛰️'; 
                 toggleFollowButton.title = t('toggleFollowOn');
-                
                 // Explicitly set the tracked entity here
                 if (sleighEntity) {
                     viewer.trackedEntity = sleighEntity;
                 }
-
                 mapContainer.style.display = 'none';
                 globeContainer.style.display = 'block';
                 toggle3DButton.textContent = '2D';
@@ -507,7 +1815,6 @@
                 }
             }
         }
-
         async function fetchAndUpdateTemperature(lat, lon) {
             const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current_weather=true`;
             try {
@@ -521,7 +1828,6 @@
                 santaTemperatureElement.textContent = "--°C";
             }
         }
-        
         function updateUIText() {
             document.documentElement.lang = lang;
             document.title = "Santa Tracker";
@@ -538,7 +1844,6 @@
             document.getElementById('temperature-button').title = t('temperature');
             toggle3DButton.title = t('mode3d');
         }
-
         function updateSantaStatus(now) {
             if (!santaStatusData?.states) return t('offline');
             let currentStatus = t('offline');
@@ -547,7 +1852,6 @@
             }
             return currentStatus;
         }
-
         function initGeolocation() {
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(position => {
@@ -561,7 +1865,6 @@
                 });
             }
         }
-
         function formatEtaMessage(minutes) {
             if (minutes <= 0) {
                 return "Babbo Natale è nella tua zona!";
@@ -572,10 +1875,8 @@
             if (minutes <= 60) {
                 return `Arrivo stimato tra circa ${Math.round(minutes)} minuti`;
             }
-            
             const hours = Math.floor(minutes / 60);
             const remainingMinutes = minutes % 60;
-            
             if (remainingMinutes < 15) {
                 return `Arrivo stimato tra circa ${hours} ore`;
             } else if (remainingMinutes < 45) {
@@ -584,41 +1885,31 @@
                 return `Arrivo stimato tra circa ${hours + 1} ore`;
             }
         }
-
         function updateUserETA(now, dest, userLoc) {
             const etaPanel = document.getElementById('eta-panel');
             const userEtaElement = document.getElementById('user-eta');
-
             if (!userLoc || dest.length < 2) {
                 etaPanel.classList.add('hidden');
                 return;
             }
-
             let closestSegment = {
                 distance: Infinity,
                 etaMinutes: Infinity
             };
-
             const userPos = Cesium.Cartesian3.fromDegrees(userLoc.lng, userLoc.lat, 0);
-
             for (let i = 0; i < dest.length - 1; i++) {
                 const startDest = dest[i];
                 const endDest = dest[i+1];
-
                 const startPos = Cesium.Cartesian3.fromDegrees(startDest.unwrappedLng, startDest.location.lat, 0);
                 const endPos = Cesium.Cartesian3.fromDegrees(endDest.unwrappedLng, endDest.location.lat, 0);
-
                 const ab = Cesium.Cartesian3.subtract(endPos, startPos, new Cesium.Cartesian3());
                 const ap = Cesium.Cartesian3.subtract(userPos, startPos, new Cesium.Cartesian3());
-                
                 const dot_ap_ab = Cesium.Cartesian3.dot(ap, ab);
                 const dot_ab_ab = Cesium.Cartesian3.dot(ab, ab);
-
                 let t = 0;
                 if (dot_ab_ab > 0) {
                     t = dot_ap_ab / dot_ab_ab;
                 }
-                
                 let closestPointOnSegment;
                 if (t < 0) {
                     closestPointOnSegment = startPos;
@@ -628,24 +1919,19 @@
                     const scaled_ab = Cesium.Cartesian3.multiplyByScalar(ab, t, new Cesium.Cartesian3());
                     closestPointOnSegment = Cesium.Cartesian3.add(startPos, scaled_ab, new Cesium.Cartesian3());
                 }
-
                 const distance = Cesium.Cartesian3.distance(userPos, closestPointOnSegment);
-
                 if (distance < closestSegment.distance) {
                     const departureTime = getTimestamp(startDest.departure);
                     const segmentDuration = getTimestamp(endDest.arrival) - departureTime;
                     const timeToClosestPoint = Math.max(0, Math.min(1, t)) * segmentDuration;
                     const etaTimestamp = departureTime + timeToClosestPoint;
-                    
                     closestSegment = {
                         distance: distance,
                         etaMinutes: (etaTimestamp - now) / (1000 * 60),
                     };
                 }
             }
-
             userEtaMinutes = closestSegment.etaMinutes; // Update global ETA
-
             if (userEtaMinutes < 0) {
                  etaPanel.classList.add('hidden');
             } else {
@@ -653,26 +1939,21 @@
                 userEtaElement.textContent = formatEtaMessage(userEtaMinutes);
             }
         }
-
         function updateSantaPosition() {
             const now = Date.now();
             const currentStatus = updateSantaStatus(now);
-
             if (now < cetDeadline) {
                 if (preflightCountdownScreen.classList.contains('hidden')) preflightCountdownScreen.classList.remove('hidden');
                 updateCountdownDisplay(cetDeadline);
             } else {
                 if (!preflightCountdownScreen.classList.contains('hidden')) preflightCountdownScreen.classList.add('hidden');
             }
-
             if (!santaData?.destinations) { 
                 requestAnimationFrame(updateSantaPosition); 
                 return; 
             };
-            
             const dest = santaData.destinations;
             let currentLat, currentLng, presentsToShow = 0, countdownText = '', destTitleText = '--', destNameText = t('loading');
-
             if (currentIndex >= dest.length) {
                 destNameText = t('missionAccomplished');
                 presentsToShow = dest.length > 0 ? dest[dest.length - 1].presentsDelivered || 0 : 0;
@@ -683,41 +1964,34 @@
                 const current = dest[currentIndex];
                 const next = dest[currentIndex + 1];
                 const arrivalTimeCurrent = getTimestamp(current.arrival);
-                
                 if (now >= arrivalTimeCurrent) {
                     addVisitedMarker2D(current.location.lat, current.unwrappedLng, current.city);
                     if (cesiumInitialized) {
                         addVisitedMarker3D(current.location.lat, current.unwrappedLng, current.city);
                     }
                 }
-                
                 const departureTimeCurrent = getTimestamp(current.departure);
                 const arrivalTimeNext = next ? getTimestamp(next.arrival) : null;
                 const prevPresents = currentIndex > 0 ? (dest[currentIndex - 1].presentsDelivered || 0) : 0;
                 presentsToShow = prevPresents;
                 destNameText = `${current.city}, ${current.region}`;
-                
                 if (now < arrivalTimeCurrent) { // Traveling to the first stop
                     destTitleText = t('travelingTo');
                     const firstStop = dest[0];
                     const journeyStart = cetDeadline;
                     const flightProgress = Math.min(Math.max((now - journeyStart) / (getTimestamp(firstStop.arrival) - journeyStart), 0), 1);
                     currentLat = 90 + flightProgress * (firstStop.location.lat - 90);
-                    
                     const startLng = 0; // North Pole
                     const endLng = firstStop.unwrappedLng;
                     currentLng = startLng + flightProgress * (endLng - startLng);
-                    
                     const firstStopPresents = firstStop.presentsDelivered || 0;
                     presentsToShow = firstStopPresents * flightProgress;
-
                     countdownText = t('arrivesIn').replace('{time}', getTimeRemaining(getTimestamp(firstStop.arrival)));
                 } 
                 else if (now >= arrivalTimeCurrent && arrivalTimeNext && now < arrivalTimeNext) {
                     const segDuration = arrivalTimeNext - arrivalTimeCurrent;
                     const segProgress = Math.min((now - arrivalTimeCurrent) / segDuration, 1);
                     presentsToShow = prevPresents + ((current.presentsDelivered || 0) - prevPresents) * segProgress;
-
                     if (now < departureTimeCurrent) {
                         destTitleText = t('currentStop');
                         currentLat = current.location.lat; 
@@ -728,11 +2002,9 @@
                         destNameText = `${next.city}, ${next.region}`;
                         const flightProgress = (now - departureTimeCurrent) / (arrivalTimeNext - departureTimeCurrent);
                         currentLat = current.location.lat + flightProgress * (next.location.lat - current.location.lat);
-                        
                         const startLng = current.unwrappedLng;
                         const endLng = next.unwrappedLng;
                         currentLng = startLng + flightProgress * (endLng - startLng);
-                        
                         countdownText = t('arrivesIn').replace('{time}', getTimeRemaining(arrivalTimeNext));
                     }
                 }
@@ -749,22 +2021,18 @@
                     presentsToShow = current.presentsDelivered || 0;
                 }
             }
-
             if (!loadingScreenHidden && destNameText !== t('loading')) {
                 loadingScreen.classList.add('hidden'); 
                 loadingScreenHidden = true;
             }
-
             if (loadingScreenHidden) {
                 updateUserETA(now, dest, userLocation);
                 destinationTitleElement.textContent = destTitleText;
                 currentDestinationElement.textContent = destNameText;
                 countdownElement.textContent = countdownText;
                 presentsDeliveredElement.textContent = Math.floor(presentsToShow).toLocaleString(lang);
-                
                 const isTraveling = (destTitleText === t('travelingTo'));
                 const statusTitleElement = document.getElementById('status-title');
-
                 if (isTraveling && userLocation && currentLat !== undefined && currentLng !== undefined) {
                     if (userEtaMinutes < 0) {
                         // Santa has passed the user
@@ -783,13 +2051,11 @@
                     statusTitleElement.textContent = t('currentStatus');
                     santaStatusDisplayElement.textContent = currentStatus;
                 }
-
                 if (destNameText !== lastWeatherFetchLocation && currentLat !== undefined) {
                     fetchAndUpdateTemperature(currentLat, currentLng);
                     lastWeatherFetchLocation = destNameText;
                 }
             }
-
             if (currentLat !== undefined && currentLng !== undefined) {
                 // Update 2D map
                 const newLatLng = [currentLat, currentLng];
@@ -797,34 +2063,28 @@
                 if (followSanta && !is3DMode) {
                     map.setView(newLatLng, 5, { animate: true, pan: { duration: 1 } });
                 }
-
                 // Update 3D map
                 if (cesiumInitialized && sleighEntity) {
                     const isMoving = (destTitleText === t('travelingTo'));
                     const altitude = 7000; // Altitude in meters
                     const santaPosition = Cesium.Cartesian3.fromDegrees(currentLng, currentLat, altitude);
                     sleighEntity.position = santaPosition;
-
                     if (isMoving && dest[currentIndex + 1]) {
                         const nextDest = dest[currentIndex + 1];
                         const nextPosition = Cesium.Cartesian3.fromDegrees(nextDest.unwrappedLng, nextDest.location.lat, altitude);
                         const velocity = Cesium.Cartesian3.subtract(nextPosition, santaPosition, new Cesium.Cartesian3());
                         Cesium.Cartesian3.normalize(velocity, velocity);
-
                         const up = Cesium.Cartesian3.normalize(santaPosition, new Cesium.Cartesian3());
                         const east = Cesium.Cartesian3.cross(Cesium.Cartesian3.UNIT_Z, up, new Cesium.Cartesian3());
                         const north = Cesium.Cartesian3.cross(up, east, new Cesium.Cartesian3());
-                        
                         const heading = Cesium.Math.toDegrees(Math.atan2(Cesium.Cartesian3.dot(velocity, east), Cesium.Cartesian3.dot(velocity, north)));
                         const pitch = 0;
                         const roll = 0;
-
                         // Add 90 degrees to heading to correct model's orientation
                         const hpr = new Cesium.HeadingPitchRoll(Cesium.Math.toRadians(heading - 90), pitch, roll);
                         const orientation = Cesium.Transforms.headingPitchRollQuaternion(santaPosition, hpr);
                         sleighEntity.orientation = orientation;
                     }
-
                     if (followSanta && is3DMode) {
                         viewer.trackedEntity = sleighEntity;
                     } else if (!followSanta && is3DMode) {
@@ -834,26 +2094,21 @@
             }
             requestAnimationFrame(updateSantaPosition);
         }
-
         function main() {
             initGeolocation();
             updateUIText();
             createSnowflakes();
             createSantaMarker(); // 2D
             initMusic();
-            
             // Set initial follow mode state
             map.dragging.disable();
             toggleFollowButton.textContent = '🛰️';
             toggleFollowButton.title = t('toggleFollowOn');
-            
             toggle3DButton.addEventListener('click', toggleViewMode);
             toggleFollowButton.addEventListener('click', toggleFollow);
-
             fetch('https://api.npoint.io/c71f47d6f9762105a5d0').then(res => res.json())
             .then(data => {
                 if (!data.destinations?.length) throw new Error('No destinations found.');
-                
                 let lastUnwrappedLng = 0;
                 data.destinations.forEach(dest => {
                     const l1 = lastUnwrappedLng;
@@ -862,7 +2117,6 @@
                     dest.unwrappedLng = l2 + 360 * k;
                     lastUnwrappedLng = dest.unwrappedLng;
                 });
-                
                 santaData = data;
                 updateSantaPosition();
             }).catch(error => {
@@ -871,7 +2125,6 @@
                 currentDestinationElement.textContent = t('connectionError');
             });
         }
-
         main();
     </script>
 </body>
