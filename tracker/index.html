@@ -473,7 +473,7 @@
             let totalDistance = 0;
             const northPole = { lat: 90, lng: 0 };
             const firstStop = dest[0];
-            const journeyStart = cetDeadline;
+            const journeyStart = realDepartureTime;
             const arrivalTimeFirst = getTimestamp(firstStop.arrival);
             if (now < journeyStart) return 0; // Not started yet
             if (now < arrivalTimeFirst) {
@@ -1711,7 +1711,8 @@
             return (translations[lang] && translations[lang][key]) ? translations[lang][key] : translations['en'][key];
         }
         const santaStatusData = allSantaStatusData[lang] || allSantaStatusData['en'];
-        const cetDeadline = new Date('2025-12-24T08:00:00+01:00').getTime();
+        const cetDeadline = new Date('2025-12-24T11:00:00+01:00').getTime();
+        const realDepartureTime = new Date('2025-12-24T12:00:00+01:00').getTime();
         function initMusic() {
             const musicToggleBtn = document.getElementById('music-toggle-btn');
             const audio = document.getElementById('background-music');
@@ -1941,20 +1942,42 @@
         }
         function updateSantaPosition() {
             const now = Date.now();
-            const currentStatus = updateSantaStatus(now);
+            let currentStatus = updateSantaStatus(now);
+
             if (now < cetDeadline) {
                 if (preflightCountdownScreen.classList.contains('hidden')) preflightCountdownScreen.classList.remove('hidden');
                 updateCountdownDisplay(cetDeadline);
+            } else if (now < realDepartureTime) {
+                if (!preflightCountdownScreen.classList.contains('hidden')) preflightCountdownScreen.classList.add('hidden');
+
+                const delayMessages = {
+                    "it": "⚠️ ATTENZIONE: Il meccanismo di carico dei regali si è bloccato! Partenza rimandata di un'ora. Gli elfi stanno lavorando freneticamente!",
+                    "en": "⚠️ ALERT: Gift loading mechanism jammed! Departure delayed by 1 hour. Elves are fixing it!",
+                    "es": "⚠️ ALERTA: ¡Atasco en el sistema de regalos! Salida retrasada 1 hora.",
+                    "fr": "⚠️ ALERTE : Problème de chargement des cadeaux ! Départ retardé d'une heure.",
+                    "de": "⚠️ ACHTUNG: Problem beim Laden der Geschenke! Abflug um 1 Stunde verzögert.",
+                    "zh": "⚠️ 警告：礼物装载系统故障！起飞推迟 1 小时。"
+                };
+                currentStatus = delayMessages[lang] || delayMessages['en'];
             } else {
                 if (!preflightCountdownScreen.classList.contains('hidden')) preflightCountdownScreen.classList.add('hidden');
             }
+
             if (!santaData?.destinations) { 
                 requestAnimationFrame(updateSantaPosition); 
                 return; 
             };
             const dest = santaData.destinations;
             let currentLat, currentLng, presentsToShow = 0, countdownText = '', destTitleText = '--', destNameText = t('loading');
-            if (currentIndex >= dest.length) {
+
+            if (now >= cetDeadline && now < realDepartureTime) {
+                destTitleText = t('currentStatus');
+                destNameText = (lang === 'it') ? "Polo Nord (In Ritardo)" : "North Pole (Delayed)";
+                countdownText = t('departsIn').replace('{time}', getTimeRemaining(realDepartureTime));
+                currentLat = 90;
+                currentLng = 0;
+            }
+            else if (currentIndex >= dest.length) {
                 destNameText = t('missionAccomplished');
                 presentsToShow = dest.length > 0 ? dest[dest.length - 1].presentsDelivered || 0 : 0;
                 const lastDest = dest[dest.length - 1];
@@ -1978,7 +2001,7 @@
                 if (now < arrivalTimeCurrent) { // Traveling to the first stop
                     destTitleText = t('travelingTo');
                     const firstStop = dest[0];
-                    const journeyStart = cetDeadline;
+                    const journeyStart = realDepartureTime;
                     const flightProgress = Math.min(Math.max((now - journeyStart) / (getTimestamp(firstStop.arrival) - journeyStart), 0), 1);
                     currentLat = 90 + flightProgress * (firstStop.location.lat - 90);
                     const startLng = 0; // North Pole
