@@ -27,6 +27,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const userLang = navigator.language.slice(0, 2);
     const supportedLangs = ['en', 'it', 'fr', 'de', 'es', 'zh'];
     const langToLoad = supportedLangs.includes(userLang) ? userLang : 'en';
+
+    // Initialize TimeManager
+    await TimeManager.init();
+
     await loadTranslations(langToLoad);
 
     // After translations are loaded, initialize everything else
@@ -171,7 +175,7 @@ function initDayNightCycle() {
     moon.addEventListener('click', toggle);
     sun.addEventListener('click', toggle);
 
-    const currentHour = new Date().getHours();
+    const currentHour = TimeManager.getNow().getHours();
     if (currentHour >= 19 || currentHour < 6) setNight(); else setDay();
 }
 
@@ -198,7 +202,7 @@ function updateCountdown() {
     if (countdownInterval) clearInterval(countdownInterval);
 
     const tick = () => {
-        const now = new Date();
+        const now = TimeManager.getNow();
         const year = now.getFullYear();
 
         const christmasEve = new Date(`${year}-12-24T08:00:00+01:00`);
@@ -287,7 +291,7 @@ const adventGames = {
 
 function getGameLockStatus(modalId) {
     const gameId = modalId.replace('GameModal', '').replace('Modal','');
-    const now = new Date();
+    const now = TimeManager.getNow();
     const currentMonth = now.getMonth(); // Jan is 0
     const currentDay = now.getDate();
     const currentYear = now.getFullYear();
@@ -315,7 +319,7 @@ function getGameLockStatus(modalId) {
 
 
 function initGameLocks() {
-    const now = new Date();
+    const now = TimeManager.getNow();
     const currentMonth = now.getMonth();
     const currentYear = now.getFullYear();
 
@@ -629,7 +633,7 @@ async function checkReply() {
 function getLatestNews(showAlert = false) {
     if (!translations.dailyNews) return;
 
-    const today = new Date();
+    const today = TimeManager.getNow();
     const month = today.getMonth() + 1; // Month is 0-indexed
     const day = today.getDate();
     const dateKey = `${month}-${day}`;
@@ -674,7 +678,7 @@ function displayPreTrackingTimes() {
         { city: 'Honolulu', timeZone: 'Pacific/Honolulu' }
     ];
 
-    const currentYear = new Date().getFullYear();
+    const currentYear = TimeManager.getNow().getFullYear();
     // Pre-tracking starts at 7:00 AM UTC on December 24th.
     const startTimeUTC = new Date(Date.UTC(currentYear, 11, 24, 7, 0, 0));
 
