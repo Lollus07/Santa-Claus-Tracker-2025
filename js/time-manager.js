@@ -9,23 +9,6 @@ const TimeManager = {
 
     async init() {
         console.log("TimeManager: Initializing...");
-        // Check for URL parameter first
-        const params = new URLSearchParams(window.location.search);
-        const devTime = params.get('devTime');
-
-        if (devTime) {
-            console.log("TimeManager: Dev mode detected via URL.");
-            const targetTime = new Date(devTime).getTime();
-            if (!isNaN(targetTime)) {
-                // Determine what the offset would be if the server said "it is now targetTime"
-                // offset = targetTime - performance.now()
-                this.realOffset = targetTime - performance.now();
-                this.activeOffset = this.realOffset;
-                this.synced = true; // Pretend we synced
-                return;
-            }
-        }
-
         try {
             const serverTime = await this.fetchServerTime();
             // Calculate offset: Server Time - Performance Time
