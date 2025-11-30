@@ -1,5 +1,6 @@
 const TimeManager = {
-    offset: 0,
+    realOffset: 0,
+    activeOffset: 0,
     synced: false,
 
     // Initial system time reference to protect against clock changes if sync fails
@@ -8,18 +9,35 @@ const TimeManager = {
 
     async init() {
         console.log("TimeManager: Initializing...");
+        // Check for URL parameter first
+        const params = new URLSearchParams(window.location.search);
+        const devTime = params.get('devTime');
+
+        if (devTime) {
+            console.log("TimeManager: Dev mode detected via URL.");
+            const targetTime = new Date(devTime).getTime();
+            if (!isNaN(targetTime)) {
+                // Determine what the offset would be if the server said "it is now targetTime"
+                // offset = targetTime - performance.now()
+                this.realOffset = targetTime - performance.now();
+                this.activeOffset = this.realOffset;
+                this.synced = true; // Pretend we synced
+                return;
+            }
+        }
+
         try {
             const serverTime = await this.fetchServerTime();
             // Calculate offset: Server Time - Performance Time
-            // When we want current time: Offset + Current Performance Time
-            this.offset = serverTime - performance.now();
+            this.realOffset = serverTime - performance.now();
+            this.activeOffset = this.realOffset;
             this.synced = true;
-            console.log("TimeManager: Synced with server. Offset:", this.offset);
+            console.log("TimeManager: Synced with server. Offset:", this.activeOffset);
         } catch (error) {
             console.warn("TimeManager: Sync failed, falling back to initial system time.", error);
             // Fallback: Use the system time captured at load (initialSystemTime)
-            // Offset = Initial System Time - Initial Performance Time
-            this.offset = this.initialSystemTime - this.initialPerformanceTime;
+            this.realOffset = this.initialSystemTime - this.initialPerformanceTime;
+            this.activeOffset = this.realOffset;
             this.synced = false;
         }
     },
@@ -61,6 +79,19 @@ const TimeManager = {
     },
 
     getNow() {
-        return new Date(this.offset + performance.now());
+        return new Date(this.activeOffset + performance.now());
+    },
+
+    setManualTime(timestamp) {
+        if (!timestamp) return;
+        // activeOffset = targetTime - performance.now()
+        // so getNow() -> (targetTime - now) + now = targetTime
+        this.activeOffset = timestamp - performance.now();
+        console.log("TimeManager: Manual time set to", new Date(timestamp));
+    },
+
+    resetTime() {
+        this.activeOffset = this.realOffset;
+        console.log("TimeManager: Time reset to real/synced time.");
     }
 };
