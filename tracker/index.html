@@ -167,6 +167,8 @@
     </audio>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/cesium/1.133.0/Cesium.js"></script>
+    <script src="../js/time-manager.js"></script>
+    <script src="../js/debug-mode.js"></script>
     <script>
         // Initialize the 2D map
         const map = L.map('map', {
@@ -207,7 +209,7 @@
             createSleigh();
             // Add markers for any stops that were already visited
             if (santaData?.destinations) {
-                const now = Date.now();
+                const now = TimeManager.getNow().getTime();
                 santaData.destinations.forEach(dest => {
                     if (getTimestamp(dest.arrival) <= now) {
                         addVisitedMarker3D(dest.location.lat, dest.unwrappedLng, dest.city);
@@ -1749,12 +1751,12 @@
         }
         function getTimestamp(t) { return new Date(t).getTime(); }
         function getTimeRemaining(t) {
-            const d = t - Date.now(); if (d <= 0) return t('now');
+            const d = t - TimeManager.getNow().getTime(); if (d <= 0) return t('now');
             const s=Math.floor((d/1000)%60), m=Math.floor((d/1000/60)%60), h=Math.floor((d/(1000*60*60))%24);
             return `${String(h).padStart(2,'0')}h ${String(m).padStart(2,'0')}m ${String(s).padStart(2,'0')}s`;
         }
         function updateCountdownDisplay(t) {
-            const d = t - Date.now(); if (d <= 0) return;
+            const d = t - TimeManager.getNow().getTime(); if (d <= 0) return;
             document.getElementById('countdown-days').textContent = Math.floor(d/(1000*60*60*24));
             document.getElementById('countdown-hours').textContent = String(Math.floor((d/(1000*60*60))%24)).padStart(2,'0');
             document.getElementById('countdown-minutes').textContent = String(Math.floor((d/1000/60)%60)).padStart(2,'0');
@@ -1940,7 +1942,7 @@
             }
         }
         function updateSantaPosition() {
-            const now = Date.now();
+            const now = TimeManager.getNow().getTime();
             const currentStatus = updateSantaStatus(now);
             if (now < cetDeadline) {
                 if (preflightCountdownScreen.classList.contains('hidden')) preflightCountdownScreen.classList.remove('hidden');
@@ -2094,7 +2096,8 @@
             }
             requestAnimationFrame(updateSantaPosition);
         }
-        function main() {
+        async function main() {
+            await TimeManager.init();
             initGeolocation();
             updateUIText();
             createSnowflakes();
