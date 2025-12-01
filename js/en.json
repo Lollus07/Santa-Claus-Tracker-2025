@@ -257,7 +257,7 @@
             },
             "whereissanta": {
                 "name": "WhereIsSanta.info",
-                "reliability": "🟠 LOW",
+                "reliability": "🔴 UNRELIABLE / NOT RECOMMENDED",
                 "desc": "An essential tracker. Answers the question 'Where is he?' without too many frills or complex data. Useful for those who just want a quick answer.",
                 "stats": "Current Location (Lat/Long), Next City.",
                 "time": "T 13:00 CET"
@@ -285,7 +285,7 @@
             },
             "holidayflight": {
                 "name": "Holiday Flight Path",
-                "reliability": "🟡 MEDIUM",
+                "reliability": "🟢 HIGH (NORAD Data)",
                 "desc": "Evolution of a historic project. Renewed graphics and good attention to technical flight data.",
                 "stats": "Flight Path, Altitude, Estimated Speed.",
                 "time": "PT 09:00 / T 12:00 CET"

@@ -256,7 +256,7 @@
             },
             "whereissanta": {
                 "name": "WhereIsSanta.info",
-                "reliability": "🟠 低",
+                "reliability": "🔴 不可靠 / 不推荐",
                 "desc": "一个基本的追踪器。回答“他在哪里？”这个问题，没有太多花哨或复杂的数据。对那些只想要快速答案的人很有用。",
                 "stats": "简单位置报告。",
                 "time": "T 13:00 CET"
@@ -284,7 +284,7 @@
             },
             "holidayflight": {
                 "name": "Holiday Flight Path",
-                "reliability": "🟡 中",
+                "reliability": "🟢 高 (NORAD 数据)",
                 "desc": "一个历史项目的演变。更新了图形，并很好地关注了技术飞行数据。",
                 "stats": "技术飞行数据。",
                 "time": "PT 09:00 / T 12:00 CET"
