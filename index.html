@@ -466,6 +466,7 @@
                     <a href="javascript:void(0)" onclick="openModal('termsModal')" class="text-xs text-yellow-200 hover:underline" data-key="termsOfService">Terms of Service</a>
                     <a href="javascript:void(0)" onclick="openModal('contactModal')" class="text-xs text-yellow-200 hover:underline" data-key="contact">Contact</a>
                     <a href="javascript:void(0)" onclick="openModal('familyGuideModal')" class="text-xs text-yellow-200 hover:underline" data-key="familyGuideLabel">Family Guide</a>
+                    <a href="javascript:void(0)" onclick="openModal('trackersComparisonModal')" class="text-xs text-yellow-200 hover:underline" data-key="trackersComparisonLabel">Tracker Comparison</a>
                     <a href="javascript:void(0)" onclick="openModal('preTrackingModal')" class="text-xs text-yellow-200 hover:underline" data-key="preTrackingLabel">Pre-Tracking Times</a>
                     <a href="javascript:void(0)" onclick="openModal('updatesModal')" class="text-xs text-yellow-200 hover:underline" data-key="updatesLabel">Updates</a>
                 </div>
@@ -590,6 +591,7 @@
             <a href="javascript:void(0)" onclick="openModal('termsModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="termsOfService">Terms of Service</a>
             <a href="javascript:void(0)" onclick="openModal('contactModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="contact">Contact</a>
             <a href="javascript:void(0)" onclick="openModal('familyGuideModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="familyGuideLabel">Family Guide</a>
+            <a href="javascript:void(0)" onclick="openModal('trackersComparisonModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="trackersComparisonLabel">Tracker Comparison</a>
             <a href="javascript:void(0)" onclick="openModal('preTrackingModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="preTrackingLabel">Pre-Tracking Times</a>
             <a href="javascript:void(0)" onclick="openModal('updatesModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="updatesLabel">Updates</a>
         </nav>
@@ -911,6 +913,24 @@
                 <!-- Content will be injected by JS -->
             </div>
             <div class="flex justify-end mt-6"><button onclick="closeModal('updatesModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <!-- Tracker Comparison Modal -->
+    <div id="trackersComparisonModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-2">
+        <div class="modal-content w-full h-full max-w-6xl max-h-[95vh] text-gray-800 p-4 md:p-8 rounded-lg flex flex-col relative overflow-hidden bg-gradient-to-br from-red-50 to-green-50">
+            <button onclick="closeModal('trackersComparisonModal')" class="absolute top-4 right-4 skeu-button btn-red text-2xl w-10 h-10 flex items-center justify-center rounded-full z-10">&times;</button>
+            <h2 class="title-font text-4xl md:text-5xl font-bold mb-6 text-center text-red-800 shadow-text" data-key="trackerComparison.title">Santa Tracker Comparison</h2>
+
+            <div class="flex-grow overflow-y-auto pr-2 christmas-scrollbar">
+                <div id="trackers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Dynamic content populated by JS -->
+                </div>
+            </div>
+
+            <div class="flex justify-center mt-4">
+                <button onclick="closeModal('trackersComparisonModal')" class="skeu-button btn-gray" data-key="close">Close</button>
+            </div>
         </div>
     </div>
 

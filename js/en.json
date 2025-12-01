@@ -204,5 +204,99 @@
     "notFoundTitle": "Page Not Found!",
     "notFoundOops": "🎅 Oops! It looks like this page got lost in the snow. 🎄",
     "notFoundMessage": "Don't worry, it happens to the best of elves.",
-    "notFoundButton": "Return to the Village"
+    "notFoundButton": "Return to the Village",
+    "trackersComparisonLabel": "Tracker Comparison",
+    "trackerComparison": {
+        "title": "Santa Tracker Comparison",
+        "reliability": "Reliability",
+        "analysis": "Analysis",
+        "stats": "Statistics",
+        "time": "Times (PT / T)",
+        "trackers": {
+            "google": {
+                "name": "Google Santa Tracker",
+                "reliability": "🔴 LOW / OBSOLETE",
+                "desc": "Visually appealing but technically outdated. Uses the same 7-year-old route algorithm, repeating the same movements every year. Does not offer genuine real-time tracking.",
+                "stats": "Gifts delivered, Distance, Weather (Simulated), Next Destination.",
+                "time": "T 11:00 CET"
+            },
+            "norad": {
+                "name": "NORAD Tracks Santa",
+                "reliability": "🟢 HIGH (Official)",
+                "desc": "The historic tracker run by the US/Canada military command. Uses radar and military satellites. Very precise, but with a 'military' approach and less magic. The 3D visualization is spectacular but heavy.",
+                "stats": "Gifts dropped (radar), Mach Speed, Altitude, Satellite Coordinates.",
+                "time": "PT 10:00 / T 12:00 CET"
+            },
+            "flightradar": {
+                "name": "Flightradar24",
+                "reliability": "🟢 HIGH (Air Traffic)",
+                "desc": "Monitors the sleigh (SANTA1) as if it were a real civil/military aircraft using the ADS-B network. Extremely reliable for position relative to real air traffic.",
+                "stats": "Altitude (60k ft), Ground Speed, Heading, Flight Code SLEI.",
+                "time": "PT 20:00 (23rd) / T 05:00 (24th)"
+            },
+            "santatrackernet": {
+                "name": "SantaTracker.net",
+                "reliability": "🟢 VERY HIGH (Elf Data)",
+                "desc": "Run by the North Pole Flight Command. Receives direct data from millions of Tracker Elves on the ground. It is the richest in narrative details and 'behind the scenes' info.",
+                "stats": "Gifts, Cookies consumed, Carrots, Sleigh status, Elf Count.",
+                "time": "T 11:00 CET"
+            },
+            "santaclaustracker": {
+                "name": "SantaClausTracker.net",
+                "reliability": "🟢 HIGH",
+                "desc": "Focused on local precision. Offers the best arrival estimates (ETA) personalized for your specific location. Great for knowing exactly when to go to sleep.",
+                "stats": "Precise Local Countdown, Distance from user, Reindeer Check-in.",
+                "time": "PT 08:00 / T 12:00 CET"
+            },
+            "emailsanta": {
+                "name": "emailSanta",
+                "reliability": "🟡 MEDIUM (Entertainment)",
+                "desc": "More of a communication portal than a tactical tracker. Famous for the 'Santa Webcam' and personalized video messages. Tracking is fun but simplified.",
+                "stats": "Live Video (1500+ stops), Naughty/Nice List, Santa Tweets.",
+                "time": "PT 07:00 / T 11:00 CET"
+            },
+            "whereissanta": {
+                "name": "WhereIsSanta.info",
+                "reliability": "🟠 LOW",
+                "desc": "An essential tracker. Answers the question 'Where is he?' without too many frills or complex data. Useful for those who just want a quick answer.",
+                "stats": "Current Location (Lat/Long), Next City.",
+                "time": "T 13:00 CET"
+            },
+            "thesantatracker": {
+                "name": "TheSantaTracker",
+                "reliability": "🟡 MEDIUM",
+                "desc": "A good compromise between data and visualization. Offers interesting travel statistics and a clear map.",
+                "stats": "Miles traveled, Gifts per second.",
+                "time": "PT 02:00 / T 07:00 CET"
+            },
+            "santaupdate": {
+                "name": "Santa Update",
+                "reliability": "🟢 VERY HIGH (News)",
+                "desc": "The CNN of the North Pole. Not a classic interactive map, but a continuous stream of radio and text news. Unbeatable for storytelling.",
+                "stats": "Minute-by-minute news (Kringle Radio), Elf interviews.",
+                "time": "T 07:00 CET"
+            },
+            "holidaytracker": {
+                "name": "Holiday Tracker Hub",
+                "reliability": "🟡 MEDIUM",
+                "desc": "A central hub that aggregates data. Good for a general overview, but less detailed than giants like NORAD or SantaTracker.net.",
+                "stats": "Aggregated location data.",
+                "time": "PT 08:00 / T 11:00 CET"
+            },
+            "holidayflight": {
+                "name": "Holiday Flight Path",
+                "reliability": "🟡 MEDIUM",
+                "desc": "Evolution of a historic project. Renewed graphics and good attention to technical flight data.",
+                "stats": "Flight Path, Altitude, Estimated Speed.",
+                "time": "PT 09:00 / T 12:00 CET"
+            },
+            "santasjourney": {
+                "name": "Santa's Journey Tracking",
+                "reliability": "🟠 EXPERIMENTAL",
+                "desc": "Open-source community project. Very interesting to see alternative approaches, but data can be intermittent.",
+                "stats": "Variables (Open Data).",
+                "time": "PT 09:30 / T 11:00 CET"
+            }
+        }
+    }
 }

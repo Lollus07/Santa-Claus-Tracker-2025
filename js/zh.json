@@ -203,5 +203,99 @@
     "notFoundTitle": "页面未找到！",
     "notFoundOops": "🎅 哎呀！这个页面似乎在雪地里走失了。🎄",
     "notFoundMessage": "别担心，最好的精灵也会遇到这种事。",
-    "notFoundButton": "返回村庄"
+    "notFoundButton": "返回村庄",
+    "trackersComparisonLabel": "追踪器对比",
+    "trackerComparison": {
+        "title": "圣诞老人追踪器对比",
+        "reliability": "可靠性",
+        "analysis": "分析",
+        "stats": "统计",
+        "time": "时间 (PT / T)",
+        "trackers": {
+            "google": {
+                "name": "Google Santa Tracker",
+                "reliability": "🔴 低 / 过时",
+                "desc": "视觉上很吸引人，但技术上已过时。使用相同的7年老旧路线算法，每年重复相同的动作。不提供真正的实时追踪。",
+                "stats": "礼物送达，距离，天气（模拟），下一个目的地。",
+                "time": "T 11:00 CET"
+            },
+            "norad": {
+                "name": "NORAD Tracks Santa",
+                "reliability": "🟢 高 (官方)",
+                "desc": "由美国/加拿大军事指挥部运营的历史性追踪器。使用雷达和军事卫星。非常精确，但带有“军事”色彩，魔力较少。3D可视化壮观但沉重。",
+                "stats": "投放的礼物（雷达），马赫速度，高度，卫星坐标。",
+                "time": "PT 10:00 / T 12:00 CET"
+            },
+            "flightradar": {
+                "name": "Flightradar24",
+                "reliability": "🟢 高 (空中交通)",
+                "desc": "使用ADS-B网络像监控真实的民用/军用飞机一样监控雪橇（SANTA1）。相对于真实空中交通的位置极其可靠。",
+                "stats": "高度（60k英尺），地速，航向，航班代码SLEI。",
+                "time": "PT 20:00 (23日) / T 05:00 (24日)"
+            },
+            "santatrackernet": {
+                "name": "SantaTracker.net",
+                "reliability": "🟢 非常高 (精灵数据)",
+                "desc": "由北极飞行指挥部运营。直接接收来自地面数百万追踪精灵的数据。它是叙事细节和“幕后”信息最丰富的。",
+                "stats": "礼物，吃掉的饼干，驯鹿燃料报告。",
+                "time": "T 11:00 CET"
+            },
+            "santaclaustracker": {
+                "name": "SantaClausTracker.net",
+                "reliability": "🟢 高",
+                "desc": "专注于本地精确度。提供针对您特定位置的个性化最佳到达估计（ETA）。非常适合确切知道何时去睡觉。",
+                "stats": "您所在城市的精确倒计时，预计到达时间。",
+                "time": "PT 08:00 / T 12:00 CET"
+            },
+            "emailsanta": {
+                "name": "emailSanta",
+                "reliability": "🟡 中 (娱乐)",
+                "desc": "与其说是战术追踪器，不如说是通信门户。以“圣诞老人网络摄像头”和个性化视频信息而闻名。追踪很有趣但简化了。",
+                "stats": "实时视频（1500+站），圣诞老人推文。",
+                "time": "PT 07:00 / T 11:00 CET"
+            },
+            "whereissanta": {
+                "name": "WhereIsSanta.info",
+                "reliability": "🟠 低",
+                "desc": "一个基本的追踪器。回答“他在哪里？”这个问题，没有太多花哨或复杂的数据。对那些只想要快速答案的人很有用。",
+                "stats": "简单位置报告。",
+                "time": "T 13:00 CET"
+            },
+            "thesantatracker": {
+                "name": "TheSantaTracker",
+                "reliability": "🟡 中",
+                "desc": "数据和可视化之间的良好折衷。提供有趣的旅行统计数据和清晰的地图。",
+                "stats": "圣诞老人清单，当前状态。",
+                "time": "PT 02:00 / T 07:00 CET"
+            },
+            "santaupdate": {
+                "name": "Santa Update",
+                "reliability": "🟢 非常高 (新闻)",
+                "desc": "北极的CNN。不是经典的交互式地图，而是连续的广播和文本新闻流。在讲故事方面无与伦比。",
+                "stats": "突发新闻，Kringle广播。",
+                "time": "T 07:00 CET"
+            },
+            "holidaytracker": {
+                "name": "Holiday Tracker Hub",
+                "reliability": "🟡 中",
+                "desc": "一个聚合数据的中心枢纽。适合总体概览，但不如NORAD或SantaTracker.net等巨头详细。",
+                "stats": "社交媒体流聚合。",
+                "time": "PT 08:00 / T 11:00 CET"
+            },
+            "holidayflight": {
+                "name": "Holiday Flight Path",
+                "reliability": "🟡 中",
+                "desc": "一个历史项目的演变。更新了图形，并很好地关注了技术飞行数据。",
+                "stats": "技术飞行数据。",
+                "time": "PT 09:00 / T 12:00 CET"
+            },
+            "santasjourney": {
+                "name": "Santa's Journey Tracking",
+                "reliability": "🟠 实验性",
+                "desc": "开源社区项目。看替代方法非常有趣，但数据可能是断断续续的。",
+                "stats": "社区数据 (GitHub)。",
+                "time": "PT 09:30 / T 11:00 CET"
+            }
+        }
+    }
 }

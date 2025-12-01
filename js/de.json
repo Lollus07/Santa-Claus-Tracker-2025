@@ -203,5 +203,99 @@
     "notFoundTitle": "Seite nicht gefunden!",
     "notFoundOops": "🎅 Hoppla! Diese Seite scheint im Schnee verloren gegangen zu sein. 🎄",
     "notFoundMessage": "Keine Sorge, das passiert selbst den besten Elfen.",
-    "notFoundButton": "Zurück zum Dorf"
+    "notFoundButton": "Zurück zum Dorf",
+    "trackersComparisonLabel": "Tracker-Vergleich",
+    "trackerComparison": {
+        "title": "Weihnachtsmann-Tracker Vergleich",
+        "reliability": "Zuverlässigkeit",
+        "analysis": "Analyse",
+        "stats": "Statistiken",
+        "time": "Zeiten (PT / T)",
+        "trackers": {
+            "google": {
+                "name": "Google Santa Tracker",
+                "reliability": "🔴 NIEDRIG / VERALTET",
+                "desc": "Visuell ansprechend, aber technisch veraltet. Verwendet denselben 7 Jahre alten Routenalgorithmus und wiederholt jedes Jahr dieselben Bewegungen. Bietet kein echtes Echtzeit-Tracking.",
+                "stats": "Geschenke geliefert, Entfernung, Wetter (simuliert), Nächstes Ziel.",
+                "time": "T 11:00 CET"
+            },
+            "norad": {
+                "name": "NORAD Tracks Santa",
+                "reliability": "🟢 HOCH (Offiziell)",
+                "desc": "Der historische Tracker, der vom US/Kanadischen Militärkommando betrieben wird. Verwendet Radar und Militärsatelliten. Sehr präzise, aber mit einem 'militärischen' Ansatz und weniger Magie. Die 3D-Visualisierung ist spektakulär, aber schwerfällig.",
+                "stats": "Geschenke abgeworfen (Radar), Mach-Geschwindigkeit, Höhe, Satellitenkoordinaten.",
+                "time": "PT 10:00 / T 12:00 CET"
+            },
+            "flightradar": {
+                "name": "Flightradar24",
+                "reliability": "🟢 HOCH (Flugverkehr)",
+                "desc": "Überwacht den Schlitten (SANTA1) wie ein echtes ziviles/militärisches Flugzeug über das ADS-B-Netzwerk. Extrem zuverlässig für die Position im Vergleich zum realen Flugverkehr.",
+                "stats": "Höhe (60k ft), Geschwindigkeit über Grund, Kurs, Flugcode SLEI.",
+                "time": "PT 20:00 (23.) / T 05:00 (24.)"
+            },
+            "santatrackernet": {
+                "name": "SantaTracker.net",
+                "reliability": "🟢 SEHR HOCH (Elfendaten)",
+                "desc": "Betrieben vom Nordpol-Flugkommando. Erhält direkte Daten von Millionen von Tracker-Elfen am Boden. Es ist am reichsten an erzählerischen Details und 'Hinter den Kulissen'-Informationen.",
+                "stats": "Geschenke, Kekse, Karotten, Schlittenstatus, Elfenanzahl.",
+                "time": "T 11:00 CET"
+            },
+            "santaclaustracker": {
+                "name": "SantaClausTracker.net",
+                "reliability": "🟢 HOCH",
+                "desc": "Fokussiert auf lokale Präzision. Bietet die besten Ankunftsschätzungen (ETA), die für Ihren spezifischen Standort personalisiert sind. Großartig, um genau zu wissen, wann man schlafen gehen soll.",
+                "stats": "Präziser lokaler Countdown, Entfernung vom Benutzer, Rentier-Check-in.",
+                "time": "PT 08:00 / T 12:00 CET"
+            },
+            "emailsanta": {
+                "name": "emailSanta",
+                "reliability": "🟡 MITTEL (Unterhaltung)",
+                "desc": "Mehr ein Kommunikationsportal als ein taktischer Tracker. Berühmt für die 'Santa Webcam' und personalisierte Videobotschaften. Das Tracking ist spaßig, aber vereinfacht.",
+                "stats": "Live-Video (1500+ Stopps), Liste der Artigen/Unartigen, Santa-Tweets.",
+                "time": "PT 07:00 / T 11:00 CET"
+            },
+            "whereissanta": {
+                "name": "WhereIsSanta.info",
+                "reliability": "🟠 NIEDRIG",
+                "desc": "Ein essentieller Tracker. Beantwortet die Frage 'Wo ist er?' ohne viel Schnickschnack oder komplexe Daten. Nützlich für diejenigen, die nur eine schnelle Antwort wollen.",
+                "stats": "Aktueller Standort (Lat/Long), Nächste Stadt.",
+                "time": "T 13:00 CET"
+            },
+            "thesantatracker": {
+                "name": "TheSantaTracker",
+                "reliability": "🟡 MITTEL",
+                "desc": "Ein guter Kompromiss zwischen Daten und Visualisierung. Bietet interessante Reisestatistiken und eine klare Karte.",
+                "stats": "Zurückgelegte Meilen, Geschenke pro Sekunde.",
+                "time": "PT 02:00 / T 07:00 CET"
+            },
+            "santaupdate": {
+                "name": "Santa Update",
+                "reliability": "🟢 SEHR HOCH (Nachrichten)",
+                "desc": "Das CNN des Nordpols. Keine klassische interaktive Karte, sondern ein kontinuierlicher Strom von Radio- und Textnachrichten. Unschlagbar für das Geschichtenerzählen.",
+                "stats": "Minütliche Nachrichten (Kringle Radio), Elfen-Interviews.",
+                "time": "T 07:00 CET"
+            },
+            "holidaytracker": {
+                "name": "Holiday Tracker Hub",
+                "reliability": "🟡 MITTEL",
+                "desc": "Ein zentraler Hub, der Daten aggregiert. Gut für einen allgemeinen Überblick, aber weniger detailliert als Riesen wie NORAD oder SantaTracker.net.",
+                "stats": "Aggregierte Standortdaten.",
+                "time": "PT 08:00 / T 11:00 CET"
+            },
+            "holidayflight": {
+                "name": "Holiday Flight Path",
+                "reliability": "🟡 MITTEL",
+                "desc": "Weiterentwicklung eines historischen Projekts. Erneuerte Grafiken und gute Aufmerksamkeit für technische Flugdaten.",
+                "stats": "Flugpfad, Höhe, Geschätzte Geschwindigkeit.",
+                "time": "PT 09:00 / T 12:00 CET"
+            },
+            "santasjourney": {
+                "name": "Santa's Journey Tracking",
+                "reliability": "🟠 EXPERIMENTELL",
+                "desc": "Open-Source-Community-Projekt. Sehr interessant, um alternative Ansätze zu sehen, aber Daten können lückenhaft sein.",
+                "stats": "Variablen (Open Data).",
+                "time": "PT 09:30 / T 11:00 CET"
+            }
+        }
+    }
 }

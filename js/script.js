@@ -382,6 +382,7 @@ function openModal(modalId) {
     if (modalId === 'whacGameModal' && !whacGame.isRunning) { whacGame.showStartScreen(); }
     if (modalId === 'newsModal') { getLatestNews(); }
     if (modalId === 'preTrackingModal') { displayPreTrackingTimes(); }
+    if (modalId === 'trackersComparisonModal') { renderTrackerComparison(); }
     if (modalId === 'postOfficeModal') {
         // Reset to write tab
         document.getElementById('writeView')?.classList.remove('hidden');
@@ -705,6 +706,53 @@ function displayPreTrackingTimes() {
     });
 
     preTrackingTimesDisplayed = true;
+}
+
+function renderTrackerComparison() {
+    const grid = document.getElementById('trackers-grid');
+    if (!grid || !translations.trackerComparison) return;
+
+    const data = translations.trackerComparison;
+    const trackers = data.trackers;
+    const keys = ['google', 'norad', 'flightradar', 'santatrackernet', 'santaclaustracker', 'emailsanta', 'whereissanta', 'thesantatracker', 'santaupdate', 'holidaytracker', 'holidayflight', 'santasjourney'];
+
+    grid.innerHTML = '';
+
+    keys.forEach(key => {
+        const tracker = trackers[key];
+        if (!tracker) return;
+
+        const card = document.createElement('div');
+        card.className = "bg-white p-4 rounded-xl border-2 border-yellow-500 shadow-lg flex flex-col gap-3 relative overflow-hidden transition-transform hover:scale-[1.02]";
+
+        let reliabilityClass = "bg-yellow-100 text-yellow-800 border-yellow-200";
+        if (tracker.reliability.includes("🔴") || tracker.reliability.includes("LOW") || tracker.reliability.includes("BASSA") || tracker.reliability.includes("FAIBLE") || tracker.reliability.includes("NIEDRIG")) reliabilityClass = "bg-red-100 text-red-800 border-red-200 animate-pulse";
+        if (tracker.reliability.includes("🟢") || tracker.reliability.includes("HIGH") || tracker.reliability.includes("ALTA") || tracker.reliability.includes("ÉLEVÉE") || tracker.reliability.includes("HOCH")) reliabilityClass = "bg-green-100 text-green-800 border-green-200";
+
+        card.innerHTML = `
+            <div class="flex justify-between items-start">
+                <h3 class="text-xl font-bold text-blue-900 title-font tracking-wide">${tracker.name}</h3>
+            </div>
+
+            <div class="inline-block self-start px-2 py-1 rounded-md text-xs font-bold border ${reliabilityClass}">
+                ${data.reliability}: ${tracker.reliability}
+            </div>
+
+            <p class="text-sm text-gray-700 italic border-l-4 border-gray-300 pl-2">"${tracker.desc}"</p>
+
+            <div class="grid grid-cols-2 gap-2 mt-auto text-xs bg-gray-50 p-2 rounded-lg border border-gray-200">
+                <div class="col-span-2">
+                    <span class="font-bold text-gray-500 block uppercase tracking-wider text-[10px]">${data.stats}</span>
+                    <span class="text-gray-800 font-medium">${tracker.stats}</span>
+                </div>
+                <div class="col-span-2 border-t pt-1 mt-1 border-gray-200">
+                    <span class="font-bold text-gray-500 block uppercase tracking-wider text-[10px]">${data.time}</span>
+                    <span class="text-blue-600 font-bold font-mono">${tracker.time}</span>
+                </div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
 }
 
 // --- Game Logic ---

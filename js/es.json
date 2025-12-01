@@ -203,5 +203,99 @@
     "notFoundTitle": "¡Página no encontrada!",
     "notFoundOops": "🎅 ¡Vaya! Parece que esta página se ha perdido en la nieve. 🎄",
     "notFoundMessage": "No te preocupes, le ocurre hasta a los mejores elfos.",
-    "notFoundButton": "Volver al pueblo"
+    "notFoundButton": "Volver al pueblo",
+    "trackersComparisonLabel": "Comparación de Rastreadores",
+    "trackerComparison": {
+        "title": "Comparación de Rastreadores de Santa",
+        "reliability": "Fiabilidad",
+        "analysis": "Análisis",
+        "stats": "Estadísticas",
+        "time": "Horarios (PT / T)",
+        "trackers": {
+            "google": {
+                "name": "Google Santa Tracker",
+                "reliability": "🔴 BAJA / OBSOLETA",
+                "desc": "Visualmente atractivo pero técnicamente obsoleto. Utiliza el mismo algoritmo de ruta de hace 7 años, repitiendo los mismos movimientos cada año. No ofrece un seguimiento real en tiempo real.",
+                "stats": "Regalos entregados, Distancia, Clima (Simulado), Próximo destino.",
+                "time": "T 11:00 CET"
+            },
+            "norad": {
+                "name": "NORAD Tracks Santa",
+                "reliability": "🟢 ALTA (Oficial)",
+                "desc": "El rastreador histórico gestionado por el comando militar de EE.UU./Canadá. Utiliza radar y satélites militares. Muy preciso, pero con un enfoque 'militar' y menos mágico. La visualización en 3D es espectacular pero pesada.",
+                "stats": "Regalos lanzados (radar), Velocidad Mach, Altitud, Coordenadas de satélite.",
+                "time": "PT 10:00 / T 12:00 CET"
+            },
+            "flightradar": {
+                "name": "Flightradar24",
+                "reliability": "🟢 ALTA (Tráfico Aéreo)",
+                "desc": "Monitorea el trineo (SANTA1) como si fuera un avión civil/militar real utilizando la red ADS-B. Extremadamente fiable para la posición relativa al tráfico aéreo real.",
+                "stats": "Altitud (60k pies), Velocidad terrestre, Rumbo, Código de vuelo SLEI.",
+                "time": "PT 20:00 (23) / T 05:00 (24)"
+            },
+            "santatrackernet": {
+                "name": "SantaTracker.net",
+                "reliability": "🟢 MUY ALTA (Datos de Elfos)",
+                "desc": "Gestionado por el Comando de Vuelo del Polo Norte. Recibe datos directos de millones de Elfos Rastreadores en tierra. Es el más rico en detalles narrativos e información 'detrás de escena'.",
+                "stats": "Regalos, Galletas consumidas, Informe de combustible de renos.",
+                "time": "T 11:00 CET"
+            },
+            "santaclaustracker": {
+                "name": "SantaClausTracker.net",
+                "reliability": "🟢 ALTA",
+                "desc": "Centrado en la precisión local. Ofrece las mejores estimaciones de llegada (ETA) personalizadas para tu ubicación específica. Genial para saber exactamente cuándo ir a dormir.",
+                "stats": "Cuenta regresiva precisa para tu ciudad, Tiempo de llegada estimado.",
+                "time": "PT 08:00 / T 12:00 CET"
+            },
+            "emailsanta": {
+                "name": "emailSanta",
+                "reliability": "🟡 MEDIA (Entretenimiento)",
+                "desc": "Más un portal de comunicación que un rastreador táctico. Famoso por la 'Santa Webcam' y los mensajes de video personalizados. El seguimiento es divertido pero simplificado.",
+                "stats": "Video en vivo (1500+ paradas), Tweets de Santa.",
+                "time": "PT 07:00 / T 11:00 CET"
+            },
+            "whereissanta": {
+                "name": "WhereIsSanta.info",
+                "reliability": "🟠 BAJA",
+                "desc": "Un rastreador esencial. Responde a la pregunta '¿Dónde está?' sin demasiados adornos o datos complejos. Útil para aquellos que solo quieren una respuesta rápida.",
+                "stats": "Informe de ubicación simple.",
+                "time": "T 13:00 CET"
+            },
+            "thesantatracker": {
+                "name": "TheSantaTracker",
+                "reliability": "🟡 MEDIA",
+                "desc": "Un buen compromiso entre datos y visualización. Ofrece estadísticas de viaje interesantes y un mapa claro.",
+                "stats": "Lista de verificación de Santa, Estado actual.",
+                "time": "PT 02:00 / T 07:00 CET"
+            },
+            "santaupdate": {
+                "name": "Santa Update",
+                "reliability": "🟢 MUY ALTA (Noticias)",
+                "desc": "La CNN del Polo Norte. No es un mapa interactivo clásico, sino un flujo continuo de noticias de radio y texto. Imbatible para la narración.",
+                "stats": "Noticias de última hora, Radio Kringle.",
+                "time": "T 07:00 CET"
+            },
+            "holidaytracker": {
+                "name": "Holiday Tracker Hub",
+                "reliability": "🟡 MEDIA",
+                "desc": "Un centro que agrega datos. Bueno para una visión general, pero menos detallado que gigantes como NORAD o SantaTracker.net.",
+                "stats": "Recopilación de feeds sociales.",
+                "time": "PT 08:00 / T 11:00 CET"
+            },
+            "holidayflight": {
+                "name": "Holiday Flight Path",
+                "reliability": "🟡 MEDIA",
+                "desc": "Evolución de un proyecto histórico. Gráficos renovados y buena atención a los datos técnicos de vuelo.",
+                "stats": "Datos técnicos de vuelo.",
+                "time": "PT 09:00 / T 12:00 CET"
+            },
+            "santasjourney": {
+                "name": "Santa's Journey Tracking",
+                "reliability": "🟠 EXPERIMENTAL",
+                "desc": "Proyecto comunitario de código abierto. Muy interesante para ver enfoques alternativos, pero los datos pueden ser intermitentes.",
+                "stats": "Datos de la comunidad (GitHub).",
+                "time": "PT 09:30 / T 11:00 CET"
+            }
+        }
+    }
 }
