@@ -1,4 +1,5 @@
 {
+    "newLabel": "¡Nuevo!",
     "loadingText": "El pueblo se está despertando...",
     "countdownTitle": "El seguimiento de Papá Noel comienza en:",
     "countdownEnded": "¡Papá Noel está en camino!",
@@ -13,8 +14,8 @@
     "familyGuideTitle": "Guía Familiar",
     "familyGuideContent": "<h3 class=\"font-bold text-xl mb-2\">¡Bienvenidos al Pueblo de Papá Noel!</h3><p class=\"mb-4\">Este pueblo interactivo es tu puerta de entrada a todas las actividades de Papá Noel. Aquí tienes una guía rápida:</p><ul class=\"list-disc list-inside mb-4 space-y-2\"><li><strong>La Cuenta Regresiva:</strong> El temporizador en la parte superior muestra exactamente cuándo comenzará su viaje Papá Noel, a partir de las 7:00 AM UTC del 24 de diciembre. ¡Cuando llegue a cero, el rastreador en vivo estará disponible!</li><li><strong>El Pueblo:</strong> ¡Explora los diferentes edificios! Cada uno alberga un juego o actividad única. Se desbloquearán nuevos juegos a medida que nos acerquemos a la Navidad.</li><li><strong>Oficina de Correos:</strong> Escribe una carta a Papá Noel y vuelve a consultar para ver si hay respuesta.</li><li><strong>Noticias:</strong> Lee las últimas noticias del Polo Norte, actualizadas semanalmente.</li><li><strong>Establos:</strong> Aprende datos divertidos sobre los renos mágicos de Papá Noel.</li></ul><h3 class=\"font-bold text-xl mb-2\">El Viaje de Papá Noel</h3><p>Una vez que termina la cuenta regresiva, ¡comienza el viaje de Papá Noel! Empieza en la Línea Internacional de Cambio de Fecha y viaja hacia el oeste, entregando regalos durante toda la noche. Utiliza su trineo mágico y los diferentes husos horarios para asegurarse de visitar cada hogar en una sola noche. ¡Podrás seguir toda su ruta en nuestro mapa en vivo!</p>",
     "updatesLabel": "Actualizaciones",
-    "updatesTitle": "Actualizaciones de la versión 2.3.0 (10/11/2025)",
-    "updatesContent": "<h3 class=\"font-bold text-xl mb-2\">¡Bienvenido a la versión 2.3.0!</h3><p class=\"mb-4\">¡El invierno ha llegado y el pueblo está más vivo que nunca! Aquí están las novedades de esta actualización:</p><ul class=\"list-disc list-inside mb-4 space-y-2\"><li><strong>Calendario de Adviento Ampliado:</strong> ¡Hemos añadido una nueva sección con cuatro juegos fantásticos! Desbloquéalos el 1, 4, 8 y 12 de diciembre.</li><li><strong>Nuevos Juegos Añadidos:</strong> Pon a prueba tus habilidades con 'Stacker' y 'Guerra de Bolas de Nieve', dos nuevas incorporaciones a nuestro catálogo.</li><li><strong>Juegos Incrustados:</strong> ¡Ahora puedes jugar a 'Cohete' y 'Conecta 4' directamente desde el pueblo gracias a los nuevos portales mágicos (iframes)!</li><li><strong>Noticias Diarias:</strong> ¡Las noticias del Polo Norte ya no son semanales! Vuelve cada día a partir del 10 de noviembre para recibir actualizaciones frescas directamente de la oficina de redacción de los elfos.</li><li><strong>Interfaz Mejorada:</strong> Hemos eliminado el antiguo texto 'Edición del Lunes' y hemos realizado pequeñas mejoras en la interfaz para una experiencia más fluida.</li></ul>",
+    "updatesTitle": "Actualizaciones de la versión 2.3.3 (01/12/2025)",
+    "updatesContent": "<h3 class=\"font-bold text-xl mb-2\">¡Bienvenido a la versión 2.3.3!</h3><p class=\"mb-4\">¡El invierno ha llegado y el pueblo está más vivo que nunca! Aquí están las novedades de esta actualización:</p><ul class=\"list-disc list-inside mb-4 space-y-2\"><li><strong>Comparación de Rastreadores de Santa:</strong> Hemos añadido una nueva herramienta para comparar los mejores (y peores) rastreadores. ¡Descubre cuáles son los más fiables!</li><li><strong>Acceso Rápido:</strong> Ahora puedes acceder a la comparación directamente desde el nuevo botón en la parte inferior derecha.</li><li><strong>Mejoras Silenciosas:</strong> Hemos estado trabajando duro entre bastidores para optimizar el rendimiento y corregir pequeños errores para hacer la experiencia aún más mágica.</li></ul>",
     "stablesLabel": "Establos",
     "rocketLabel": "Cohete",
     "forza4Label": "Conecta 4",
@@ -203,5 +204,99 @@
     "notFoundTitle": "¡Página no encontrada!",
     "notFoundOops": "🎅 ¡Vaya! Parece que esta página se ha perdido en la nieve. 🎄",
     "notFoundMessage": "No te preocupes, le ocurre hasta a los mejores elfos.",
-    "notFoundButton": "Volver al pueblo"
+    "notFoundButton": "Volver al pueblo",
+    "trackersComparisonLabel": "Comparación de Rastreadores",
+    "trackerComparison": {
+        "title": "Comparación de Rastreadores de Santa",
+        "reliability": "Fiabilidad",
+        "analysis": "Análisis",
+        "stats": "Estadísticas",
+        "time": "Horarios (PT / T)",
+        "trackers": {
+            "google": {
+                "name": "Google Santa Tracker",
+                "reliability": "🔴 BAJA / OBSOLETA",
+                "desc": "Visualmente atractivo pero técnicamente obsoleto. Utiliza el mismo algoritmo de ruta de hace 7 años, repitiendo los mismos movimientos cada año. No ofrece un seguimiento real en tiempo real.",
+                "stats": "Regalos entregados, Distancia, Clima (Simulado), Próximo destino.",
+                "time": "T 11:00 CET"
+            },
+            "norad": {
+                "name": "NORAD Tracks Santa",
+                "reliability": "🟢 ALTA (Oficial)",
+                "desc": "El rastreador histórico gestionado por el comando militar de EE.UU./Canadá. Utiliza radar y satélites militares. Muy preciso, pero con un enfoque 'militar' y menos mágico. La visualización en 3D es espectacular pero pesada.",
+                "stats": "Regalos lanzados (radar), Velocidad Mach, Altitud, Coordenadas de satélite.",
+                "time": "PT 10:00 / T 12:00 CET"
+            },
+            "flightradar": {
+                "name": "Flightradar24",
+                "reliability": "🟢 ALTA (Tráfico Aéreo)",
+                "desc": "Monitorea el trineo (SANTA1) como si fuera un avión civil/militar real utilizando la red ADS-B. Extremadamente fiable para la posición relativa al tráfico aéreo real.",
+                "stats": "Altitud (60k pies), Velocidad terrestre, Rumbo, Código de vuelo SLEI.",
+                "time": "PT 20:00 (23) / T 05:00 (24)"
+            },
+            "santatrackernet": {
+                "name": "SantaTracker.net",
+                "reliability": "🟢 MUY ALTA (Datos de Elfos)",
+                "desc": "Gestionado por el Comando de Vuelo del Polo Norte. Recibe datos directos de millones de Elfos Rastreadores en tierra. Es el más rico en detalles narrativos e información 'detrás de escena'.",
+                "stats": "Regalos, Galletas consumidas, Informe de combustible de renos.",
+                "time": "T 11:00 CET"
+            },
+            "santaclaustracker": {
+                "name": "SantaClausTracker.net",
+                "reliability": "🟢 ALTA",
+                "desc": "Centrado en la precisión local. Ofrece las mejores estimaciones de llegada (ETA) personalizadas para tu ubicación específica. Genial para saber exactamente cuándo ir a dormir.",
+                "stats": "Cuenta regresiva precisa para tu ciudad, Tiempo de llegada estimado.",
+                "time": "PT 08:00 / T 12:00 CET"
+            },
+            "emailsanta": {
+                "name": "emailSanta",
+                "reliability": "🟡 MEDIA (Entretenimiento)",
+                "desc": "Más un portal de comunicación que un rastreador táctico. Famoso por la 'Santa Webcam' y los mensajes de video personalizados. El seguimiento es divertido pero simplificado.",
+                "stats": "Video en vivo (1500+ paradas), Tweets de Santa.",
+                "time": "PT 07:00 / T 11:00 CET"
+            },
+            "whereissanta": {
+                "name": "WhereIsSanta.info",
+                "reliability": "🔴 POCO FIABLE / NO RECOMENDADO",
+                "desc": "Un rastreador esencial. Responde a la pregunta '¿Dónde está?' sin demasiados adornos o datos complejos. Útil para aquellos que solo quieren una respuesta rápida.",
+                "stats": "Informe de ubicación simple.",
+                "time": "T 13:00 CET"
+            },
+            "thesantatracker": {
+                "name": "TheSantaTracker",
+                "reliability": "🟡 MEDIA",
+                "desc": "Un buen compromiso entre datos y visualización. Ofrece estadísticas de viaje interesantes y un mapa claro.",
+                "stats": "Lista de verificación de Santa, Estado actual.",
+                "time": "PT 02:00 / T 07:00 CET"
+            },
+            "santaupdate": {
+                "name": "Santa Update",
+                "reliability": "🟢 MUY ALTA (Noticias)",
+                "desc": "La CNN del Polo Norte. No es un mapa interactivo clásico, sino un flujo continuo de noticias de radio y texto. Imbatible para la narración.",
+                "stats": "Noticias de última hora, Radio Kringle.",
+                "time": "T 07:00 CET"
+            },
+            "holidaytracker": {
+                "name": "Holiday Tracker Hub",
+                "reliability": "🟡 MEDIA",
+                "desc": "Un centro que agrega datos. Bueno para una visión general, pero menos detallado que gigantes como NORAD o SantaTracker.net.",
+                "stats": "Recopilación de feeds sociales.",
+                "time": "PT 08:00 / T 11:00 CET"
+            },
+            "holidayflight": {
+                "name": "Holiday Flight Path",
+                "reliability": "🟢 ALTA (Datos NORAD)",
+                "desc": "Evolución de un proyecto histórico. Gráficos renovados y buena atención a los datos técnicos de vuelo.",
+                "stats": "Datos técnicos de vuelo.",
+                "time": "PT 09:00 / T 12:00 CET"
+            },
+            "santasjourney": {
+                "name": "Santa's Journey Tracking",
+                "reliability": "🟠 EXPERIMENTAL",
+                "desc": "Proyecto comunitario de código abierto. Muy interesante para ver enfoques alternativos, pero los datos pueden ser intermitentes.",
+                "stats": "Datos de la comunidad (GitHub).",
+                "time": "PT 09:30 / T 11:00 CET"
+            }
+        }
+    }
 }

@@ -1,4 +1,5 @@
 {
+    "newLabel": "Novità!",
     "loadingText": "Il villaggio si sta svegliando...",
     "countdownTitle": "Il monitoraggio di Babbo Natale inizia tra:",
     "countdownEnded": "Babbo Natale è in viaggio!",
@@ -13,8 +14,8 @@
     "familyGuideTitle": "Guida per Famiglie",
     "familyGuideContent": "<h3 class=\"font-bold text-xl mb-2\">Benvenuti al Villaggio di Babbo Natale!</h3><p class=\"mb-4\">Questo villaggio interattivo è la vostra porta d'accesso a tutte le attività di Babbo Natale. Ecco una guida rapida:</p><ul class=\"list-disc list-inside mb-4 space-y-2\"><li><strong>Il Conto alla Rovescia:</strong> Il timer in alto mostra esattamente quando Babbo Natale inizierà il suo viaggio, a partire dalle 7:00 UTC del 24 dicembre. Quando arriverà a zero, il tracker in tempo reale sarà disponibile!</li><li><strong>Il Villaggio:</strong> Esplora i diversi edifici! Ognuno contiene un gioco o un'attività unica. Nuovi giochi si sbloccheranno man mano che ci avviciniamo al Natale.</li><li><strong>Ufficio Postale:</strong> Scrivi una lettera a Babbo Natale e torna a controllare per una risposta.</li><li><strong>Notizie:</strong> Leggi le ultime notizie dal Polo Nord, aggiornate settimanalmente.</li><li><strong>Stalle:</strong> Scopri fatti divertenti sulle magiche renne di Babbo Natale.</li></ul><h3 class=\"font-bold text-xl mb-2\">Il Viaggio di Babbo Natale</h3><p>Una volta terminato il conto alla rovescia, inizia il viaggio di Babbo Natale! Parte dalla Linea Internazionale del Cambio di Data e viaggia verso ovest, consegnando regali per tutta la notte. Usa la sua slitta magica e i diversi fusi orari per assicurarsi di visitare ogni casa in una sola notte. Potrai seguire tutto il suo percorso sulla nostra mappa in tempo reale!</p>",
     "updatesLabel": "Aggiornamenti",
-    "updatesTitle": "Novità della Versione 2.3.0 (10/11/2025)",
-    "updatesContent": "<h3 class=\"font-bold text-xl mb-2\">Benvenuti alla versione 2.3.0!</h3><p class=\"mb-4\">L'inverno è arrivato e il villaggio è più vivo che mai! Ecco le novità di questo aggiornamento:</p><ul class=\"list-disc list-inside mb-4 space-y-2\"><li><strong>Calendario dell'Avvento Esteso:</strong> Abbiamo aggiunto una nuova sezione con quattro fantastici giochi! Sbloccali l'1, il 4, l'8 e il 12 Dicembre.</li><li><strong>Nuovi Giochi Aggiunti:</strong> Metti alla prova le tue abilità con 'Stacker' e 'Battaglia di Palle di Neve', due nuove aggiunte al nostro catalogo.</li><li><strong>Giochi Incorporati:</strong> Ora puoi giocare a 'Razzo' e 'Forza 4' direttamente dal villaggio grazie ai nuovi portali magici (iframe)!</li><li><strong>Notizie Giornaliere:</strong> Le notizie dal Polo Nord non sono più settimanali! Controlla ogni giorno dal 10 Novembre per aggiornamenti freschi direttamente dalla redazione degli elfi.</li><li><strong>Interfaccia Migliorata:</strong> Abbiamo rimosso la vecchia dicitura 'Edizione del Lunedì' e apportato piccoli miglioramenti all'interfaccia per un'esperienza più fluida.</li></ul>",
+    "updatesTitle": "Novità della Versione 2.3.3 (01/12/2025)",
+    "updatesContent": "<h3 class=\"font-bold text-xl mb-2\">Benvenuti alla versione 2.3.3!</h3><p class=\"mb-4\">L'inverno è arrivato e il villaggio è più vivo che mai! Ecco le novità di questo aggiornamento:</p><ul class=\"list-disc list-inside mb-4 space-y-2\"><li><strong>Confronto Santa Trackers:</strong> Abbiamo aggiunto un nuovo strumento per confrontare i migliori (e peggiori) tracker di Babbo Natale in circolazione. Scopri quali sono i più affidabili!</li><li><strong>Accesso Rapido:</strong> Ora puoi accedere al confronto direttamente con il nuovo pulsante in basso a destra.</li><li><strong>Miglioramenti in sordina:</strong> Abbiamo lavorato duramente dietro le quinte per ottimizzare le prestazioni e risolvere piccoli bug, rendendo l'esperienza ancora più magica.</li></ul>",
     "stablesLabel": "Stalle",
     "rocketLabel": "Razzo",
     "forza4Label": "Forza 4",
@@ -204,5 +205,99 @@
     "notFoundTitle": "Pagina Non Trovata!",
     "notFoundOops": "🎅 Ops! Sembra che questa pagina si sia persa nella neve. 🎄",
     "notFoundMessage": "Non preoccuparti, succede anche ai migliori elfi.",
-    "notFoundButton": "Torna al villaggio"
+    "notFoundButton": "Torna al villaggio",
+    "trackersComparisonLabel": "Confronto Trackers",
+    "trackerComparison": {
+        "title": "Confronto Santa Trackers",
+        "reliability": "Affidabilità",
+        "analysis": "Analisi",
+        "stats": "Statistiche",
+        "time": "Orari (PT / T)",
+        "trackers": {
+            "google": {
+                "name": "Google Santa Tracker",
+                "reliability": "🔴 BASSA / OBSOLETA",
+                "desc": "Graficamente accattivante ma tecnicamente superato. Utilizza lo stesso algoritmo di percorso vecchio di 7 anni, ripetendo gli stessi movimenti ogni anno. Non offre un tracciamento in tempo reale genuino.",
+                "stats": "Regali consegnati, Distanza, Meteo (Simulato), Prossima destinazione.",
+                "time": "T 11:00 CET"
+            },
+            "norad": {
+                "name": "NORAD Tracks Santa",
+                "reliability": "🟢 ALTA (Ufficiale)",
+                "desc": "Il tracker storico gestito dal comando militare USA/Canada. Utilizza radar e satelliti militari. Molto preciso, ma con un approccio 'militare' e meno magico. La visualizzazione 3D è spettacolare ma pesante.",
+                "stats": "Regali lanciati (radar), Velocità Mach, Altitudine, Coordinate Satellitari.",
+                "time": "PT 10:00 / T 12:00 CET"
+            },
+            "flightradar": {
+                "name": "Flightradar24",
+                "reliability": "🟢 ALTA (Traffico Aereo)",
+                "desc": "Monitora la slitta (SANTA1) come se fosse un vero aereo civile/militare utilizzando la rete ADS-B. Estremamente affidabile per la posizione rispetto al traffico aereo reale.",
+                "stats": "Altitudine (60k ft), Ground Speed, Heading, Codice Volo SLEI.",
+                "time": "PT 20:00 (23) / T 05:00 (24)"
+            },
+            "santatrackernet": {
+                "name": "SantaTracker.net",
+                "reliability": "🟢 MOLTO ALTA (Dati Elfi)",
+                "desc": "Gestito dal Comando di Volo del Polo Nord. Riceve dati diretti da milioni di Elfi Tracciatori a terra. È il più ricco di dettagli narrativi e 'dietro le quinte'.",
+                "stats": "Regali, Biscotti consumati, Carote, Stato slitta, Conteggio Elfi.",
+                "time": "T 11:00 CET"
+            },
+            "santaclaustracker": {
+                "name": "SantaClausTracker.net",
+                "reliability": "🟢 ALTA",
+                "desc": "Focalizzato sulla precisione locale. Offre le migliori stime di arrivo (ETA) personalizzate per la tua posizione specifica. Ottimo per sapere esattamente quando andare a dormire.",
+                "stats": "Countdown locale preciso, Distanza utente, Check-in renne.",
+                "time": "PT 08:00 / T 12:00 CET"
+            },
+            "emailsanta": {
+                "name": "emailSanta",
+                "reliability": "🟡 MEDIA (Intrattenimento)",
+                "desc": "Più un portale di comunicazione che un tracker tattico. Famoso per la 'Santa Webcam' e i video messaggi personalizzati. Il tracciamento è divertente ma semplificato.",
+                "stats": "Video live (1500+ fermate), Lista Buoni/Cattivi, Tweet di Babbo Natale.",
+                "time": "PT 07:00 / T 11:00 CET"
+            },
+            "whereissanta": {
+                "name": "WhereIsSanta.info",
+                "reliability": "🔴 INAFFIDABILE / SCONSIGLIATO",
+                "desc": "Un tracker essenziale. Risponde alla domanda 'Dov'è?' senza troppi fronzoli o dati complessi. Utile per chi vuole solo una risposta rapida.",
+                "stats": "Posizione corrente (Lat/Long), Prossima città.",
+                "time": "T 13:00 CET"
+            },
+            "thesantatracker": {
+                "name": "TheSantaTracker",
+                "reliability": "🟡 MEDIA",
+                "desc": "Un buon compromesso tra dati e visualizzazione. Offre statistiche di viaggio interessanti e una mappa chiara.",
+                "stats": "Miglia percorse, Regali al secondo.",
+                "time": "PT 02:00 / T 07:00 CET"
+            },
+            "santaupdate": {
+                "name": "Santa Update",
+                "reliability": "🟢 MOLTO ALTA (News)",
+                "desc": "La CNN del Polo Nord. Non è una mappa interattiva classica, ma un flusso continuo di notizie radiofoniche e testuali. Imbattibile per la narrazione.",
+                "stats": "Notizie minuto per minuto (Kringle Radio), Interviste elfi.",
+                "time": "T 07:00 CET"
+            },
+            "holidaytracker": {
+                "name": "Holiday Tracker Hub",
+                "reliability": "🟡 MEDIA",
+                "desc": "Un hub centrale che aggrega dati. Buono per avere una panoramica generale, ma meno dettagliato dei giganti come NORAD o SantaTracker.net.",
+                "stats": "Dati aggregati di posizione.",
+                "time": "PT 08:00 / T 11:00 CET"
+            },
+            "holidayflight": {
+                "name": "Holiday Flight Path",
+                "reliability": "🟢 ALTA (Dati NORAD)",
+                "desc": "Evoluzione di un progetto storico. Grafica rinnovata e buona attenzione ai dati di volo tecnici.",
+                "stats": "Rotta di volo, Altitudine, Velocità stimata.",
+                "time": "PT 09:00 / T 12:00 CET"
+            },
+            "santasjourney": {
+                "name": "Santa's Journey Tracking",
+                "reliability": "🟠 SPERIMENTALE",
+                "desc": "Progetto della community open-source. Molto interessante per vedere approcci alternativi, ma i dati possono essere intermittenti.",
+                "stats": "Variabili (Dati aperti).",
+                "time": "PT 09:30 / T 11:00 CET"
+            }
+        }
+    }
 }

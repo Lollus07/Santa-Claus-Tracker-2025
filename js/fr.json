@@ -1,4 +1,5 @@
 {
+    "newLabel": "Nouveau !",
     "loadingText": "Le village se réveille...",
     "countdownTitle": "Le suivi du Père Noël commence dans :",
     "countdownEnded": "Le Père Noël est en route !",
@@ -13,8 +14,8 @@
     "familyGuideTitle": "Guide Familial",
     "familyGuideContent": "<h3 class=\"font-bold text-xl mb-2\">Bienvenue au Village du Père Noël !</h3><p class=\"mb-4\">Ce village interactif est votre porte d'entrée à toutes les activités du Père Noël. Voici un guide rapide :</p><ul class=\"list-disc list-inside mb-4 space-y-2\"><li><strong>Le Compte à Rebours :</strong> Le minuteur en haut de la page indique exactement quand le Père Noël commencera son voyage, à partir de 7h00 UTC le 24 décembre. Lorsqu'il atteindra zéro, le suivi en direct sera disponible !</li><li><strong>Le Village :</strong> Explorez les différents bâtiments ! Chacun abrite un jeu ou une activité unique. De nouveaux jeux seront débloqués à l'approche de Noël.</li><li><strong>Bureau de Poste :</strong> Écrivez une lettre au Père Noël et revenez plus tard pour voir s'il a répondu.</li><li><strong>Actualités :</strong> Lisez les dernières nouvelles du Pôle Nord, mises à jour chaque semaine.</li><li><strong>Écuries :</strong> Découvrez des faits amusants sur les rennes magiques du Père Noël.</li></ul><h3 class=\"font-bold text-xl mb-2\">Le Voyage du Père Noël</h3><p>Une fois le compte à rebours terminé, le voyage du Père Noël commence ! Il part de la ligne de changement de date internationale et voyage vers l'ouest, distribuant des cadeaux toute la nuit. Il utilise son traîneau magique et les différents fuseaux horaires pour s'assurer de visiter chaque maison en une seule nuit. Vous pourrez suivre tout son parcours sur notre carte en direct !</p>",
     "updatesLabel": "Mises à jour",
-    "updatesTitle": "Mises à jour de la version 2.3.0 (10/11/2025)",
-    "updatesContent": "<h3 class=\"font-bold text-xl mb-2\">Bienvenue dans la version 2.3.0 !</h3><p class=\"mb-4\">L'hiver est arrivé, et le village est plus vivant que jamais ! Voici les nouveautés de cette mise à jour :</p><ul class=\"list-disc list-inside mb-4 space-y-2\"><li><strong>Calendrier de l'Avent Étendu :</strong> Nous avons ajouté une nouvelle section avec quatre jeux fantastiques ! Débloquez-les les 1er, 4, 8 et 12 décembre.</li><li><strong>Nouveaux Jeux Ajoutés :</strong> Testez vos compétences avec 'Stacker' et 'Bataille de Boules de Neige', deux nouvelles additions à notre catalogue.</li><li><strong>Jeux Intégrés :</strong> Vous pouvez maintenant jouer à 'Fusée' et 'Puissance 4' directement depuis le village grâce à de nouveaux portails magiques (iframes) !</li><li><strong>Actualités Quotidiennes :</strong> Les nouvelles du Pôle Nord ne sont plus hebdomadaires ! Revenez chaque jour à partir du 10 novembre pour des mises à jour fraîches directement du bureau de la rédaction des elfes.</li><li><strong>Interface Améliorée :</strong> Nous avons supprimé l'ancien texte 'Édition du Lundi' et apporté des améliorations mineures à l'interface pour une expérience plus fluide.</li></ul>",
+    "updatesTitle": "Mises à jour de la version 2.3.3 (01/12/2025)",
+    "updatesContent": "<h3 class=\"font-bold text-xl mb-2\">Bienvenue dans la version 2.3.3 !</h3><p class=\"mb-4\">L'hiver est arrivé et le village est plus vivant que jamais ! Voici les nouveautés de cette mise à jour :</p><ul class=\"list-disc list-inside mb-4 space-y-2\"><li><strong>Comparaison des Santa Trackers :</strong> Nous avons ajouté un nouvel outil pour comparer les meilleurs (et les pires) trackers de Noël. Découvrez lesquels sont les plus fiables !</li><li><strong>Accès Rapide :</strong> Vous pouvez désormais accéder à la comparaison directement via le nouveau bouton en bas à droite.</li><li><strong>Améliorations silencieuses :</strong> Nous avons travaillé dur en coulisses pour optimiser les performances et corriger de petits bugs, rendant l'expérience encore plus magique.</li></ul>",
     "stablesLabel": "Écuries",
     "rocketLabel": "Fusée",
     "forza4Label": "Puissance 4",
@@ -203,5 +204,99 @@
     "notFoundTitle": "Page non trouvée !",
     "notFoundOops": "🎅 Oups ! Il semble que cette page se soit perdue dans la neige. 🎄",
     "notFoundMessage": "Ne vous inquiétez pas, cela arrive même aux meilleurs elfes.",
-    "notFoundButton": "Retourner au village"
+    "notFoundButton": "Retourner au village",
+    "trackersComparisonLabel": "Comparaison des Trackers",
+    "trackerComparison": {
+        "title": "Comparaison des Trackers du Père Noël",
+        "reliability": "Fiabilité",
+        "analysis": "Analyse",
+        "stats": "Statistiques",
+        "time": "Horaires (PT / T)",
+        "trackers": {
+            "google": {
+                "name": "Google Santa Tracker",
+                "reliability": "🔴 FAIBLE / OBSOLÈTE",
+                "desc": "Visuellement attrayant mais techniquement dépassé. Utilise le même algorithme de parcours vieux de 7 ans, répétant les mêmes mouvements chaque année. N'offre pas de véritable suivi en temps réel.",
+                "stats": "Cadeaux livrés, Distance, Météo (Simulée), Prochaine destination.",
+                "time": "T 11:00 CET"
+            },
+            "norad": {
+                "name": "NORAD Tracks Santa",
+                "reliability": "🟢 ÉLEVÉE (Officiel)",
+                "desc": "Le tracker historique géré par le commandement militaire USA/Canada. Utilise des radars et satellites militaires. Très précis, mais avec une approche 'militaire' et moins magique. La visualisation 3D est spectaculaire mais lourde.",
+                "stats": "Cadeaux largués (radar), Vitesse Mach, Altitude, Coordonnées Satellitaires.",
+                "time": "PT 10:00 / T 12:00 CET"
+            },
+            "flightradar": {
+                "name": "Flightradar24",
+                "reliability": "🟢 ÉLEVÉE (Trafic Aérien)",
+                "desc": "Suit le traîneau (SANTA1) comme s'il s'agissait d'un véritable avion civil/militaire utilisant le réseau ADS-B. Extrêmement fiable pour la position par rapport au trafic aérien réel.",
+                "stats": "Altitude (60k ft), Vitesse au Sol, Cap, Code de vol SLEI.",
+                "time": "PT 20:00 (23) / T 05:00 (24)"
+            },
+            "santatrackernet": {
+                "name": "SantaTracker.net",
+                "reliability": "🟢 TRÈS ÉLEVÉE (Données Elfes)",
+                "desc": "Géré par le Commandement de Vol du Pôle Nord. Reçoit des données directes de millions d'Elfes Traqueurs au sol. C'est le plus riche en détails narratifs et informations 'en coulisses'.",
+                "stats": "Cadeaux, Cookies consommés, Carottes, État du traîneau, Nombre d'Elfes.",
+                "time": "T 11:00 CET"
+            },
+            "santaclaustracker": {
+                "name": "SantaClausTracker.net",
+                "reliability": "🟢 ÉLEVÉE",
+                "desc": "Focalisé sur la précision locale. Offre les meilleures estimations d'arrivée (ETA) personnalisées pour votre emplacement spécifique. Idéal pour savoir exactement quand aller dormir.",
+                "stats": "Compte à rebours local précis, Distance utilisateur, Enregistrement rennes.",
+                "time": "PT 08:00 / T 12:00 CET"
+            },
+            "emailsanta": {
+                "name": "emailSanta",
+                "reliability": "🟡 MOYENNE (Divertissement)",
+                "desc": "Plus un portail de communication qu'un tracker tactique. Célèbre pour la 'Santa Webcam' et les messages vidéo personnalisés. Le suivi est amusant mais simplifié.",
+                "stats": "Vidéo en direct (1500+ arrêts), Liste Sages/Turbulents, Tweets du Père Noël.",
+                "time": "PT 07:00 / T 11:00 CET"
+            },
+            "whereissanta": {
+                "name": "WhereIsSanta.info",
+                "reliability": "🔴 PEU FIABLE / DÉCONSEILLÉ",
+                "desc": "Un tracker essentiel. Répond à la question 'Où est-il ?' sans trop de fioritures ou de données complexes. Utile pour ceux qui veulent juste une réponse rapide.",
+                "stats": "Emplacement Actuel (Lat/Long), Prochaine ville.",
+                "time": "T 13:00 CET"
+            },
+            "thesantatracker": {
+                "name": "TheSantaTracker",
+                "reliability": "🟡 MOYENNE",
+                "desc": "Un bon compromis entre données et visualisation. Offre des statistiques de voyage intéressantes et une carte claire.",
+                "stats": "Miles parcourus, Cadeaux par seconde.",
+                "time": "PT 02:00 / T 07:00 CET"
+            },
+            "santaupdate": {
+                "name": "Santa Update",
+                "reliability": "🟢 TRÈS ÉLEVÉE (Actualités)",
+                "desc": "Le CNN du Pôle Nord. Pas une carte interactive classique, mais un flux continu d'actualités radio et textuelles. Imbattable pour la narration.",
+                "stats": "Actualités minute par minute (Radio Kringle), Interviews d'elfes.",
+                "time": "T 07:00 CET"
+            },
+            "holidaytracker": {
+                "name": "Holiday Tracker Hub",
+                "reliability": "🟡 MOYENNE",
+                "desc": "Un hub central qui agrège les données. Bon pour une vue d'ensemble, mais moins détaillé que les géants comme NORAD ou SantaTracker.net.",
+                "stats": "Données de localisation agrégées.",
+                "time": "PT 08:00 / T 11:00 CET"
+            },
+            "holidayflight": {
+                "name": "Holiday Flight Path",
+                "reliability": "🟢 ÉLEVÉE (Données NORAD)",
+                "desc": "Évolution d'un projet historique. Graphismes renouvelés et bonne attention aux données techniques de vol.",
+                "stats": "Trajectoire de vol, Altitude, Vitesse estimée.",
+                "time": "PT 09:00 / T 12:00 CET"
+            },
+            "santasjourney": {
+                "name": "Santa's Journey Tracking",
+                "reliability": "🟠 EXPÉRIMENTAL",
+                "desc": "Projet communautaire open-source. Très intéressant pour voir des approches alternatives, mais les données peuvent être intermittentes.",
+                "stats": "Variables (Données Ouvertes).",
+                "time": "PT 09:30 / T 11:00 CET"
+            }
+        }
+    }
 }

@@ -437,6 +437,14 @@
     <audio id="background-music" src="https://santaclaustracker.net/sounds/SantaClausTracker.net_Theme_(2024).mp3" loop></audio>
     <button id="music-toggle-btn" class="fixed top-4 right-4 z-50 skeu-button btn-gray p-2 text-2xl flex items-center justify-center w-12 h-12 rounded-full">🔇</button>
 
+    <!-- Tracker Comparison Floating Button -->
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-center animate-bounce-slow group cursor-pointer" onclick="openModal('trackersComparisonModal')">
+        <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full mb-1 shadow-lg border border-white" data-key="newLabel">Novità!</span>
+        <button class="skeu-button btn-yellow-bright w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-xl hover:scale-110 transition-transform border-4 border-yellow-600">
+            🆚
+        </button>
+    </div>
+
     <div id="loading-screen">
         <div class="flex flex-col items-center">
             <div class="flex space-x-6 text-6xl">
@@ -911,6 +919,24 @@
                 <!-- Content will be injected by JS -->
             </div>
             <div class="flex justify-end mt-6"><button onclick="closeModal('updatesModal')" class="skeu-button btn-gray" data-key="close">Close</button></div>
+        </div>
+    </div>
+
+    <!-- Tracker Comparison Modal -->
+    <div id="trackersComparisonModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-2">
+        <div class="modal-content w-full h-full max-w-6xl max-h-[95vh] text-gray-800 p-4 md:p-8 rounded-lg flex flex-col relative overflow-hidden bg-gradient-to-br from-red-50 to-green-50">
+            <button onclick="closeModal('trackersComparisonModal')" class="absolute top-4 right-4 skeu-button btn-red text-2xl w-10 h-10 flex items-center justify-center rounded-full z-10">&times;</button>
+            <h2 class="title-font text-4xl md:text-5xl font-bold mb-6 text-center text-red-800 shadow-text" data-key="trackerComparison.title">Santa Tracker Comparison</h2>
+
+            <div class="flex-grow overflow-y-auto pr-2 christmas-scrollbar">
+                <div id="trackers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Dynamic content populated by JS -->
+                </div>
+            </div>
+
+            <div class="flex justify-center mt-4">
+                <button onclick="closeModal('trackersComparisonModal')" class="skeu-button btn-gray" data-key="close">Close</button>
+            </div>
         </div>
     </div>
 
