@@ -438,7 +438,7 @@
     <button id="music-toggle-btn" class="fixed top-4 right-4 z-50 skeu-button btn-gray p-2 text-2xl flex items-center justify-center w-12 h-12 rounded-full">🔇</button>
 
     <!-- Tracker Comparison Floating Button -->
-    <div class="fixed bottom-6 right-6 z-50 flex flex-col items-center animate-bounce-slow group cursor-pointer" onclick="openModal('trackersComparisonModal')">
+    <div class="hidden lg:flex fixed bottom-6 right-6 z-50 flex-col items-center animate-bounce-slow group cursor-pointer" onclick="openModal('trackersComparisonModal')">
         <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full mb-1 shadow-lg border border-white" data-key="newLabel">Novità!</span>
         <button class="skeu-button btn-yellow-bright w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-xl hover:scale-110 transition-transform border-4 border-yellow-600">
             🆚
@@ -593,6 +593,7 @@
     <aside id="mobile-sidebar" class="lg:hidden">
         <h2 class="title-font text-3xl text-yellow-200 mb-6">Menu</h2>
         <nav class="flex flex-col gap-4">
+            <a href="javascript:void(0)" onclick="openModal('trackersComparisonModal'); toggleSidebar();" class="text-lg text-yellow-300 font-bold hover:text-white flex items-center gap-2"><span class="text-xl">🆚</span> <span data-key="trackersComparisonLabel">Tracker Comparison</span></a>
             <a href="javascript:void(0)" onclick="openModal('faqModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="faqLabel">FAQ</a>
             <a href="javascript:void(0)" onclick="openModal('privacyModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="privacyPolicy">Privacy Policy</a>
             <a href="javascript:void(0)" onclick="openModal('termsModal'); toggleSidebar();" class="text-lg text-white hover:text-yellow-300" data-key="termsOfService">Terms of Service</a>

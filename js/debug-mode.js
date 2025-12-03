@@ -15,7 +15,7 @@
             clickCount = 0;
         }, 1000); // 1 second timeout
 
-        if (clickCount === 10) {
+        if (clickCount === 30) {
             clickCount = 0;
             revealDebugSwitch();
         }

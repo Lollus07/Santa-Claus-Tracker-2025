@@ -725,29 +725,21 @@ function renderTrackerComparison() {
         const card = document.createElement('div');
         card.className = "bg-white p-4 rounded-xl border-2 border-yellow-500 shadow-lg flex flex-col gap-3 relative overflow-hidden transition-transform hover:scale-[1.02]";
 
-        let reliabilityClass = "bg-yellow-100 text-yellow-800 border-yellow-200";
-        if (tracker.reliability.includes("🔴") || tracker.reliability.includes("LOW") || tracker.reliability.includes("BASSA") || tracker.reliability.includes("FAIBLE") || tracker.reliability.includes("NIEDRIG")) reliabilityClass = "bg-red-100 text-red-800 border-red-200 animate-pulse";
-        if (tracker.reliability.includes("🟢") || tracker.reliability.includes("HIGH") || tracker.reliability.includes("ALTA") || tracker.reliability.includes("ÉLEVÉE") || tracker.reliability.includes("HOCH")) reliabilityClass = "bg-green-100 text-green-800 border-green-200";
-
         card.innerHTML = `
-            <div class="flex justify-between items-start">
-                <h3 class="text-xl font-bold text-blue-900 title-font tracking-wide">${tracker.name}</h3>
-            </div>
+            <div class="flex flex-col gap-2 h-full">
+                <h3 class="text-xl font-bold text-blue-900 title-font tracking-wide border-b border-gray-200 pb-2">${tracker.name}</h3>
 
-            <div class="inline-block self-start px-2 py-1 rounded-md text-xs font-bold border ${reliabilityClass}">
-                ${data.reliability}: ${tracker.reliability}
-            </div>
+                <p class="text-sm text-gray-700 leading-relaxed flex-grow">"${tracker.desc}"</p>
 
-            <p class="text-sm text-gray-700 italic border-l-4 border-gray-300 pl-2">"${tracker.desc}"</p>
+                <div class="mt-auto pt-2 space-y-3">
+                     <div class="bg-blue-50 p-2 rounded border border-blue-100">
+                        <span class="font-bold text-gray-500 block uppercase tracking-wider text-[10px] mb-1">${data.time}</span>
+                        <span class="text-blue-800 font-bold font-mono text-sm">${tracker.time}</span>
+                    </div>
 
-            <div class="grid grid-cols-2 gap-2 mt-auto text-xs bg-gray-50 p-2 rounded-lg border border-gray-200">
-                <div class="col-span-2">
-                    <span class="font-bold text-gray-500 block uppercase tracking-wider text-[10px]">${data.stats}</span>
-                    <span class="text-gray-800 font-medium">${tracker.stats}</span>
-                </div>
-                <div class="col-span-2 border-t pt-1 mt-1 border-gray-200">
-                    <span class="font-bold text-gray-500 block uppercase tracking-wider text-[10px]">${data.time}</span>
-                    <span class="text-blue-600 font-bold font-mono">${tracker.time}</span>
+                    <a href="${tracker.url}" target="_blank" rel="noopener noreferrer" class="skeu-button btn-blue w-full text-center block no-underline text-white text-sm py-2">
+                        ${translations.visitSite || 'Visit Site'} 🔗
+                    </a>
                 </div>
             </div>
         `;
