@@ -205,97 +205,83 @@
     "notFoundOops": "🎅 Oups ! Il semble que cette page se soit perdue dans la neige. 🎄",
     "notFoundMessage": "Ne vous inquiétez pas, cela arrive même aux meilleurs elfes.",
     "notFoundButton": "Retourner au village",
+    "visitSite": "Visitez le site",
     "trackersComparisonLabel": "Comparaison des Trackers",
     "trackerComparison": {
         "title": "Comparaison des Trackers du Père Noël",
-        "reliability": "Fiabilité",
-        "analysis": "Analyse",
-        "stats": "Statistiques",
         "time": "Horaires (PT / T)",
         "trackers": {
             "google": {
                 "name": "Google Santa Tracker",
-                "reliability": "🔴 FAIBLE / OBSOLÈTE",
-                "desc": "Visuellement attrayant mais techniquement dépassé. Utilise le même algorithme de parcours vieux de 7 ans, répétant les mêmes mouvements chaque année. N'offre pas de véritable suivi en temps réel.",
-                "stats": "Cadeaux livrés, Distance, Météo (Simulée), Prochaine destination.",
-                "time": "T 11:00 CET"
+                "desc": "Visuellement attrayant mais techniquement dépassé. Utilise le même algorithme de parcours vieux de 7 ans.",
+                "time": "T-11:00 CET",
+                "url": "https://santatracker.google.com/"
             },
             "norad": {
                 "name": "NORAD Tracks Santa",
-                "reliability": "🟢 ÉLEVÉE (Officiel)",
-                "desc": "Le tracker historique géré par le commandement militaire USA/Canada. Utilise des radars et satellites militaires. Très précis, mais avec une approche 'militaire' et moins magique. La visualisation 3D est spectaculaire mais lourde.",
-                "stats": "Cadeaux largués (radar), Vitesse Mach, Altitude, Coordonnées Satellitaires.",
-                "time": "PT 10:00 / T 12:00 CET"
+                "desc": "Le tracker historique géré par le commandement militaire USA/Canada. Très précis et officiel.",
+                "time": "PT- 10:00 CET/T-12 CET",
+                "url": "https://www.noradsanta.org/"
             },
             "flightradar": {
                 "name": "Flightradar24",
-                "reliability": "🟢 ÉLEVÉE (Trafic Aérien)",
-                "desc": "Suit le traîneau (SANTA1) comme s'il s'agissait d'un véritable avion civil/militaire utilisant le réseau ADS-B. Extrêmement fiable pour la position par rapport au trafic aérien réel.",
-                "stats": "Altitude (60k ft), Vitesse au Sol, Cap, Code de vol SLEI.",
-                "time": "PT 20:00 (23) / T 05:00 (24)"
+                "desc": "Suit le traîneau comme s'il s'agissait d'un véritable avion civil/militaire utilisant le réseau ADS-B.",
+                "time": "PT-20:00 23 CET/T-5:00 24 CET",
+                "url": "https://www.flightradar24.com/"
             },
             "santatrackernet": {
                 "name": "SantaTracker.net",
-                "reliability": "🟢 TRÈS ÉLEVÉE (Données Elfes)",
-                "desc": "Géré par le Commandement de Vol du Pôle Nord. Reçoit des données directes de millions d'Elfes Traqueurs au sol. C'est le plus riche en détails narratifs et informations 'en coulisses'.",
-                "stats": "Cadeaux, Cookies consommés, Carottes, État du traîneau, Nombre d'Elfes.",
-                "time": "T 11:00 CET"
+                "desc": "Géré par le Commandement de Vol du Pôle Nord. Le plus riche en détails narratifs.",
+                "time": "T-11:00 CET",
+                "url": "https://santatracker.net/"
             },
             "santaclaustracker": {
                 "name": "SantaClausTracker.net",
-                "reliability": "🟢 ÉLEVÉE",
-                "desc": "Focalisé sur la précision locale. Offre les meilleures estimations d'arrivée (ETA) personnalisées pour votre emplacement spécifique. Idéal pour savoir exactement quand aller dormir.",
-                "stats": "Compte à rebours local précis, Distance utilisateur, Enregistrement rennes.",
-                "time": "PT 08:00 / T 12:00 CET"
+                "desc": "Focalisé sur la précision locale et les estimations d'arrivée (ETA).",
+                "time": "PT- 8:00 CET/T-12:00 CET",
+                "url": "https://santaclaustracker.net/"
             },
             "emailsanta": {
                 "name": "emailSanta",
-                "reliability": "🟡 MOYENNE (Divertissement)",
-                "desc": "Plus un portail de communication qu'un tracker tactique. Célèbre pour la 'Santa Webcam' et les messages vidéo personnalisés. Le suivi est amusant mais simplifié.",
-                "stats": "Vidéo en direct (1500+ arrêts), Liste Sages/Turbulents, Tweets du Père Noël.",
-                "time": "PT 07:00 / T 11:00 CET"
+                "desc": "Célèbre pour la 'Santa Webcam' et les messages vidéo personnalisés.",
+                "time": "PT-7:00 CET/T-11:00 CET",
+                "url": "https://www.emailsanta.com/"
             },
             "whereissanta": {
                 "name": "WhereIsSanta.info",
-                "reliability": "🔴 PEU FIABLE / DÉCONSEILLÉ",
-                "desc": "Un tracker essentiel. Répond à la question 'Où est-il ?' sans trop de fioritures ou de données complexes. Utile pour ceux qui veulent juste une réponse rapide.",
-                "stats": "Emplacement Actuel (Lat/Long), Prochaine ville.",
-                "time": "T 13:00 CET"
+                "desc": "Un tracker essentiel. Répond simplement à la question 'Où est-il ?'.",
+                "time": "T-13:00 CET",
+                "url": "https://whereissanta.info/"
             },
             "thesantatracker": {
                 "name": "TheSantaTracker",
-                "reliability": "🟡 MOYENNE",
-                "desc": "Un bon compromis entre données et visualisation. Offre des statistiques de voyage intéressantes et une carte claire.",
-                "stats": "Miles parcourus, Cadeaux par seconde.",
-                "time": "PT 02:00 / T 07:00 CET"
+                "desc": "Offre des statistiques de voyage intéressantes et une carte claire.",
+                "time": "PT-2:00 CET/T-7:00 CET",
+                "url": "https://www.thesantatracker.com/"
             },
             "santaupdate": {
                 "name": "Santa Update",
-                "reliability": "🟢 TRÈS ÉLEVÉE (Actualités)",
-                "desc": "Le CNN du Pôle Nord. Pas une carte interactive classique, mais un flux continu d'actualités radio et textuelles. Imbattable pour la narration.",
-                "stats": "Actualités minute par minute (Radio Kringle), Interviews d'elfes.",
-                "time": "T 07:00 CET"
+                "desc": "Flux continu d'actualités radio et textuelles. Imbattable pour la narration.",
+                "time": "T-7:00 CET",
+                "url": "https://santaupdate.com/"
             },
             "holidaytracker": {
                 "name": "Holiday Tracker Hub",
-                "reliability": "🟡 MOYENNE",
-                "desc": "Un hub central qui agrège les données. Bon pour une vue d'ensemble, mais moins détaillé que les géants comme NORAD ou SantaTracker.net.",
-                "stats": "Données de localisation agrégées.",
-                "time": "PT 08:00 / T 11:00 CET"
+                "desc": "Un hub central qui agrège les données pour une vue d'ensemble.",
+                "time": "PT-8:00 CET/T-11:00 CET",
+                "url": "https://holidaytrackerhub.com/"
             },
             "holidayflight": {
                 "name": "Holiday Flight Path",
-                "reliability": "🟢 ÉLEVÉE (Données NORAD)",
-                "desc": "Évolution d'un projet historique. Graphismes renouvelés et bonne attention aux données techniques de vol.",
-                "stats": "Trajectoire de vol, Altitude, Vitesse estimée.",
-                "time": "PT 09:00 / T 12:00 CET"
+                "desc": "Évolution d'un projet historique avec une bonne attention aux données techniques de vol.",
+                "time": "PT-9:00 CET/T-12:00 CET",
+                "url": "https://santa.holidayflightpath.com/"
             },
             "santasjourney": {
                 "name": "Santa's Journey Tracking",
-                "reliability": "🟠 EXPÉRIMENTAL",
-                "desc": "Projet communautaire open-source. Très intéressant pour voir des approches alternatives, mais les données peuvent être intermittentes.",
-                "stats": "Variables (Données Ouvertes).",
-                "time": "PT 09:30 / T 11:00 CET"
+                "desc": "Projet communautaire open-source avec des approches alternatives.",
+                "time": "PT-9:30 CET/T-11:00 CET",
+                "url": "https://speechless-parrot.github.io/santas-journey-tracking"
             }
         }
     }

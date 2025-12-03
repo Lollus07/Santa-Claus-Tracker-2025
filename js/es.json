@@ -109,6 +109,7 @@
     "privacyContent": "<p class=\"mb-2\"><strong>Última actualización:</strong> 8 de agosto de 2025</p><p class=\"mb-4\">Esta Política de Privacidad describe nuestras políticas sobre la recopilación, uso y divulgación de su información en relación con su uso de nuestros servicios. No recopilamos ninguna información de identificación personal. Todas las actividades y juegos están contenidos en esta página.</p><h3 class=\"font-bold text-xl mb-2\">Información que no recopilamos</h3><p class=\"mb-4\">No recopilamos, almacenamos ni compartimos ninguna información personal como nombre, dirección de correo electrónico o ubicación. La función \"Carta a Papá Noel\" utiliza su cliente de correo local y no transmite ninguna información a nuestros servidores.</p><h3 class=\"font-bold text-xl mb-2\">Cookies</h3><p class=\"mb-4\">No utilizamos cookies para rastrear sus actividades.</p>",
     "termsContent": "<p class=\"mb-4\">¡Bienvenido al Santa Claus Tracker! Al utilizar este sitio web, usted acepta cumplir y estar sujeto a los siguientes términos y condiciones de uso.</p><h3 class=\"font-bold text-xl mb-2\">Uso del Sitio</h3><p class=\"mb-4\">Este sitio se proporciona únicamente con fines de entretenimiento. El contenido y los juegos están destinados a todas las edades. Se le prohíbe intentar dañar o interrumpir el servicio.</p><h3 class=\"font-bold text-xl mb-2\">Propiedad Intelectual</h3><p class=\"mb-4\">Todo el contenido, los gráficos y los juegos de este sitio son propiedad de Royal Realm y están protegidos por las leyes de derechos de autor.</p>",
     "contactDesc": "¡Para cualquier pregunta o comentario, por favor contacte a los elfos de soporte técnico!",
+    "visitSite": "Visitar sitio",
     "primo": {
         "cpuHand": "Mano del Elfo (CPU)",
         "drawPile": "Mazo",
@@ -152,151 +153,135 @@
         "Algunos renos de América del Norte migran más de 5.000 km al año, más que cualquier otro mamífero terrestre.",
         "Sus ojos cambian de color con las estaciones: dorados en verano para reflejar la luz solar y azules en invierno para ver mejor en la penumbra."
     ],
-"dailyNews": {
-    "11-10": { "headline": "El Despertar del Pueblo", "body": "¡Hoy ha caído el primer copo de nieve, marcando el inicio oficial de la temporada! Los elfos están saliendo de su hibernación y las luces del taller vuelven a encenderse. Hay una magia especial en el aire." },
-    "11-11": { "headline": "Yoga de Renos", "body": "Para mantenerse ágiles, los renos han comenzado una clase de yoga. ¿Su postura favorita? El 'Saludo a la Estrella Polar'. Se dice que hace maravillas para su flexibilidad en el vuelo." },
-    "11-12": { "headline": "Concurso de Esculturas de Hielo", "body": "Los elfos celebraron su concurso anual de esculturas de hielo. El elfo Pip ganó con una réplica perfecta del trineo de Papá Noel, a escala 1:100." },
-    "11-13": { "headline": "Escasez de Brillo", "body": "Hubo una breve escasez de polvo de estrellas, el ingrediente principal para el brillo de los regalos. Por suerte, una rápida expedición a la Nebulosa de Orión resolvió el problema." },
-    "11-14": { "headline": "Noche de Cine de los Elfos", "body": "Esta noche en el cine del pueblo se proyecta 'Solo en casa: La Edición de los Renos'. Un clásico atemporal que siempre provoca grandes risas." },
-    "11-15": { "headline": "Inventario de Juguetes", "body": "¡Es hora del inventario! Los elfos jefes están revisando las existencias de juguetes que quedaron del año pasado. ¿Cuáles serán los artículos más solicitados este año? ¡Se aceptan apuestas!" },
-    "11-16": { "headline": "Lección de Geografía para Papá Noel", "body": "Papá Noel está repasando los mapas del mundo. ¡Con todas las nuevas ciudades y barrios, es crucial no saltarse ni una sola casa!" },
-    "11-17": { "headline": "La Fábrica de Dulces a Pleno Rendimiento", "body": "La fábrica de dulces ha triplicado su producción de bastones de caramelo. ¿El sabor de este año? Menta con un toque de aurora boreal." },
-    "11-18": { "headline": "Elfo Inventor Presenta el 'Robo-Elfo'", "body": "Gadget, el elfo inventor, presentó su última creación: un autómata que ayuda a envolver. Tuvo algunos fallos iniciales, envolviendo por accidente al gato de la Sra. Claus." },
-    "11-19": { "headline": "Limpieza General en el Taller", "body": "Hoy es el día de la gran limpieza. Los elfos están desempolvando, puliendo y ordenando cada rincón del taller para prepararse para el sprint final." },
-    "11-20": { "headline": "La Sra. Claus Experimenta con Nuevas Galletas", "body": "Un delicioso aroma emana de la cocina de la Sra. Claus. Está probando una nueva receta de galletas energéticas para los renos. Se rumorea que contienen un ingrediente secreto que les hace volar más rápido." },
-    "11-21": { "headline": "Curso de Actualización para Elfos Carteros", "body": "Los elfos de la oficina de correos están tomando un curso sobre cómo manejar el enorme volumen de cartas que llegan. La prioridad es asegurarse de que cada deseo sea leído." },
-    "11-22": { "headline": "El Reno Cometa Gana la Carrera de Velocidad", "body": "En la carrera anual de velocidad de renos, Cometa superó a todos, demostrando ser el más rápido del grupo. ¿Su secreto? Una dieta rica en líquenes mágicos." },
-    "11-23": { "headline": "Misterio en el Polo Norte: ¿Quién se Comió la Tarta?", "body": "Una tarta de arándanos destinada a la cafetería de los elfos ha desaparecido misteriosamente. Las sospechas recaen sobre el oso polar Glotón, conocido por su debilidad por los dulces." },
-    "11-24": { "headline": "Papá Noel se Prueba su Nuevo Traje", "body": "Los elfos sastres han entregado el traje de Papá Noel para la gran noche. Es más rojo y brillante que nunca, con botones dorados que relucen." },
-    "11-25": { "headline": "Primera Prueba de Vuelo del Trineo", "body": "Papá Noel ha realizado el primer vuelo de prueba de la temporada con su trineo. Solo una breve vuelta sobre el pueblo, pero la emoción ya está por las nubes. ¡El trineo parece más rápido que nunca!" },
-    "11-26": { "headline": "La Orquesta de Elfos Afina sus Instrumentos", "body": "La orquesta sinfónica del Polo Norte está afinando sus instrumentos para el gran concierto de Nochebuena. El sonido de las arpas de hielo es simplemente encantador." },
-    "11-27": { "headline": "Día del Chocolate Caliente", "body": "Para mantener el ánimo alto, hoy ha sido declarado el Día del Chocolate Caliente. Cada elfo ha recibido una taza humeante con nata montada y virutas de colores." },
-    "11-28": { "headline": "Revisión de las Luces del Trineo", "body": "Los elfos mecánicos están revisando el sistema de iluminación del trineo, incluido el potente faro de Rudolph. La visibilidad será perfecta, incluso en la niebla más espesa." },
-    "11-29": { "headline": "Lección de Idiomas para Papá Noel", "body": "Papá Noel está repasando cómo se dice 'Feliz Navidad' en todos los idiomas del mundo. Quiere asegurarse de dejar el saludo correcto en cada hogar." },
-    "11-30": { "headline": "El Coro de los Elfos Comienza los Ensayos", "body": "El famoso coro de los elfos ha comenzado los ensayos para la Nochebuena. Sus voces cristalinas resuenan por todo el pueblo, trayendo alegría y buen humor. Este año interpretarán un nuevo popurrí de villancicos." },
-    "12-1": { "headline": "¡El taller está a pleno rendimiento!", "body": "¡Solo faltan 24 días! El taller de Papá Noel está funcionando a toda capacidad. Los elfos están construyendo juguetes, envolviendo regalos y cantando villancicos. El aire huele a pan de jengibre y a magia." },
-    "12-2": { "headline": "Entrenamiento Anti-Turbulencias para los Renos", "body": "Los renos están practicando en un simulador de vuelo para manejar las turbulencias más extremas. Este año están preparados para todo, incluso para un encuentro cercano con un avión." },
-    "12-3": { "headline": "La Máquina de Nieve Artificial se Desatasca", "body": "La máquina que produce nieve para las pistas de esquí de los elfos tuvo un pequeño atasco, pero ya vuelve a funcionar. Los elfos pueden volver a disfrutar de sus descansos en la nieve." },
-    "12-4": { "headline": "El Puzzle Gigante de Navidad", "body": "En la sala común, los elfos están colaborando para completar un puzzle de 10.000 piezas que representa el pueblo. Solo falta una pieza: la nariz de Rudolph." },
-    "12-5": { "headline": "Se Finalizan los Diseños de los Juguetes", "body": "Los elfos ingenieros están dando los últimos retoques a los diseños de los juguetes de este año. ¡Hay un coche de carreras que funciona con chocolate y una muñeca que canta en 50 idiomas diferentes!" },
-    "12-6": { "headline": "La Sra. Claus Decora la Casa", "body": "La Sra. Claus ha comenzado a decorar la casa de Papá Noel. Guirnaldas, muérdago y luces brillantes convierten cada habitación en una obra maestra del espíritu navideño." },
-    "12-7": { "headline": "Torneo de Guerra de Bolas de Nieve", "body": "Hoy se ha celebrado el torneo anual de guerra de bolas de nieve. El equipo 'Copos de Nieve' venció a los 'Carámbanos' en una final emocionante y muy húmeda." },
-    "12-8": { "headline": "Encendido del Árbol de Navidad del Pueblo", "body": "Esta noche, con una gran ceremonia, se ha encendido el enorme árbol de Navidad en el centro de la plaza del pueblo. Sus luces son visibles a kilómetros de distancia." },
-    "12-9": { "headline": "La Oficina de Correos Inundada de Cartas", "body": "La oficina de correos ha recibido una oleada récord de cartas. Los elfos están trabajando en turnos extra para clasificarlas todas por ciudad y país." },
-    "12-10": { "headline": "Control de Calidad de las Cintas", "body": "Todo un equipo de elfos se dedica al control de calidad de las cintas. Se inspecciona cada rollo para garantizar que los colores sean brillantes y que el brillo sea perfecto. ¡La perfección es imprescindible!" },
-    "12-11": { "headline": "Clase de Descenso Silencioso por la Chimenea", "body": "Papá Noel está impartiendo una clase especial para los elfos aprendices sobre cómo bajar por las chimeneas sin hacer el más mínimo ruido. ¿El secreto? Una pizca de magia y mucha práctica." },
-    "12-12": { "headline": "La Noche de las Estrellas Fugaces", "body": "Esta noche, el cielo sobre el Polo Norte se ha iluminado con una lluvia de estrellas fugaces. Los elfos han pedido deseos de una Navidad pacífica y feliz para todos." },
-    "12-13": { "headline": "Día del Pan de Jengibre", "body": "Hoy es el día dedicado al pan de jengibre. En todo el pueblo se construyen casas de pan de jengibre decoradas con caramelos y glaseado de colores." },
-    "12-14": { "headline": "Inspección Final del Trineo", "body": "Los elfos ingenieros han completado la inspección final del trineo. Los patines han sido pulidos, las riendas reforzadas y el motor mágico está a pleno rendimiento." },
-    "12-15": { "headline": "Los Renos se Entrenan con el Trineo", "body": "El entrenamiento de los renos está en pleno apogeo. Ahora están tirando del trineo cargado de enormes sacos de nieve para simular el peso de los regalos. Rudolph lidera al equipo en vuelos acrobáticos sobre el Polo Norte." },
-    "12-16": { "headline": "Se Revisa el Gran Libro de los Nombres", "body": "Papá Noel está ojeando el Gran Libro de los Nombres para una última comprobación. Quiere asegurarse de no olvidar a nadie." },
-    "12-17": { "headline": "Ensayo General de Carga del Trineo", "body": "Los elfos están realizando un ensayo general para cargar el trineo en el menor tiempo posible. Es una coreografía perfecta, estudiada hasta el más mínimo detalle." },
-    "12-18": { "headline": "¡La Máquina de Envolver Regalos se Estropea!", "body": "¡Pánico en el taller! La Envuelve-Todo-5000 empezó a lanzar confeti en lugar de envolver regalos. El elfo jefe, Bric, fue visto por última vez con un destornillador y una expresión muy preocupada." },
-    "12-19": { "headline": "El Pronóstico del Tiempo Global", "body": "Los elfos meteorólogos están preparando el pronóstico del tiempo global para la Nochebuena. Papá Noel sabrá exactamente qué tormentas evitar y dónde encontrar vientos favorables." },
-    "12-20": { "headline": "¡La Lista de los Buenos es Larguísima!", "body": "Papá Noel está actualizando su famosa lista, ¡y este año es más larga que nunca! Parece que los niños de todo el mundo han sido especialmente buenos. Los elfos están trabajando horas extras para no decepcionar a nadie." },
-    "12-21": { "headline": "El Discurso de Ánimo de Papá Noel", "body": "Papá Noel ha dado un discurso a todos los elfos y renos, agradeciéndoles su duro trabajo. La emoción y el espíritu de equipo están en su punto más alto." },
-    "12-22": { "headline": "Tormenta de Azúcar Glas", "body": "Una extraña tormenta ha azotado el pueblo: ¡en lugar de nieve, ha caído azúcar glas! La Sra. Claus sospecha que un elfo torpe dejó abierto el silo de azúcar mágico. Ahora todo el pueblo tiene un aspecto delicioso." },
-    "12-23": { "headline": "La Noche Antes de la Noche", "body": "Se respira una atmósfera de calma y emoción en todo el pueblo. Los renos están descansando, los elfos están haciendo sus últimas comprobaciones y Papá Noel está estudiando el mapa del mundo. Todo tiene que ser perfecto." },
-    "12-24": { "headline": "¡Todo está Listo!", "body": "El momento casi ha llegado. Se ha envuelto el último regalo. El trineo está cargado y los renos patean el suelo, listos para partir. Papá Noel está revisando su lista por última vez. ¡La espera ha terminado!" },
-    "12-25": { "headline": "¡Misión Cumplida!", "body": "Con las primeras luces del día, el trineo aterrizó suavemente en el Polo Norte. ¡Misión cumplida! Se ha entregado cada regalo. Papá Noel, cansado pero feliz, disfruta de una taza de chocolate caliente. Es hora de un largo y merecido descanso." },
-    "default": { "headline": "Todo Tranquilo en el Polo Norte", "body": "En este momento, el Polo Norte es un oasis de paz. Papá Noel se dedica a sus aficiones, mientras los elfos disfrutan de sus vacaciones. Es un merecido descanso antes de que todo vuelva a empezar." }
-},
-    "notFoundTitle": "¡Página no encontrada!",
-    "notFoundOops": "🎅 ¡Vaya! Parece que esta página se ha perdido en la nieve. 🎄",
-    "notFoundMessage": "No te preocupes, le ocurre hasta a los mejores elfos.",
-    "notFoundButton": "Volver al pueblo",
-    "trackersComparisonLabel": "Comparación de Rastreadores",
+    "dailyNews": {
+        "11-10": { "headline": "El Despertar del Pueblo", "body": "¡Hoy ha caído el primer copo de nieve, marcando el inicio oficial de la temporada! Los elfos están saliendo de su hibernación y las luces del taller vuelven a encenderse. Hay una magia especial en el aire." },
+        "11-11": { "headline": "Yoga de Renos", "body": "Para mantenerse ágiles, los renos han comenzado una clase de yoga. ¿Su postura favorita? El 'Saludo a la Estrella Polar'. Se dice que hace maravillas para su flexibilidad en el vuelo." },
+        "11-12": { "headline": "Concurso de Esculturas de Hielo", "body": "Los elfos celebraron su concurso anual de esculturas de hielo. El elfo Pip ganó con una réplica perfecta del trineo de Papá Noel, a escala 1:100." },
+        "11-13": { "headline": "Escasez de Brillo", "body": "Hubo una breve escasez de polvo de estrellas, el ingrediente principal para el brillo de los regalos. Por suerte, una rápida expedición a la Nebulosa de Orión resolvió el problema." },
+        "11-14": { "headline": "Noche de Cine de los Elfos", "body": "Esta noche en el cine del pueblo se proyecta 'Solo en casa: La Edición de los Renos'. Un clásico atemporal que siempre provoca grandes risas." },
+        "11-15": { "headline": "Inventario de Juguetes", "body": "¡Es hora del inventario! Los elfos jefes están revisando las existencias de juguetes que quedaron del año pasado. ¿Cuáles serán los artículos más solicitados este año? ¡Se aceptan apuestas!" },
+        "11-16": { "headline": "Lección de Geografía para Papá Noel", "body": "Papá Noel está repasando los mapas del mundo. ¡Con todas las nuevas ciudades y barrios, es crucial no saltarse ni una sola casa!" },
+        "11-17": { "headline": "La Fábrica de Dulces a Pleno Rendimiento", "body": "La fábrica de dulces ha triplicado su producción de bastones de caramelo. ¿El sabor de este año? Menta con un toque de aurora boreal." },
+        "11-18": { "headline": "Elfo Inventor Presenta el 'Robo-Elfo'", "body": "Gadget, el elfo inventor, presentó su última creación: un autómata que ayuda a envolver. Tuvo algunos fallos iniciales, envolviendo por accidente al gato de la Sra. Claus." },
+        "11-19": { "headline": "Limpieza General en el Taller", "body": "Hoy es el día de la gran limpieza. Los elfos están desempolvando, puliendo y ordenando cada rincón del taller para prepararse para el sprint final." },
+        "11-20": { "headline": "La Sra. Claus Experimenta con Nuevas Galletas", "body": "Un delicioso aroma emana de la cocina de la Sra. Claus. Está probando una nueva receta de galletas energéticas para los renos. Se rumorea que contienen un ingrediente secreto que les hace volar más rápido." },
+        "11-21": { "headline": "Curso de Actualización para Elfos Carteros", "body": "Los elfos de la oficina de correos están tomando un curso sobre cómo manejar el enorme volumen de cartas que llegan. La prioridad es asegurarse de que cada deseo sea leído." },
+        "11-22": { "headline": "El Reno Cometa Gana la Carrera de Velocidad", "body": "En la carrera anual de velocidad de renos, Cometa superó a todos, demostrando ser el más rápido del grupo. ¿Su secreto? Una dieta rica en líquenes mágicos." },
+        "11-23": { "headline": "Misterio en el Polo Norte: ¿Quién se Comió la Tarta?", "body": "Una tarta de arándanos destinada a la cafetería de los elfos ha desaparecido misteriosamente. Las sospechas recaen sobre el oso polar Glotón, conocido por su debilidad por los dulces." },
+        "11-24": { "headline": "Papá Noel se Prueba su Nuevo Traje", "body": "Los elfos sastres han entregado el traje de Papá Noel para la gran noche. Es más rojo y brillante que nunca, con botones dorados que relucen." },
+        "11-25": { "headline": "Primera Prueba de Vuelo del Trineo", "body": "Papá Noel ha realizado el primer vuelo de prueba de la temporada con su trineo. Solo una breve vuelta sobre el pueblo, pero la emoción ya está por las nubes. ¡El trineo parece más rápido que nunca!" },
+        "11-26": { "headline": "La Orquesta de Elfos Afina sus Instrumentos", "body": "La orquesta sinfónica del Polo Norte está afinando sus instrumentos para el gran concierto de Nochebuena. El sonido de las arpas de hielo es simplemente encantador." },
+        "11-27": { "headline": "Día del Chocolate Caliente", "body": "Para mantener el ánimo alto, hoy ha sido declarado el Día del Chocolate Caliente. Cada elfo ha recibido una taza humeante con nata montada y virutas de colores." },
+        "11-28": { "headline": "Revisión de las Luces del Trineo", "body": "Los elfos mecánicos están revisando el sistema de iluminación del trineo, incluido el potente faro de Rudolph. La visibilidad será perfecta, incluso en la niebla más espesa." },
+        "11-29": { "headline": "Lección de Idiomas para Papá Noel", "body": "Papá Noel está repasando cómo se dice 'Feliz Navidad' en todos los idiomas del mundo. Quiere asegurarse de dejar el saludo correcto en cada hogar." },
+        "11-30": { "headline": "El Coro de los Elfos Comienza los Ensayos", "body": "El famoso coro de los elfos ha comenzado los ensayos para la Nochebuena. Sus voces cristalinas resuenan por todo el pueblo, trayendo alegría y buen humor. Este año interpretarán un nuevo popurrí de villancicos." },
+        "12-1": { "headline": "¡El taller está a pleno rendimiento!", "body": "¡Solo faltan 24 días! El taller de Papá Noel está funcionando a toda capacidad. Los elfos están construyendo juguetes, envolviendo regalos y cantando villancicos. El aire huele a pan de jengibre y a magia." },
+        "12-2": { "headline": "Entrenamiento Anti-Turbulencias para los Renos", "body": "Los renos están practicando en un simulador de vuelo para manejar las turbulencias más extremas. Este año están preparados para todo, incluso para un encuentro cercano con un avión." },
+        "12-3": { "headline": "La Máquina de Nieve Artificial se Desatasca", "body": "La máquina que produce nieve para las pistas de esquí de los elfos tuvo un pequeño atasco, pero ya vuelve a funcionar. Los elfos pueden volver a disfrutar de sus descansos en la nieve." },
+        "12-4": { "headline": "El Puzzle Gigante de Navidad", "body": "En la sala común, los elfos están colaborando para completar un puzzle de 10.000 piezas que representa el pueblo. Solo falta una pieza: la nariz de Rudolph." },
+        "12-5": { "headline": "Se Finalizan los Diseños de los Juguetes", "body": "Los elfos ingenieros están dando los últimos retoques a los diseños de los juguetes de este año. ¡Hay un coche de carreras que funciona con chocolate y una muñeca que canta en 50 idiomas diferentes!" },
+        "12-6": { "headline": "La Sra. Claus Decora la Casa", "body": "La Sra. Claus ha comenzado a decorar la casa de Papá Noel. Guirnaldas, muérdago y luces brillantes convierten cada habitación en una obra maestra del espíritu navideño." },
+        "12-7": { "headline": "Torneo de Guerra de Bolas de Nieve", "body": "Hoy se ha celebrado el torneo anual de guerra de bolas de nieve. El equipo 'Copos de Nieve' venció a los 'Carámbanos' en una final emocionante y muy húmeda." },
+        "12-8": { "headline": "Encendido del Árbol de Navidad del Pueblo", "body": "Esta noche, con una gran ceremonia, se ha encendido el enorme árbol de Navidad en el centro de la plaza del pueblo. Sus luces son visibles a kilómetros de distancia." },
+        "12-9": { "headline": "La Oficina de Correos Inundada de Cartas", "body": "La oficina de correos ha recibido una oleada récord de cartas. Los elfos están trabajando en turnos extra para clasificarlas todas por ciudad y país." },
+        "12-10": { "headline": "Control de Calidad de las Cintas", "body": "Todo un equipo de elfos se dedica al control de calidad de las cintas. Se inspecciona cada rollo para garantizar que los colores sean brillantes y que el brillo sea perfecto. ¡La perfección es imprescindible!" },
+        "12-11": { "headline": "Clase de Descenso Silencioso por la Chimenea", "body": "Papá Noel está impartiendo una clase especial para los elfos aprendices sobre cómo bajar por las chimeneas sin hacer el más mínimo ruido. ¿El secreto? Una pizca de magia y mucha práctica." },
+        "12-12": { "headline": "La Noche de las Estrellas Fugaces", "body": "Esta noche, el cielo sobre el Polo Norte se ha iluminado con una lluvia de estrellas fugaces. Los elfos han pedido deseos de una Navidad pacífica y feliz para todos." },
+        "12-13": { "headline": "Día del Pan de Jengibre", "body": "Hoy es el día dedicado al pan de jengibre. En todo el pueblo se construyen casas de pan de jengibre decoradas con caramelos y glaseado de colores." },
+        "12-14": { "headline": "Inspección Final del Trineo", "body": "Los elfos ingenieros han completado la inspección final del trineo. Los patines han sido pulidos, las riendas reforzadas y el motor mágico está a pleno rendimiento." },
+        "12-15": { "headline": "Los Renos se Entrenan con el Trineo", "body": "El entrenamiento de los renos está en pleno apogeo. Ahora están tirando del trineo cargado de enormes sacos de nieve para simular el peso de los regalos. Rudolph lidera al equipo en vuelos acrobáticos sobre el Polo Norte." },
+        "12-16": { "headline": "Se Revisa el Gran Libro de los Nombres", "body": "Papá Noel está ojeando el Gran Libro de los Nombres para una última comprobación. Quiere asegurarse de no olvidar a nadie." },
+        "12-17": { "headline": "Ensayo General de Carga del Trineo", "body": "Los elfos están realizando un ensayo general para cargar el trineo en el menor tiempo posible. Es una coreografía perfecta, estudiada hasta el más mínimo detalle." },
+        "12-18": { "headline": "¡La Máquina de Envolver Regalos se Estropea!", "body": "¡Pánico en el taller! La Envuelve-Todo-5000 empezó a lanzar confeti en lugar de envolver regalos. El elfo jefe, Bric, fue visto por última vez con un destornillador y una expresión muy preocupada." },
+        "12-19": { "headline": "El Pronóstico del Tiempo Global", "body": "Los elfos meteorólogos están preparando el pronóstico del tiempo global para la Nochebuena. Papá Noel sabrá exactamente qué tormentas evitar y dónde encontrar vientos favorables." },
+        "12-20": { "headline": "¡La Lista de los Buenos es Larguísima!", "body": "Papá Noel está actualizando su famosa lista, ¡y este año es más larga que nunca! Parece que los niños de todo el mundo han sido especialmente buenos. Los elfos están trabajando horas extras para no decepcionar a nadie." },
+        "12-21": { "headline": "El Discurso de Ánimo de Papá Noel", "body": "Papá Noel ha dado un discurso a todos los elfos y renos, agradeciéndoles su duro trabajo. La emoción y el espíritu de equipo están en su punto más alto." },
+        "12-22": { "headline": "Tormenta de Azúcar Glas", "body": "Una extraña tormenta ha azotado el pueblo: ¡en lugar de nieve, ha caído azúcar glas! La Sra. Claus sospecha que un elfo torpe dejó abierto el silo de azúcar mágico. Ahora todo el pueblo tiene un aspecto delicioso." },
+        "12-23": { "headline": "La Noche Antes de la Noche", "body": "Se respira una atmósfera de calma y emoción en todo el pueblo. Los renos están descansando, los elfos están haciendo sus últimas comprobaciones y Papá Noel está estudiando el mapa del mundo. Todo tiene que ser perfecto." },
+        "12-24": { "headline": "¡Todo está Listo!", "body": "El momento casi ha llegado. Se ha envuelto el último regalo. El trineo está cargado y los renos patean el suelo, listos para partir. Papá Noel está revisando su lista por última vez. ¡La espera ha terminado!" },
+        "12-25": { "headline": "¡Misión Cumplida!", "body": "Con las primeras luces del día, el trineo aterrizó suavemente en el Polo Norte. ¡Misión cumplida! Se ha entregado cada regalo. Papá Noel, cansado pero feliz, disfruta de una taza de chocolate caliente. Es hora de un largo y merecido descanso." },
+        "default": { "headline": "Todo Tranquilo en el Polo Norte", "body": "En este momento, el Polo Norte es un oasis de paz. Papá Noel se dedica a sus aficiones, mientras los elfos disfrutan de sus vacaciones. Es un merecido descanso antes de que todo vuelva a empezar." }
+    },
     "trackerComparison": {
         "title": "Comparación de Rastreadores de Santa",
-        "reliability": "Fiabilidad",
-        "analysis": "Análisis",
-        "stats": "Estadísticas",
         "time": "Horarios (PT / T)",
         "trackers": {
             "google": {
                 "name": "Google Santa Tracker",
-                "reliability": "🔴 BAJA / OBSOLETA",
-                "desc": "Visualmente atractivo pero técnicamente obsoleto. Utiliza el mismo algoritmo de ruta de hace 7 años, repitiendo los mismos movimientos cada año. No ofrece un seguimiento real en tiempo real.",
-                "stats": "Regalos entregados, Distancia, Clima (Simulado), Próximo destino.",
-                "time": "T 11:00 CET"
+                "desc": "Visualmente atractivo pero técnicamente obsoleto. Utiliza el mismo algoritmo de ruta de hace 7 años.",
+                "time": "T-11:00 CET",
+                "url": "https://santatracker.google.com/"
             },
             "norad": {
                 "name": "NORAD Tracks Santa",
-                "reliability": "🟢 ALTA (Oficial)",
-                "desc": "El rastreador histórico gestionado por el comando militar de EE.UU./Canadá. Utiliza radar y satélites militares. Muy preciso, pero con un enfoque 'militar' y menos mágico. La visualización en 3D es espectacular pero pesada.",
-                "stats": "Regalos lanzados (radar), Velocidad Mach, Altitud, Coordenadas de satélite.",
-                "time": "PT 10:00 / T 12:00 CET"
+                "desc": "El rastreador histórico gestionado por el comando militar de EE.UU./Canadá. Muy preciso y oficial.",
+                "time": "PT- 10:00 CET/T-12 CET",
+                "url": "https://www.noradsanta.org/"
             },
             "flightradar": {
                 "name": "Flightradar24",
-                "reliability": "🟢 ALTA (Tráfico Aéreo)",
-                "desc": "Monitorea el trineo (SANTA1) como si fuera un avión civil/militar real utilizando la red ADS-B. Extremadamente fiable para la posición relativa al tráfico aéreo real.",
-                "stats": "Altitud (60k pies), Velocidad terrestre, Rumbo, Código de vuelo SLEI.",
-                "time": "PT 20:00 (23) / T 05:00 (24)"
+                "desc": "Monitorea el trineo como si fuera un avión civil/militar real utilizando la red ADS-B.",
+                "time": "PT-20:00 23 CET/T-5:00 24 CET",
+                "url": "https://www.flightradar24.com/"
             },
             "santatrackernet": {
                 "name": "SantaTracker.net",
-                "reliability": "🟢 MUY ALTA (Datos de Elfos)",
-                "desc": "Gestionado por el Comando de Vuelo del Polo Norte. Recibe datos directos de millones de Elfos Rastreadores en tierra. Es el más rico en detalles narrativos e información 'detrás de escena'.",
-                "stats": "Regalos, Galletas consumidas, Informe de combustible de renos.",
-                "time": "T 11:00 CET"
+                "desc": "Gestionado por el Comando de Vuelo del Polo Norte. El más rico en detalles narrativos.",
+                "time": "T-11:00 CET",
+                "url": "https://santatracker.net/"
             },
             "santaclaustracker": {
                 "name": "SantaClausTracker.net",
-                "reliability": "🟢 ALTA",
-                "desc": "Centrado en la precisión local. Ofrece las mejores estimaciones de llegada (ETA) personalizadas para tu ubicación específica. Genial para saber exactamente cuándo ir a dormir.",
-                "stats": "Cuenta regresiva precisa para tu ciudad, Tiempo de llegada estimado.",
-                "time": "PT 08:00 / T 12:00 CET"
+                "desc": "Centrado en la precisión local y las estimaciones de llegada (ETA).",
+                "time": "PT- 8:00 CET/T-12:00 CET",
+                "url": "https://santaclaustracker.net/"
             },
             "emailsanta": {
                 "name": "emailSanta",
-                "reliability": "🟡 MEDIA (Entretenimiento)",
-                "desc": "Más un portal de comunicación que un rastreador táctico. Famoso por la 'Santa Webcam' y los mensajes de video personalizados. El seguimiento es divertido pero simplificado.",
-                "stats": "Video en vivo (1500+ paradas), Tweets de Santa.",
-                "time": "PT 07:00 / T 11:00 CET"
+                "desc": "Famoso por la 'Santa Webcam' y los mensajes de video personalizados.",
+                "time": "PT-7:00 CET/T-11:00 CET",
+                "url": "https://www.emailsanta.com/"
             },
             "whereissanta": {
                 "name": "WhereIsSanta.info",
-                "reliability": "🔴 POCO FIABLE / NO RECOMENDADO",
-                "desc": "Un rastreador esencial. Responde a la pregunta '¿Dónde está?' sin demasiados adornos o datos complejos. Útil para aquellos que solo quieren una respuesta rápida.",
-                "stats": "Informe de ubicación simple.",
-                "time": "T 13:00 CET"
+                "desc": "Un rastreador esencial. Responde simplemente a la pregunta '¿Dónde está?'.",
+                "time": "T-13:00 CET",
+                "url": "https://whereissanta.info/"
             },
             "thesantatracker": {
                 "name": "TheSantaTracker",
-                "reliability": "🟡 MEDIA",
-                "desc": "Un buen compromiso entre datos y visualización. Ofrece estadísticas de viaje interesantes y un mapa claro.",
-                "stats": "Lista de verificación de Santa, Estado actual.",
-                "time": "PT 02:00 / T 07:00 CET"
+                "desc": "Ofrece estadísticas de viaje interesantes y un mapa claro.",
+                "time": "PT-2:00 CET/T-7:00 CET",
+                "url": "https://www.thesantatracker.com/"
             },
             "santaupdate": {
                 "name": "Santa Update",
-                "reliability": "🟢 MUY ALTA (Noticias)",
-                "desc": "La CNN del Polo Norte. No es un mapa interactivo clásico, sino un flujo continuo de noticias de radio y texto. Imbatible para la narración.",
-                "stats": "Noticias de última hora, Radio Kringle.",
-                "time": "T 07:00 CET"
+                "desc": "Flujo continuo de noticias de radio y texto. Imbatible para la narración.",
+                "time": "T-7:00 CET",
+                "url": "https://santaupdate.com/"
             },
             "holidaytracker": {
                 "name": "Holiday Tracker Hub",
-                "reliability": "🟡 MEDIA",
-                "desc": "Un centro que agrega datos. Bueno para una visión general, pero menos detallado que gigantes como NORAD o SantaTracker.net.",
-                "stats": "Recopilación de feeds sociales.",
-                "time": "PT 08:00 / T 11:00 CET"
+                "desc": "Un centro que agrega datos para una visión general.",
+                "time": "PT-8:00 CET/T-11:00 CET",
+                "url": "https://holidaytrackerhub.com/"
             },
             "holidayflight": {
                 "name": "Holiday Flight Path",
-                "reliability": "🟢 ALTA (Datos NORAD)",
-                "desc": "Evolución de un proyecto histórico. Gráficos renovados y buena atención a los datos técnicos de vuelo.",
-                "stats": "Datos técnicos de vuelo.",
-                "time": "PT 09:00 / T 12:00 CET"
+                "desc": "Evolución de un proyecto histórico con buena atención a los datos técnicos de vuelo.",
+                "time": "PT-9:00 CET/T-12:00 CET",
+                "url": "https://santa.holidayflightpath.com/"
             },
             "santasjourney": {
                 "name": "Santa's Journey Tracking",
-                "reliability": "🟠 EXPERIMENTAL",
-                "desc": "Proyecto comunitario de código abierto. Muy interesante para ver enfoques alternativos, pero los datos pueden ser intermitentes.",
-                "stats": "Datos de la comunidad (GitHub).",
-                "time": "PT 09:30 / T 11:00 CET"
+                "desc": "Proyecto comunitario de código abierto con enfoques alternativos.",
+                "time": "PT-9:30 CET/T-11:00 CET",
+                "url": "https://speechless-parrot.github.io/santas-journey-tracking"
             }
         }
-    }
+    },
+    "notFoundTitle": "¡Página no encontrada!",
+    "notFoundOops": "🎅 ¡Vaya! Parece que esta página se ha perdido en la nieve. 🎄",
+    "notFoundMessage": "No te preocupes, le ocurre hasta a los mejores elfos.",
+    "notFoundButton": "Volver al pueblo"
 }
