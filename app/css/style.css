@@ -69,15 +69,44 @@
 
 /* Modals in App Mode: Full Screen overrides */
 .modal-content {
-    /* Ensure modals take full space if needed, though Tailwind classes in HTML handle most */
-    /* border-radius: 0 !important; */
-    /* border: none !important; */
+    background: #f5f5dc;
+    border: 4px solid #8b4513;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-width: 95% !important; /* Ensure margin on mobile */
+    max-height: 90vh !important;
+    overflow-y: auto;
+    position: relative;
+    /* Reset full screen override if it was causing issues */
+    width: auto !important;
+    margin: auto;
+}
+
+/* Specific fix for iframe modals to be nearly full screen */
+#trackerModal .modal-content, #rocketModal .modal-content, #forza4Modal .modal-content {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0;
+    border: none;
+}
+
+.modal-backdrop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.6);
 }
 
 /* Ensure canvas games fit within the mobile view */
 canvas {
     max-width: 100%;
     height: auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
 }
 
 /* Hide elements that shouldn't be in the app view if script.js tries to toggle them */
