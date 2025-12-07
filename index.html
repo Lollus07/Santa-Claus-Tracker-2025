@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
 
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-app-compat.js"></script>
@@ -436,6 +437,11 @@
 
     <audio id="background-music" src="https://santaclaustracker.net/sounds/SantaClausTracker.net_Theme_(2024).mp3" loop></audio>
     <button id="music-toggle-btn" class="fixed top-4 right-4 z-50 skeu-button btn-gray p-2 text-2xl flex items-center justify-center w-12 h-12 rounded-full">🔇</button>
+
+    <!-- Install App Button (Desktop/Mobile) -->
+    <button id="install-btn" class="hidden fixed top-4 left-20 z-50 skeu-button btn-green p-2 px-4 text-lg items-center justify-center shadow-lg border-2 border-white animate-pulse" style="display: none;">
+        📲 <span class="ml-2 hidden md:inline">Download App</span>
+    </button>
 
     <!-- Tracker Comparison Floating Button -->
     <div class="hidden lg:flex fixed bottom-6 right-6 z-50 flex-col items-center animate-bounce-slow group cursor-pointer" onclick="openModal('trackersComparisonModal')">
@@ -1040,5 +1046,39 @@
     <script src="js/time-manager.js"></script>
     <script src="js/debug-mode.js"></script>
     <script src="js/script.js" defer></script>
+    <script>
+        // PWA Install Logic
+        let deferredPrompt;
+        const installBtn = document.getElementById('install-btn');
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('Service Worker Registered!', reg))
+                    .catch(err => console.log('Service Worker registration failed', err));
+            });
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = 'flex';
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`User response to the install prompt: ${outcome}`);
+                deferredPrompt = null;
+                installBtn.style.display = 'none';
+            }
+        });
+
+        window.addEventListener('appinstalled', () => {
+            installBtn.style.display = 'none';
+            console.log('PWA was installed');
+        });
+    </script>
 </body>
 </html>

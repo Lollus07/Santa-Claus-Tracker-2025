@@ -1,0 +1,72 @@
+/* Mobile App Specific Styles */
+
+.app-icon-btn {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%; /* Circle icons like android app */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    border: 3px solid rgba(255,255,255,0.2);
+    transition: transform 0.1s;
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    background-size: cover;
+    background-position: center;
+}
+
+.app-icon-btn:active {
+    transform: scale(0.95);
+}
+
+/* Reusing button colors from main style */
+.btn-green { background-color: #228b22; }
+.btn-blue { background-color: #4682b4; }
+.btn-red { background-color: #d2691e; }
+.btn-brown { background-color: #a0522d; }
+.btn-orange { background-color: #ff8c00; }
+.btn-teal { background-color: #20c997; }
+.btn-yellow-bright { background-color: #ffc107; }
+.btn-gray { background-color: #6c757d; }
+.btn-purple { background-color: #6a0dad; }
+.btn-pink { background-color: #ff69b4; }
+.btn-cyan { background-color: #00ced1; }
+.btn-dark { background-color: #333; }
+.btn-medium-purple { background-color: #9370DB; }
+.btn-info { background-color: #17a2b8; }
+.btn-purple-dark { background-color: #6f42c1; }
+
+/* Modals in App Mode: Full Screen overrides */
+.modal-content {
+    /* Ensure modals take full space if needed, though Tailwind classes in HTML handle most */
+    /* border-radius: 0 !important; */
+    /* border: none !important; */
+}
+
+/* Ensure canvas games fit within the mobile view */
+canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Hide elements that shouldn't be in the app view if script.js tries to toggle them */
+#loading-screen {
+    /* We might want a loader for the app too, but maybe simpler */
+}
+
+/* Adjustments for the specific game containers to fit mobile */
+#snake-game-container, #gift-game-container, #whac-game-board, #memory-game-board, #simon-game-container, #sorter-game-container, #g2048-board {
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+#sorter-game-container {
+    height: 300px; /* Reduced height for mobile */
+}
+
+.pg-game-board {
+    height: 60vh;
+}
