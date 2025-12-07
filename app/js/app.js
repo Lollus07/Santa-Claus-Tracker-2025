@@ -13,7 +13,8 @@ function updateAppCountdown() {
 
     const now = TimeManager.getNow();
     const currentYear = now.getUTCFullYear();
-    const christmas = new Date(Date.UTC(currentYear, 11, 25, 0, 0, 0)); // Dec 25th UTC
+    // Target: Dec 24th, 08:00 CET. CET is UTC+1. So 07:00 UTC.
+    const christmas = new Date(Date.UTC(currentYear, 11, 24, 7, 0, 0));
 
     if (now.getMonth() === 11 && now.getDate() > 25) {
         christmas.setUTCFullYear(currentYear + 1);
@@ -22,7 +23,7 @@ function updateAppCountdown() {
     const diff = christmas - now;
 
     if (diff <= 0) {
-        timerElement.innerText = "Santa has arrived!";
+        timerElement.innerText = "Santa is on his way!";
         return;
     }
 

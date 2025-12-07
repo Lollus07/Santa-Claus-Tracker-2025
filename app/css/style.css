@@ -30,6 +30,28 @@
     pointer-events: none;
 }
 
+/* Locked State for App Icons */
+.app-icon-btn.locked {
+    cursor: not-allowed;
+    position: relative;
+}
+
+.app-icon-btn.locked::after {
+    content: '🧊';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(135, 206, 250, 0.5); /* LightSkyBlue with transparency */
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem; /* Large ice icon */
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    backdrop-filter: blur(2px);
+    z-index: 10;
+}
+
 .app-icon-btn:active {
     transform: scale(0.92);
     box-shadow: 0 4px 8px rgba(0,0,0,0.3);
