@@ -21,10 +21,16 @@ function updateAppCountdown() {
     }
 
     const diff = christmas - now;
+    const trackerBtn = document.getElementById('app-tracker-btn');
 
     if (diff <= 0) {
         timerElement.innerText = "Santa is on his way!";
+        if (trackerBtn) trackerBtn.classList.remove('locked');
         return;
+    }
+
+    if (trackerBtn && !trackerBtn.classList.contains('locked')) {
+        trackerBtn.classList.add('locked');
     }
 
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -38,6 +44,17 @@ function updateAppCountdown() {
 // Function to handle opening the tracker modal
 // This duplicates some logic from script.js but ensures it works in the app context
 function openTrackerModal() {
+    const btn = document.getElementById('app-tracker-btn');
+    if (btn && btn.classList.contains('locked')) {
+        // Reuse showCustomAlert if available (from script.js scope if loaded), or simple alert
+        if (typeof showCustomAlert === 'function') {
+            showCustomAlert("Santa hasn't taken off yet!", "info");
+        } else {
+            alert("Santa hasn't taken off yet!");
+        }
+        return;
+    }
+
     const modal = document.getElementById('trackerModal');
     const iframe = document.getElementById('tracker-iframe');
     if (modal && iframe) {
