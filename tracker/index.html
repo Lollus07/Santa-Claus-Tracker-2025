@@ -1993,7 +1993,9 @@
                 else if (now >= arrivalTimeCurrent && arrivalTimeNext && now < arrivalTimeNext) {
                     const segDuration = arrivalTimeNext - arrivalTimeCurrent;
                     const segProgress = Math.min((now - arrivalTimeCurrent) / segDuration, 1);
-                    presentsToShow = prevPresents + ((current.presentsDelivered || 0) - prevPresents) * segProgress;
+                    const currentPresents = current.presentsDelivered || 0;
+                    const nextPresents = next.presentsDelivered || 0;
+                    presentsToShow = currentPresents + (nextPresents - currentPresents) * segProgress;
                     if (now < departureTimeCurrent) {
                         destTitleText = t('currentStop');
                         currentLat = current.location.lat; 
