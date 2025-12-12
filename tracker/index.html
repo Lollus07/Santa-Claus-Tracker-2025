@@ -1991,22 +1991,47 @@
                     countdownText = t('arrivesIn').replace('{time}', getTimeRemaining(getTimestamp(firstStop.arrival)));
                 } 
                 else if (now >= arrivalTimeCurrent && arrivalTimeNext && now < arrivalTimeNext) {
-                    const segDuration = arrivalTimeNext - arrivalTimeCurrent;
-                    const segProgress = Math.min((now - arrivalTimeCurrent) / segDuration, 1);
-                    presentsToShow = prevPresents + ((current.presentsDelivered || 0) - prevPresents) * segProgress;
+                    const currentPresents = current.presentsDelivered || 0;
+                    const nextPresents = next.presentsDelivered || 0;
+
                     if (now < departureTimeCurrent) {
+                        // ON GROUND: Grow from Previous Stop Departure -> Current Stop Departure
                         destTitleText = t('currentStop');
                         currentLat = current.location.lat; 
                         currentLng = current.unwrappedLng;
+
+                        const prevDeparture = currentIndex > 0 ? getTimestamp(dest[currentIndex - 1].departure) : cetDeadline;
+                        const prevPresents = currentIndex > 0 ? (dest[currentIndex - 1].presentsDelivered || 0) : 0;
+
+                        const totalLegDuration = departureTimeCurrent - prevDeparture;
+                        const legProgress = totalLegDuration > 0 ? Math.min((now - prevDeparture) / totalLegDuration, 1) : 1;
+
+                        presentsToShow = prevPresents + (currentPresents - prevPresents) * legProgress;
+
                         if (now >= cetDeadline) countdownText = t('departsIn').replace('{time}', getTimeRemaining(departureTimeCurrent));
                     } else {
+                        // IN FLIGHT: Grow from Current Stop Departure -> Next Stop Departure
                         destTitleText = t('travelingTo');
                         destNameText = `${next.city}, ${next.region}`;
-                        const flightProgress = (now - departureTimeCurrent) / (arrivalTimeNext - departureTimeCurrent);
+
+                        // Visualization Position
+                        const flightDuration = arrivalTimeNext - departureTimeCurrent;
+                        const flightProgress = flightDuration > 0 ? Math.min((now - departureTimeCurrent) / flightDuration, 1) : 1;
+
                         currentLat = current.location.lat + flightProgress * (next.location.lat - current.location.lat);
                         const startLng = current.unwrappedLng;
                         const endLng = next.unwrappedLng;
                         currentLng = startLng + flightProgress * (endLng - startLng);
+
+                        // Presents Calculation
+                        // We interpolate from [Departure Current] -> [Departure Next]
+                        // This covers Flight Time + Ground Time at Next Stop
+                        const nextDeparture = getTimestamp(next.departure);
+                        const totalLegDuration = nextDeparture - departureTimeCurrent;
+                        const legProgress = totalLegDuration > 0 ? Math.min((now - departureTimeCurrent) / totalLegDuration, 1) : 1;
+
+                        presentsToShow = currentPresents + (nextPresents - currentPresents) * legProgress;
+
                         countdownText = t('arrivesIn').replace('{time}', getTimeRemaining(arrivalTimeNext));
                     }
                 }
