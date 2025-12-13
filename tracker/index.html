@@ -191,6 +191,7 @@
         const globeContainer = document.getElementById('globe-container');
         function initCesium() {
             if (cesiumInitialized) return;
+
             viewer = new Cesium.Viewer('globe-container', {
                 animation: false,
                 baseLayerPicker: false,
@@ -201,11 +202,24 @@
                 sceneModePicker: false,
                 selectionIndicator: false,
                 timeline: false,
-                navigationHelpButton: false
-                //imageryProvider: Cesium.createWorldImagery(),
-                //terrainProvider: Cesium.createWorldTerrain()
+                navigationHelpButton: false,
+                imageryProvider: false,
+                skyAtmosphere: false
             });
-            viewer.scene.globe.enableLighting = true;
+
+            viewer.scene.globe.showGroundAtmosphere = false;
+
+            const imageryProvider = new Cesium.UrlTemplateImageryProvider({
+                url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+                credit: 'Tiles © Esri — Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community'
+            });
+
+            viewer.scene.globe.imageryLayers.addImageryProvider(imageryProvider);
+
+            // Expose viewer for debugging
+            window.viewer = viewer;
+
+            viewer.scene.globe.enableLighting = false;
             createSleigh();
             // Add markers for any stops that were already visited
             if (santaData?.destinations) {
