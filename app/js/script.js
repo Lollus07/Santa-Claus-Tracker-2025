@@ -1946,7 +1946,24 @@ async function sendChatMessage() {
 
         const currentNews = getLatestNews();
         const now = TimeManager.getNow();
-        const isChristmasEve = now.getMonth() === 11 && now.getDate() === 24;
+
+        // Calculate status based on strict timestamp comparison
+        // Journey starts Dec 24 at 07:00 UTC (08:00 CET)
+        const currentYear = now.getFullYear();
+        const launchTime = new Date(Date.UTC(currentYear, 11, 24, 7, 0, 0));
+        const isJourneyActive = now >= launchTime;
+
+        const timeDiff = launchTime - now;
+        const daysLeft = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+
+        let dateLogicInstruction = "";
+        if (isJourneyActive) {
+            dateLogicInstruction = "OGGI È IL GIORNO! Babbo Natale è partito! Sei al settimo cielo dall'emozione. Commenta la sua posizione attuale.";
+        } else if (daysLeft === 0) {
+             dateLogicInstruction = "È il 24 Dicembre ma Babbo Natale NON è ancora partito. Mancano poche ore! Stiamo facendo gli ultimi preparativi. C'è molta tensione positiva.";
+        } else {
+             dateLogicInstruction = `NON è ancora il 24 Dicembre. Mancano ancora ${daysLeft} giorni alla partenza. Dì chiaramente che ci stiamo preparando ma il viaggio non è iniziato.`;
+        }
 
         // 2. Build System Prompt
         const systemPrompt = `
@@ -1963,13 +1980,14 @@ async function sendChatMessage() {
         4. Pre-monitoraggio: Inizia il 24 Dicembre alle 08:00 CET.
 
         CONTESTO ATTUALE (REAL-TIME):
-        - Data Utente: ${now.toLocaleString(currentLang)}
-        - Posizione Babbo Natale: ${JSON.stringify(santaLocation)}
+        - Data Corrente (Tuo Riferimento Assoluto): ${now.toLocaleString('it-IT', { timeZone: 'UTC' })} UTC
+        - Data Partenza Viaggio: 24 Dicembre ore 07:00 UTC
+        - Posizione Babbo Natale (Se attivo): ${JSON.stringify(santaLocation)}
         - Stato Babbo Natale: ${JSON.stringify(santaStatus)}
         - Notizia del Giorno sul sito: ${currentNews ? currentNews.headline + ": " + currentNews.body : "Nessuna notizia particolare."}
 
-        LOGICA DATA:
-        ${isChristmasEve ? 'OGGI È IL 24 DICEMBRE! La grande notte è arrivata! Mostra massima eccitazione.' : 'NON è ancora il 24 Dicembre. Dì che mancano giorni o che vi state preparando. NON dire che è oggi.'}
+        LOGICA DATA (Segui RIGOROSAMENTE questa istruzione):
+        ${dateLogicInstruction}
 
         Rispondi alla domanda dell'utente in modo conciso ma magico.
         `;
