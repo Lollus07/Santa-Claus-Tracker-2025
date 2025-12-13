@@ -179,6 +179,7 @@ function initDayNightCycle() {
     // Disable transitions initially to prevent "flying" effect on load
     moon.style.transition = 'none';
     sun.style.transition = 'none';
+    body.style.transition = 'none';
 
     const currentHour = TimeManager.getNow().getHours();
     if (currentHour >= 19 || currentHour < 6) setNight(); else setDay();
@@ -186,10 +187,12 @@ function initDayNightCycle() {
     // Force reflow
     void moon.offsetWidth;
     void sun.offsetWidth;
+    void body.offsetWidth;
 
     // Restore transitions
     moon.style.transition = '';
     sun.style.transition = '';
+    body.style.transition = '';
 }
 
 // --- Snow ---
