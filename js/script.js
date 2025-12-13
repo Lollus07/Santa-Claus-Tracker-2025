@@ -735,19 +735,42 @@ async function sendChatMessage() {
 
     try {
         // 1. Fetch Context Data
-        const [santaLocation, santaStatus] = await Promise.all([
-            fetch('https://api.npoint.io/c71f47d6f9762105a5d0').then(r => r.json()).catch(() => ({ status: "Unknown" })),
-            fetch('https://api.npoint.io/eb3721d8fea303e7f102').then(r => r.json()).catch(() => ({ status: "Busy" }))
+        const [santaLocationRaw, santaStatusRaw] = await Promise.all([
+            fetch('https://api.npoint.io/c71f47d6f9762105a5d0').then(r => r.json()).catch(() => ({ route: [] })),
+            fetch('https://api.npoint.io/eb3721d8fea303e7f102').then(r => r.json()).catch(() => ({ states: [] }))
         ]);
 
         const currentNews = getLatestNews();
         const now = TimeManager.getNow();
 
-        // Calculate status based on strict timestamp comparison
-        // Journey starts Dec 24 at 07:00 UTC (08:00 CET)
+        // --- Smart Data Processing ---
         const currentYear = now.getFullYear();
         const launchTime = new Date(Date.UTC(currentYear, 11, 24, 7, 0, 0));
         const isJourneyActive = now >= launchTime;
+
+        // Find Current Location
+        let currentLocationStr = "Polo Nord (In preparazione)";
+        if (isJourneyActive && santaLocationRaw.route) {
+            // Find the last stop where departure time is past
+            const nowTs = now.getTime();
+            const currentStop = santaLocationRaw.route.filter(stop => stop.departure <= nowTs).pop();
+            if (currentStop) {
+                currentLocationStr = `${currentStop.city}, ${currentStop.region}`;
+            } else {
+                currentLocationStr = "In volo dal Polo Nord";
+            }
+        }
+
+        // Find Current Status
+        let currentStatusStr = "Gli elfi stanno lavorando duramente.";
+        if (santaStatusRaw.states) {
+             const nowTs = now.getTime();
+             // Find last status with timestamp <= now
+             const currentStatusObj = santaStatusRaw.states.filter(s => s.timestamp <= nowTs).pop();
+             if (currentStatusObj) {
+                 currentStatusStr = currentStatusObj.status;
+             }
+        }
 
         const timeDiff = launchTime - now;
         const daysLeft = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
@@ -768,6 +791,7 @@ async function sendChatMessage() {
         PERSONA:
         - Tono: Allegro, magico, saggio, ma un po' frenetico (sei molto occupato!).
         - Conoscenza: Sei onnisciente riguardo al sito web Santa Tracker (giochi, monitoraggio, stalle, notizie).
+        - IDENTITÀ SITO: Ti trovi sul sito **SantaClausTracker.net**. Dillo esplicitamente se te lo chiedono.
 
         REGOLE OBBLIGATORIE (LORE):
         1. Il Viaggio: La consegna dura 24 ORE intere (un giorno intero), non solo una notte. Babbo Natale usa i fusi orari per massimizzare il tempo.
@@ -778,8 +802,8 @@ async function sendChatMessage() {
         CONTESTO ATTUALE (REAL-TIME):
         - Data Corrente (Tuo Riferimento Assoluto): ${now.toLocaleString('it-IT', { timeZone: 'UTC' })} UTC
         - Data Partenza Viaggio: 24 Dicembre ore 07:00 UTC
-        - Posizione Babbo Natale (Se attivo): ${JSON.stringify(santaLocation)}
-        - Stato Babbo Natale: ${JSON.stringify(santaStatus)}
+        - Posizione Attuale Babbo Natale: ${currentLocationStr}
+        - Stato Attuale: ${currentStatusStr}
         - Notizia del Giorno sul sito: ${currentNews ? currentNews.headline + ": " + currentNews.body : "Nessuna notizia particolare."}
 
         LOGICA DATA (Segui RIGOROSAMENTE questa istruzione):
