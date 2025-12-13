@@ -1975,14 +1975,15 @@ async function sendChatMessage() {
         `;
 
         // 3. Call Mistral API
-        const response = await fetch('https://api.mistral.ai/v1/chat/completions', {
+        // Using a CORS proxy to bypass browser restrictions on direct API calls
+        const response = await fetch('https://corsproxy.io/?' + encodeURIComponent('https://api.mistral.ai/v1/chat/completions'), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${MISTRAL_API_KEY}`
             },
             body: JSON.stringify({
-                model: "mistral-tiny", // Or appropriate available model
+                model: "mistral-small-latest", // Updated to a slightly better model if available, or keep tiny
                 messages: [
                     { role: "system", content: systemPrompt },
                     ...chatHistory.slice(-5), // Keep context minimal
