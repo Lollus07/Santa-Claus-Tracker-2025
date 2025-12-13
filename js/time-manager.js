@@ -58,6 +58,27 @@ const TimeManager = {
              console.log("TimeAPI failed", e);
         }
 
+        // Try Site Server Header (HEAD request)
+        // This is very reliable as it uses the server hosting the site.
+        try {
+            console.log("Trying site server time...");
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000);
+            const response = await fetch(window.location.href, { method: 'HEAD', signal: controller.signal });
+            clearTimeout(timeoutId);
+
+            const dateHeader = response.headers.get('Date');
+            if (dateHeader) {
+                const serverTime = new Date(dateHeader).getTime();
+                if (!isNaN(serverTime)) {
+                    console.log("Synced via Server Header");
+                    return serverTime;
+                }
+            }
+        } catch (e) {
+            console.log("Site Server Time failed", e);
+        }
+
         throw new Error("All time APIs failed");
     },
 
