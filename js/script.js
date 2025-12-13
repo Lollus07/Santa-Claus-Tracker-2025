@@ -87,6 +87,7 @@ function initApp() {
     initElfChat();
 
     // Hide the loading screen after a delay
+    // Ensure this runs even if there were errors above
     setTimeout(() => {
         const loadingScreen = document.getElementById('loading-screen');
         if (loadingScreen) {
@@ -176,23 +177,14 @@ function initDayNightCycle() {
     moon.addEventListener('click', toggle);
     sun.addEventListener('click', toggle);
 
-    // Disable transitions initially to prevent "flying" effect on load
-    moon.style.transition = 'none';
-    sun.style.transition = 'none';
-    body.style.transition = 'none';
-
+    // Set initial state without disabling/re-enabling transitions roughly
+    // This prevents layout instability on some browsers during reload
     const currentHour = TimeManager.getNow().getHours();
-    if (currentHour >= 19 || currentHour < 6) setNight(); else setDay();
-
-    // Force reflow
-    void moon.offsetWidth;
-    void sun.offsetWidth;
-    void body.offsetWidth;
-
-    // Restore transitions
-    moon.style.transition = '';
-    sun.style.transition = '';
-    body.style.transition = '';
+    if (currentHour >= 19 || currentHour < 6) {
+        setNight();
+    } else {
+        setDay();
+    }
 }
 
 // --- Snow ---
