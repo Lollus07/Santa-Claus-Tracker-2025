@@ -736,12 +736,13 @@ async function sendChatMessage() {
     try {
         // 1. Fetch Context Data
         const [santaLocationRaw, santaStatusRaw] = await Promise.all([
-            fetch('https://api.npoint.io/c71f47d6f9762105a5d0').then(r => r.json()).catch(() => ({ route: [] })),
+            fetch('https://api.npoint.io/c71f47d6f9762105a5d0').then(r => r.json()).catch(() => ({ destinations: [] })),
             fetch('https://api.npoint.io/eb3721d8fea303e7f102').then(r => r.json()).catch(() => ({ states: [] }))
         ]);
 
         const currentNews = getLatestNews();
         const now = TimeManager.getNow();
+        const nowTs = now.getTime();
 
         // --- Smart Data Processing ---
         const currentYear = now.getFullYear();
@@ -750,25 +751,42 @@ async function sendChatMessage() {
 
         // Find Current Location
         let currentLocationStr = "Polo Nord (In preparazione)";
-        if (isJourneyActive && santaLocationRaw.route) {
-            // Find the last stop where departure time is past
-            const nowTs = now.getTime();
-            const currentStop = santaLocationRaw.route.filter(stop => stop.departure <= nowTs).pop();
+        const destinations = santaLocationRaw.destinations || [];
+
+        if (destinations.length > 0) {
+            // Find if currently at a stop (Landed)
+            const currentStop = destinations.find(d => nowTs >= d.arrival && nowTs < d.departure);
+
             if (currentStop) {
-                currentLocationStr = `${currentStop.city}, ${currentStop.region}`;
+                currentLocationStr = `Atterrato a ${currentStop.city}, ${currentStop.region}`;
             } else {
-                currentLocationStr = "In volo dal Polo Nord";
+                // Not at a stop, check flight status
+                const lastDeparted = destinations.filter(d => d.departure <= nowTs).pop(); // Assumes sorted by time
+                const nextStop = destinations.find(d => d.arrival > nowTs);
+
+                if (lastDeparted && nextStop) {
+                    currentLocationStr = `In volo da ${lastDeparted.city} verso ${nextStop.city}`;
+                } else if (lastDeparted) {
+                    currentLocationStr = "In volo (Ritorno al Polo Nord)";
+                } else {
+                    currentLocationStr = "Polo Nord (In attesa della partenza)";
+                }
             }
         }
 
         // Find Current Status
         let currentStatusStr = "Gli elfi stanno lavorando duramente.";
-        if (santaStatusRaw.states) {
-             const nowTs = now.getTime();
+        if (santaStatusRaw.states && santaStatusRaw.states.length > 0) {
              // Find last status with timestamp <= now
-             const currentStatusObj = santaStatusRaw.states.filter(s => s.timestamp <= nowTs).pop();
+             // Sort just in case
+             const sortedStates = santaStatusRaw.states.sort((a, b) => a.timestamp - b.timestamp);
+             const currentStatusObj = sortedStates.filter(s => s.timestamp <= nowTs).pop();
+
              if (currentStatusObj) {
                  currentStatusStr = currentStatusObj.status;
+             } else {
+                 // If no status found (too early), take the first one available
+                 currentStatusStr = sortedStates[0].status;
              }
         }
 
@@ -777,7 +795,7 @@ async function sendChatMessage() {
 
         let dateLogicInstruction = "";
         if (isJourneyActive) {
-            dateLogicInstruction = "OGGI È IL GIORNO! Babbo Natale è partito! Sei al settimo cielo dall'emozione. Commenta la sua posizione attuale.";
+            dateLogicInstruction = "OGGI È IL GIORNO! Babbo Natale è partito! Sei al settimo cielo dall'emozione. Commenta la sua posizione attuale usando i dati forniti.";
         } else if (daysLeft === 0) {
              dateLogicInstruction = "È il 24 Dicembre ma Babbo Natale NON è ancora partito. Mancano poche ore! Stiamo facendo gli ultimi preparativi. C'è molta tensione positiva.";
         } else {
@@ -799,12 +817,17 @@ async function sendChatMessage() {
         3. Babbo Natale: È uno spirito reale ed eterno. Porta regali solo ai bambini buoni.
         4. Pre-monitoraggio: Inizia il 24 Dicembre alle 08:00 CET.
 
-        CONTESTO ATTUALE (REAL-TIME):
+        CONTESTO ATTUALE (REAL-TIME - RISPETTA QUESTI DATI):
         - Data Corrente (Tuo Riferimento Assoluto): ${now.toLocaleString('it-IT', { timeZone: 'UTC' })} UTC
         - Data Partenza Viaggio: 24 Dicembre ore 07:00 UTC
         - Posizione Attuale Babbo Natale: ${currentLocationStr}
         - Stato Attuale: ${currentStatusStr}
         - Notizia del Giorno sul sito: ${currentNews ? currentNews.headline + ": " + currentNews.body : "Nessuna notizia particolare."}
+
+        LOGICA DATA (Segui RIGOROSAMENTE questa istruzione):
+        ${dateLogicInstruction}
+
+        Rispondi alla domanda dell'utente in modo conciso ma magico. Usa le informazioni su Posizione e Stato fornite qui sopra se richieste.
 
         LOGICA DATA (Segui RIGOROSAMENTE questa istruzione):
         ${dateLogicInstruction}
