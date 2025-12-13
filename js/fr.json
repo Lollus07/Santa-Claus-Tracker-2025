@@ -87,6 +87,15 @@
     "quizInstructions": "Testez vos connaissances sur Noël !",
     "g2048GameTitle": "2048 de Noël",
     "g2048Instructions": "Utilisez les touches fléchées ou balayez pour fusionner les tuiles !",
+    "chatWithElfLabel": "Chat avec l'Elfe",
+    "chatTitle": "Chat avec l'Elfe en Chef",
+    "chatOnline": "En ligne",
+    "chatPlaceholder": "Demandez quelque chose à l'Elfe...",
+    "sendChat": "Envoyer",
+    "elfName": "Elfe en Chef",
+    "elfGreeting": "Ho ho ho ! Je suis l'Elfe en Chef. Posez-moi toutes vos questions sur le Père Noël ou le village !",
+    "chatLoading": "L'Elfe écrit...",
+    "chatError": "L'Elfe est très occupé en ce moment. Réessayez plus tard !",
     "simon": {
         "watch": "Regardez la séquence...",
         "repeat": "Répétez la séquence !"

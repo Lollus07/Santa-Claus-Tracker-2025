@@ -87,6 +87,15 @@
     "quizInstructions": "Teste dein Weihnachtswissen!",
     "g2048GameTitle": "Weihnachts-2048",
     "g2048Instructions": "Benutze die Pfeiltasten oder wische, um die Kacheln zu vereinen!",
+    "chatWithElfLabel": "Chat mit dem Elf",
+    "chatTitle": "Chat mit dem Oberelf",
+    "chatOnline": "Online",
+    "chatPlaceholder": "Frag den Elf etwas...",
+    "sendChat": "Senden",
+    "elfName": "Oberelf",
+    "elfGreeting": "Ho ho ho! Ich bin der Oberelf. Frag mich alles über den Weihnachtsmann oder das Dorf!",
+    "chatLoading": "Der Elf schreibt...",
+    "chatError": "Der Elf ist gerade sehr beschäftigt. Versuche es später noch einmal!",
     "simon": {
         "watch": "Beobachte die Sequenz...",
         "repeat": "Wiederhole die Sequenz!"

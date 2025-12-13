@@ -87,6 +87,15 @@
     "quizInstructions": "¡Pon a prueba tus conocimientos navideños!",
     "g2048GameTitle": "2048 Navideño",
     "g2048Instructions": "¡Usa las teclas de flecha o desliza para unir las fichas!",
+    "chatWithElfLabel": "Chat con el Elfo",
+    "chatTitle": "Chat con el Elfo Jefe",
+    "chatOnline": "En línea",
+    "chatPlaceholder": "Pregúntale algo al Elfo...",
+    "sendChat": "Enviar",
+    "elfName": "Elfo Jefe",
+    "elfGreeting": "¡Jo jo jo! Soy el Elfo Jefe. ¡Pregúntame cualquier cosa sobre Papá Noel o el pueblo!",
+    "chatLoading": "El Elfo está escribiendo...",
+    "chatError": "El Elfo está muy ocupado en este momento. ¡Inténtalo de nuevo más tarde!",
     "simon": {
         "watch": "Observa la secuencia...",
         "repeat": "¡Repite la secuencia!"

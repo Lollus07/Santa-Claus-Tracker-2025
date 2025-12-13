@@ -87,6 +87,7 @@ function initApp() {
     initG2048Game();
     initStackerGame();
     initSnowballGame();
+    initElfChat();
 
     // App specific countdown is handled in app.js, but we can reuse updateCountdown if elements exist
     // updateCountdown(); // This looks for desktop/mobile elements which might not be present or have different IDs
@@ -247,6 +248,14 @@ function openModal(modalId) {
     if (modalId === 'g2048GameModal' && !g2048Game.gameStarted) { g2048Game.start(); }
     if (modalId === 'stackerModal' && !stackerGame.isRunning) { stackerGame.showStartScreen(); }
     if (modalId === 'snowballModal' && !snowballGame.isRunning) { snowballGame.showStartScreen(); }
+
+    if (modalId === 'chatModal') {
+        initElfChat();
+        const messagesContainer = document.getElementById('chat-messages');
+        if (messagesContainer && messagesContainer.children.length === 0) {
+             addChatMessage('elf', translations.elfGreeting || "Ho ho ho! I'm the Head Elf. Ask me anything about Santa or the village!");
+        }
+    }
 
     const iframe = modal.querySelector('iframe');
     if (iframe && iframe.dataset.src && iframe.src !== iframe.dataset.src) {
@@ -807,11 +816,6 @@ function initWhacGame() { whacGame.init(); }
 // is similar to the above. The logic is self-contained.
 // However, since I need to write the file, I MUST include them.
 
-// (Abbreviated for brevity in this thought trace, but will be full in the tool call)
-// Wait, I must provide the FULL content for `create_file`.
-// I will copy the rest of the game logic from the previous `read_file` response now.
-
-// [START OF PASTE FROM PREVIOUS READ_FILE]
 const primoGame = {
     gameInProgress: false, playerHand: [], cpuHand: [], deck: [], discardPile: [],
     currentPlayer: 'player', currentColor: '',
@@ -1853,14 +1857,162 @@ function getLatestNews(showAlert = false) {
     const newsData = translations.dailyNews;
     const currentNews = newsData[dateKey] || newsData.default;
     const formattedDate = new Intl.DateTimeFormat(currentLang, { day: 'numeric', month: 'long', year: 'numeric' }).format(today);
-    document.getElementById('news-date').textContent = formattedDate;
-    document.getElementById('news-headline').textContent = currentNews.headline;
-    document.getElementById('news-body').textContent = currentNews.body;
+
+    const newsDateEl = document.getElementById('news-date');
+    if (newsDateEl) newsDateEl.textContent = formattedDate;
+
+    const newsHeadlineEl = document.getElementById('news-headline');
+    if (newsHeadlineEl) newsHeadlineEl.textContent = currentNews.headline;
+
+    const newsBodyEl = document.getElementById('news-body');
+    if (newsBodyEl) newsBodyEl.textContent = currentNews.body;
+
     if (showAlert) showCustomAlert("newsUpdated");
+
+    return currentNews;
 }
 function showReindeerFact() {
     const factElement = document.getElementById('reindeerFact');
     if (!factElement || !translations.reindeerFacts) return;
     const facts = translations.reindeerFacts;
     factElement.innerHTML = `<p class="text-lg font-semibold">${facts[Math.floor(Math.random() * facts.length)]}</p>`;
+}
+
+// --- Elf Chat Logic ---
+let chatHistory = [];
+const MISTRAL_API_KEY = "Q4EVQFXowMZw3OMerKWORvcEllsDT3a0"; // API Key provided by user
+
+function initElfChat() {
+    const input = document.getElementById('chat-input');
+    const btn = document.getElementById('chat-send-btn');
+    if (!input || !btn) return;
+
+    input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendChatMessage();
+    });
+}
+
+function addChatMessage(sender, text) {
+    const messagesContainer = document.getElementById('chat-messages');
+    if (!messagesContainer) return;
+
+    const msgDiv = document.createElement('div');
+    msgDiv.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+
+    const bubble = document.createElement('div');
+    bubble.className = `max-w-[80%] p-3 rounded-2xl text-sm md:text-base ${
+        sender === 'user'
+        ? 'bg-blue-600 text-white rounded-tr-none'
+        : 'bg-green-100 text-gray-800 rounded-tl-none border border-green-200'
+    }`;
+    bubble.textContent = text;
+
+    msgDiv.appendChild(bubble);
+    messagesContainer.appendChild(msgDiv);
+
+    // Auto scroll
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const btn = document.getElementById('chat-send-btn');
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    // UI Update
+    input.value = '';
+    input.disabled = true;
+    btn.disabled = true;
+    addChatMessage('user', text);
+
+    // Show loading
+    const loadingId = 'chat-loading-' + Date.now();
+    const messagesContainer = document.getElementById('chat-messages');
+    const loadingDiv = document.createElement('div');
+    loadingDiv.id = loadingId;
+    loadingDiv.className = 'flex justify-start';
+    loadingDiv.innerHTML = `<div class="bg-gray-200 text-gray-500 text-xs p-2 rounded-full italic animate-pulse">${translations.chatLoading || "Thinking..."}</div>`;
+    messagesContainer.appendChild(loadingDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+    try {
+        // 1. Fetch Context Data
+        const [santaLocation, santaStatus] = await Promise.all([
+            fetch('https://api.npoint.io/c71f47d6f9762105a5d0').then(r => r.json()).catch(() => ({ status: "Unknown" })),
+            fetch('https://api.npoint.io/eb3721d8fea303e7f102').then(r => r.json()).catch(() => ({ status: "Busy" }))
+        ]);
+
+        const currentNews = getLatestNews();
+        const now = TimeManager.getNow();
+        const isChristmasEve = now.getMonth() === 11 && now.getDate() === 24;
+
+        // 2. Build System Prompt
+        const systemPrompt = `
+        Sei l'Elfo Capo Assistente di Babbo Natale. Rispondi SEMPRE nella lingua "${currentLang}".
+
+        PERSONA:
+        - Tono: Allegro, magico, saggio, ma un po' frenetico (sei molto occupato!).
+        - Conoscenza: Sei onnisciente riguardo al sito web Santa Tracker (giochi, monitoraggio, stalle, notizie).
+
+        REGOLE OBBLIGATORIE (LORE):
+        1. Il Viaggio: La consegna dura 24 ORE intere (un giorno intero), non solo una notte. Babbo Natale usa i fusi orari per massimizzare il tempo.
+        2. Il Volo: Le renne volano grazie a una POLVERE MAGICA, non aerodinamica.
+        3. Babbo Natale: È uno spirito reale ed eterno. Porta regali solo ai bambini buoni.
+        4. Pre-monitoraggio: Inizia il 24 Dicembre alle 08:00 CET.
+
+        CONTESTO ATTUALE (REAL-TIME):
+        - Data Utente: ${now.toLocaleString(currentLang)}
+        - Posizione Babbo Natale: ${JSON.stringify(santaLocation)}
+        - Stato Babbo Natale: ${JSON.stringify(santaStatus)}
+        - Notizia del Giorno sul sito: ${currentNews ? currentNews.headline + ": " + currentNews.body : "Nessuna notizia particolare."}
+
+        LOGICA DATA:
+        ${isChristmasEve ? 'OGGI È IL 24 DICEMBRE! La grande notte è arrivata! Mostra massima eccitazione.' : 'NON è ancora il 24 Dicembre. Dì che mancano giorni o che vi state preparando. NON dire che è oggi.'}
+
+        Rispondi alla domanda dell'utente in modo conciso ma magico.
+        `;
+
+        // 3. Call Mistral API
+        const response = await fetch('https://api.mistral.ai/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${MISTRAL_API_KEY}`
+            },
+            body: JSON.stringify({
+                model: "mistral-tiny", // Or appropriate available model
+                messages: [
+                    { role: "system", content: systemPrompt },
+                    ...chatHistory.slice(-5), // Keep context minimal
+                    { role: "user", content: text }
+                ],
+                temperature: 0.7,
+                max_tokens: 250
+            })
+        });
+
+        if (!response.ok) throw new Error('API Error');
+
+        const data = await response.json();
+        const reply = data.choices[0].message.content;
+
+        // Update history
+        chatHistory.push({ role: "user", content: text });
+        chatHistory.push({ role: "assistant", content: reply });
+
+        // Remove loading and add reply
+        document.getElementById(loadingId).remove();
+        addChatMessage('elf', reply);
+
+    } catch (error) {
+        console.error("Chat Error:", error);
+        document.getElementById(loadingId).remove();
+        addChatMessage('elf', translations.chatError || "Oh no! La magia della connessione ha avuto un intoppo. Riprova tra poco!");
+    } finally {
+        input.disabled = false;
+        btn.disabled = false;
+        input.focus();
+    }
 }

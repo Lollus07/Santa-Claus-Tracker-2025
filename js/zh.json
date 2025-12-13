@@ -87,6 +87,15 @@
     "quizInstructions": "测试你的圣诞知识！",
     "g2048GameTitle": "圣诞2048",
     "g2048Instructions": "使用方向键或滑动来合并方块！",
+    "chatWithElfLabel": "与精灵聊天",
+    "chatTitle": "与首席精灵聊天",
+    "chatOnline": "在线",
+    "chatPlaceholder": "问精灵一些事情...",
+    "sendChat": "发送",
+    "elfName": "首席精灵",
+    "elfGreeting": "嗬嗬嗬！我是首席精灵。问我任何关于圣诞老人或村庄的事情！",
+    "chatLoading": "精灵正在输入...",
+    "chatError": "精灵现在很忙。请稍后再试！",
     "simon": {
         "watch": "观察序列...",
         "repeat": "重复序列！"

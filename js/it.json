@@ -87,6 +87,15 @@
     "quizInstructions": "Metti alla prova la tua conoscenza del Natale!",
     "g2048GameTitle": "2048 Natalizio",
     "g2048Instructions": "Usa le frecce o scorri per unire le caselle!",
+    "chatWithElfLabel": "Chat con l'Elfo",
+    "chatTitle": "Chat con l'Elfo Capo",
+    "chatOnline": "Online",
+    "chatPlaceholder": "Chiedi qualcosa all'Elfo...",
+    "sendChat": "Invia",
+    "elfName": "Elfo Capo",
+    "elfGreeting": "Ciao! Sono l'Elfo Capo. Chiedimi pure tutto su Babbo Natale o sul villaggio!",
+    "chatLoading": "L'Elfo sta scrivendo...",
+    "chatError": "L'Elfo è molto occupato al momento. Riprova tra poco!",
     "simon": {
         "watch": "Osserva la sequenza...",
         "repeat": "Ripeti la sequenza!"

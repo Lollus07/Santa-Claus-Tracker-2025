@@ -87,6 +87,15 @@
     "quizInstructions": "Test your Christmas knowledge!",
     "g2048GameTitle": "Christmas 2048",
     "g2048Instructions": "Use arrow keys or swipe to merge tiles!",
+    "chatWithElfLabel": "Chat with Elf",
+    "chatTitle": "Chat with Head Elf",
+    "chatOnline": "Online",
+    "chatPlaceholder": "Ask the Elf something...",
+    "sendChat": "Send",
+    "elfName": "Head Elf",
+    "elfGreeting": "Ho ho ho! I'm the Head Elf. Ask me anything about Santa or the village!",
+    "chatLoading": "The Elf is typing...",
+    "chatError": "The Elf is very busy right now. Try again later!",
     "simon": {
         "watch": "Watch the sequence...",
         "repeat": "Repeat the sequence!"
