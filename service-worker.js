@@ -18,7 +18,6 @@ self.addEventListener('install', (event) => {
         '/js/de.json',
         '/js/fr.json',
         '/js/zh.json',
-        'https://cdn.tailwindcss.com',
         'https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Merriweather:wght@400;700&display=swap'
       ]);
     })
@@ -40,9 +39,35 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  // Bypass cache for time synchronization requests to avoid interference
+  if (event.request.url.includes('worldtimeapi.org') ||
+      event.request.url.includes('timeapi.io') ||
+      event.request.url.includes('?t=')) {
+    event.respondWith(
+      fetch(event.request).catch((error) => {
+         // Silently fail network requests without crashing the SW promise
+         console.log('SW: Network fetch failed for ' + event.request.url);
+         // Return a 503 Service Unavailable or similar to client
+         return new Response('Network Error', { status: 503, statusText: 'Service Unavailable' });
+      })
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((response) => {
-      return response || fetch(event.request);
+      // If cache hit, return it. If not, fetch from network.
+      // If network fails, return a basic error response or let it fail?
+      // "Uncaught (in promise)" usually means the promise rejected.
+      // We can catch it here too.
+      return response || fetch(event.request).catch((error) => {
+          // console.error('SW Fetch failed:', error);
+          // throw error; // Re-throw if we want standard behavior, or suppress.
+          // For now, let's just return a 404/503 response if offline to avoid the scary red error?
+          // But that might break image loading error handling in the app.
+          // Better to just let it fail but maybe log it.
+          throw error;
+      });
     })
   );
 });
