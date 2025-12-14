@@ -9,19 +9,20 @@ const TimeManager = {
 
     async init() {
         console.log("TimeManager: Initializing...");
-        try {
-            const serverTime = await this.fetchServerTime();
-            // Calculate offset: Server Time - Performance Time
-            this.realOffset = serverTime - performance.now();
-            this.activeOffset = this.realOffset;
-            this.synced = true;
-            console.log("TimeManager: Synced with server. Offset:", this.activeOffset);
-        } catch (error) {
-            console.warn("TimeManager: Sync failed, falling back to initial system time.", error);
-            // Fallback: Use the system time captured at load (initialSystemTime)
-            this.realOffset = this.initialSystemTime - this.initialPerformanceTime;
-            this.activeOffset = this.realOffset;
-            this.synced = false;
+
+        while (!this.synced) {
+            try {
+                const serverTime = await this.fetchServerTime();
+                // Calculate offset: Server Time - Performance Time
+                this.realOffset = serverTime - performance.now();
+                this.activeOffset = this.realOffset;
+                this.synced = true;
+                console.log("TimeManager: Synced with server. Offset:", this.activeOffset);
+            } catch (error) {
+                console.warn("TimeManager: Sync failed. Retrying in 2 seconds...", error);
+                // Do NOT fall back to system time. Wait and retry.
+                await new Promise(resolve => setTimeout(resolve, 2000));
+            }
         }
     },
 
@@ -64,7 +65,14 @@ const TimeManager = {
             console.log("Trying site server time...");
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 3000);
-            const response = await fetch(window.location.href, { method: 'HEAD', signal: controller.signal });
+
+            // Append random query param and use no-store to bypass cache
+            const cacheBuster = '?t=' + new Date().getTime();
+            const response = await fetch(window.location.href + cacheBuster, {
+                method: 'HEAD',
+                signal: controller.signal,
+                cache: 'no-store'
+            });
             clearTimeout(timeoutId);
 
             const dateHeader = response.headers.get('Date');
@@ -83,6 +91,10 @@ const TimeManager = {
     },
 
     getNow() {
+        if (!this.synced) {
+            console.warn("TimeManager: getNow called before sync!");
+             return new Date(this.initialSystemTime + (performance.now() - this.initialPerformanceTime));
+        }
         return new Date(this.activeOffset + performance.now());
     },
 
