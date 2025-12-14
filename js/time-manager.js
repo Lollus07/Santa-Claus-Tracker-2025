@@ -2,6 +2,7 @@ const TimeManager = {
     realOffset: 0,
     activeOffset: 0,
     synced: false,
+    disabled: false,
 
     // Initial system time reference to protect against clock changes if sync fails
     initialSystemTime: Date.now(),
@@ -9,6 +10,14 @@ const TimeManager = {
 
     async init() {
         console.log("TimeManager: Initializing...");
+
+        if (localStorage.getItem('santa_time_manager_disabled') === 'true') {
+            console.warn("TimeManager: Fully DISABLED by user settings. Using raw system time.");
+            this.disabled = true;
+            this.synced = false;
+            return;
+        }
+
         try {
             const serverTime = await this.fetchServerTime();
             // Calculate offset: Server Time - Performance Time
@@ -83,6 +92,9 @@ const TimeManager = {
     },
 
     getNow() {
+        if (this.disabled) {
+            return new Date();
+        }
         return new Date(this.activeOffset + performance.now());
     },
 
