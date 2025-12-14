@@ -87,19 +87,19 @@
         #moon {
             top: 5%;
             right: 15%;
-            transform: translateY(150vh); /* Parte fuori schermo di default */
+            display: none; /* Parte nascosto di default */
         }
         #sun {
             top: 5%;
             left: 15%;
-            transform: translateY(0); /* Parte visibile di default */
+            display: block; /* Parte visibile di default */
             text-shadow: 0 0 15px #fde047;
         }
         body.night #moon {
-            transform: translateY(0); /* Sale */
+            display: block; /* Appare di notte */
         }
         body.night #sun {
-            transform: translateY(150vh); /* Scende */
+            display: none; /* Sparisce di notte */
         }
 
         /* Stile Desktop */
