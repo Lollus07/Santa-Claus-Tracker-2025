@@ -2,6 +2,7 @@ const TimeManager = {
     realOffset: 0,
     activeOffset: 0,
     synced: false,
+    disabled: false,
 
     // Initial system time reference to protect against clock changes if sync fails
     initialSystemTime: Date.now(),
@@ -9,6 +10,14 @@ const TimeManager = {
 
     async init() {
         console.log("TimeManager: Initializing...");
+
+        if (localStorage.getItem('santa_time_manager_disabled') === 'true') {
+            console.warn("TimeManager: Fully DISABLED by user settings. Using raw system time.");
+            this.disabled = true;
+            this.synced = false;
+            return;
+        }
+
         try {
             const serverTime = await this.fetchServerTime();
             // Calculate offset: Server Time - Performance Time
@@ -58,10 +67,34 @@ const TimeManager = {
              console.log("TimeAPI failed", e);
         }
 
+        // Try Site Server Header (HEAD request)
+        // This is very reliable as it uses the server hosting the site.
+        try {
+            console.log("Trying site server time...");
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000);
+            const response = await fetch(window.location.href, { method: 'HEAD', signal: controller.signal });
+            clearTimeout(timeoutId);
+
+            const dateHeader = response.headers.get('Date');
+            if (dateHeader) {
+                const serverTime = new Date(dateHeader).getTime();
+                if (!isNaN(serverTime)) {
+                    console.log("Synced via Server Header");
+                    return serverTime;
+                }
+            }
+        } catch (e) {
+            console.log("Site Server Time failed", e);
+        }
+
         throw new Error("All time APIs failed");
     },
 
     getNow() {
+        if (this.disabled) {
+            return new Date();
+        }
         return new Date(this.activeOffset + performance.now());
     },
 

@@ -87,19 +87,19 @@
         #moon {
             top: 5%;
             right: 15%;
-            transform: translateY(150vh); /* Parte fuori schermo di default */
+            display: none; /* Parte nascosto di default */
         }
         #sun {
             top: 5%;
             left: 15%;
-            transform: translateY(0); /* Parte visibile di default */
+            display: block; /* Parte visibile di default */
             text-shadow: 0 0 15px #fde047;
         }
         body.night #moon {
-            transform: translateY(0); /* Sale */
+            display: block; /* Appare di notte */
         }
         body.night #sun {
-            transform: translateY(150vh); /* Scende */
+            display: none; /* Sparisce di notte */
         }
 
         /* Stile Desktop */
@@ -112,6 +112,13 @@
             background: linear-gradient(to top, #e0e0e0, #ffffff);
             box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
             z-index: 2; /* Sopra sole/luna */
+            transition: none !important;
+            transform: translateZ(0);
+            pointer-events: none;
+        }
+        #carousel-container {
+            transform: translateZ(0);
+            will-change: transform;
         }
         .building-container {
             position: relative;
@@ -443,9 +450,17 @@
         📲 <span class="ml-2 hidden md:inline">Download App</span>
     </button>
 
-    <!-- Tracker Comparison Floating Button -->
-    <div class="hidden lg:flex fixed bottom-6 right-6 z-50 flex-col items-center animate-bounce-slow group cursor-pointer" onclick="openModal('trackersComparisonModal')">
+    <!-- Chat with Elf Floating Button (Bottom Left) -->
+    <div class="fixed bottom-6 left-6 z-50 flex-col items-center animate-bounce-slow group cursor-pointer" onclick="openModal('chatModal')">
         <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full mb-1 shadow-lg border border-white" data-key="newLabel">Novità!</span>
+        <button class="skeu-button btn-green w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-xl hover:scale-110 transition-transform border-4 border-green-800 relative">
+            🧝
+            <span class="absolute top-0 right-0 w-4 h-4 bg-red-500 rounded-full border-2 border-white animate-pulse"></span>
+        </button>
+    </div>
+
+    <!-- Tracker Comparison Floating Button (Moved to Bottom Right, No Badge) -->
+    <div class="hidden lg:flex fixed bottom-6 right-6 z-50 flex-col items-center group cursor-pointer" onclick="openModal('trackersComparisonModal')">
         <button class="skeu-button btn-yellow-bright w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-xl hover:scale-110 transition-transform border-4 border-yellow-600">
             🆚
         </button>
@@ -986,6 +1001,36 @@
         </div>
     </div>
 
+    <!-- Chat Modal -->
+    <div id="chatModal" class="hidden fixed inset-0 modal-backdrop flex items-center justify-center z-50 p-4">
+        <div class="modal-content text-gray-800 p-0 rounded-lg w-full max-w-md h-[80vh] flex flex-col overflow-hidden bg-white border-4 border-green-800">
+            <!-- Chat Header -->
+            <div class="bg-green-700 text-white p-4 flex items-center justify-between shadow-md">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-2xl border-2 border-green-500">🧝</div>
+                    <div>
+                        <h2 class="title-font text-xl font-bold leading-none" data-key="chatTitle">Chat with Head Elf</h2>
+                        <span class="text-xs text-green-200 flex items-center gap-1"><span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> <span data-key="chatOnline">Online</span></span>
+                    </div>
+                </div>
+                <button onclick="closeModal('chatModal')" class="text-white hover:text-green-200 text-2xl">&times;</button>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-messages" class="flex-grow p-4 overflow-y-auto bg-gray-100 christmas-scrollbar flex flex-col gap-3">
+                <!-- Messages will be injected here -->
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="p-3 bg-white border-t border-gray-200 flex gap-2 items-center">
+                <input type="text" id="chat-input" class="flex-grow p-2 border border-gray-300 rounded-full focus:outline-none focus:border-green-500 transition-colors" data-key-placeholder="chatPlaceholder" placeholder="Ask something...">
+                <button id="chat-send-btn" onclick="sendChatMessage()" class="skeu-button btn-green w-10 h-10 rounded-full flex items-center justify-center p-0 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                    ➤
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div id="custom-alert" class="hidden fixed top-5 right-5 bg-green-600 text-white p-4 rounded-lg shadow-2xl z-50 opacity-0 transform -translate-y-10">
         <p id="custom-alert-message"></p>
     </div>
@@ -1044,7 +1089,6 @@
     </div>
 
     <script src="js/time-manager.js"></script>
-    <script src="js/debug-mode.js"></script>
     <script src="js/script.js" defer></script>
     <script>
         // PWA Install Logic

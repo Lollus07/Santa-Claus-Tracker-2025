@@ -1,6 +1,6 @@
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open('santa-tracker-v1').then((cache) => {
+    caches.open('santa-tracker-v2').then((cache) => {
       return cache.addAll([
         '/app/index.html',
         '/app/css/style.css',
@@ -11,8 +11,30 @@ self.addEventListener('install', (event) => {
         '/index.html',
         '/js/script.js',
         '/js/time-manager.js',
-        '/js/debug-mode.js'
+        '/js/debug-mode.js',
+        '/js/en.json',
+        '/js/it.json',
+        '/js/es.json',
+        '/js/de.json',
+        '/js/fr.json',
+        '/js/zh.json',
+        'https://cdn.tailwindcss.com',
+        'https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Merriweather:wght@400;700&display=swap'
       ]);
+    })
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((cacheNames) => {
+      return Promise.all(
+        cacheNames.map((cacheName) => {
+          if (cacheName !== 'santa-tracker-v2') {
+            return caches.delete(cacheName);
+          }
+        })
+      );
     })
   );
 });

@@ -35,6 +35,7 @@
              </button>
 
              <!-- Game Icons -->
+             <button onclick="openModal('chatModal')" class="app-icon-btn btn-green relative overflow-visible"><span class="text-4xl">🧝</span><span class="text-xs mt-1" data-key="chatWithElfLabel">Chat Elf</span><span class="absolute -top-2 -right-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border border-white animate-pulse" data-key="newLabel">Novità!</span></button>
              <button onclick="openModal('stablesModal')" class="app-icon-btn btn-brown"><span class="text-4xl">🦌</span><span class="text-xs mt-1" data-key="stablesLabel">Stables</span></button>
              <button onclick="openModal('newsModal')" class="app-icon-btn btn-red"><span class="text-4xl">📰</span><span class="text-xs mt-1" data-key="newsLabel">News</span></button>
              <button onclick="openModal('postOfficeModal')" class="app-icon-btn btn-blue"><span class="text-4xl">💌</span><span class="text-xs mt-1" data-key="postOfficeLabel">Post</span></button>
@@ -55,6 +56,36 @@
     </div>
 
     <!-- Modals -->
+    <!-- Chat Modal -->
+    <div id="chatModal" class="hidden fixed inset-0 modal-backdrop z-50">
+        <div class="modal-content w-full h-full bg-white flex flex-col p-0">
+             <!-- Chat Header -->
+             <div class="bg-green-700 text-white p-4 flex items-center justify-between shadow-md flex-shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-2xl border-2 border-green-500">🧝</div>
+                    <div>
+                        <h2 class="title-font text-xl font-bold leading-none" data-key="chatTitle">Chat with Head Elf</h2>
+                        <span class="text-xs text-green-200 flex items-center gap-1"><span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> <span data-key="chatOnline">Online</span></span>
+                    </div>
+                </div>
+                <button onclick="closeModal('chatModal')" class="text-white hover:text-green-200 text-2xl">&times;</button>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-messages" class="flex-grow p-4 overflow-y-auto bg-gray-100 christmas-scrollbar flex flex-col gap-3">
+                <!-- Messages will be injected here -->
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="p-3 bg-white border-t border-gray-200 flex gap-2 items-center flex-shrink-0 pb-6 md:pb-3">
+                <input type="text" id="chat-input" class="flex-grow p-3 border border-gray-300 rounded-full focus:outline-none focus:border-green-500 transition-colors text-gray-800" data-key-placeholder="chatPlaceholder" placeholder="Ask something...">
+                <button id="chat-send-btn" onclick="sendChatMessage()" class="skeu-button btn-green w-12 h-12 rounded-full flex items-center justify-center p-0 shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                    ➤
+                </button>
+            </div>
+        </div>
+    </div>
+
     <div id="snakeGameModal" class="hidden fixed inset-0 modal-backdrop z-50">
         <div class="modal-content w-full max-w-lg text-gray-800 p-4 flex flex-col items-center justify-center">
             <h2 class="title-font text-4xl font-bold mb-4 text-center text-green-900" data-key="snakeGameTitle">Christmas Snake</h2>
@@ -362,7 +393,6 @@
 
     <script src="js/app.js"></script>
     <script src="js/time-manager.js"></script>
-    <script src="js/debug-mode.js"></script>
     <!-- We load the main script, but will need to ensure it handles the new structure -->
     <script src="js/script.js" defer></script>
 </body>

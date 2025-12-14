@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa Tracker Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        /* Simple Checkbox Style */
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+        .checkbox-input {
+            width: 1.5rem;
+            height: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 class="text-2xl font-bold mb-6 text-gray-800 text-center">Settings</h1>
+
+        <div class="checkbox-container">
+            <label for="time-sync-checkbox" class="text-gray-700 font-medium cursor-pointer">Disable Time Synchronization</label>
+            <input type="checkbox" id="time-sync-checkbox" class="checkbox-input">
+        </div>
+
+        <p class="text-xs text-gray-500 mb-6">
+            If enabled, the app will use your device's local time instead of synchronizing with the server (NTP/WorldTimeAPI). Useful for debugging or offline testing.
+        </p>
+
+        <div class="text-center">
+             <a href="index.html" class="text-blue-600 hover:underline">← Back to Tracker</a>
+        </div>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('time-sync-checkbox');
+        const STORAGE_KEY = 'santa_time_manager_disabled';
+
+        // Load saved state
+        const isDisabled = localStorage.getItem(STORAGE_KEY) === 'true';
+        checkbox.checked = isDisabled;
+
+        // Save state on change
+        checkbox.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                localStorage.setItem(STORAGE_KEY, 'true');
+            } else {
+                localStorage.removeItem(STORAGE_KEY);
+            }
+        });
+    </script>
+</body>
+</html>
