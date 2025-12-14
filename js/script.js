@@ -28,10 +28,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     const supportedLangs = ['en', 'it', 'fr', 'de', 'es', 'zh'];
     const langToLoad = supportedLangs.includes(userLang) ? userLang : 'en';
 
-    // Initialize TimeManager
-    await TimeManager.init();
-
-    await loadTranslations(langToLoad);
+    // Parallelize initialization
+    await Promise.all([
+        TimeManager.init(),
+        loadTranslations(langToLoad)
+    ]);
 
     // After translations are loaded, initialize everything else
     initApp();
@@ -86,17 +87,14 @@ function initApp() {
     initSnowballGame();
     initElfChat();
 
-    // Hide the loading screen after a delay
-    // Ensure this runs even if there were errors above
-    setTimeout(() => {
-        const loadingScreen = document.getElementById('loading-screen');
-        if (loadingScreen) {
-            loadingScreen.style.opacity = '0';
-            setTimeout(() => {
-                loadingScreen.style.display = 'none';
-            }, 500);
-        }
-    }, 500);
+    // Hide the loading screen immediately when ready
+    const loadingScreen = document.getElementById('loading-screen');
+    if (loadingScreen) {
+        loadingScreen.style.opacity = '0';
+        setTimeout(() => {
+            loadingScreen.style.display = 'none';
+        }, 500); // Transition duration
+    }
 }
 
 

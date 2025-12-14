@@ -35,10 +35,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     const supportedLangs = ['en', 'it', 'fr', 'de', 'es', 'zh'];
     const langToLoad = supportedLangs.includes(userLang) ? userLang : 'en';
 
-    // Initialize TimeManager (Path needs to be corrected in HTML import, here we assume it's loaded globally)
-    await TimeManager.init();
-
-    await loadTranslations(langToLoad);
+    // Parallelize initialization
+    await Promise.all([
+        TimeManager.init(),
+        loadTranslations(langToLoad)
+    ]);
 
     // After translations are loaded, initialize everything else
     initApp();
