@@ -323,7 +323,14 @@
         "mode2d": "2D Mode",
         "distanceFromYou": "Distance from you",
         "distanceTraveled": "Distance Traveled",
-        "distanceFormat": "{dist} km"
+        "distanceFormat": "{dist} km",
+        "etaTitle": "Your Estimated Arrival",
+        "santaInArea": "Santa is in your area!",
+        "santaComing": "Santa is coming! Get ready!",
+        "etaMinutes": "Estimated arrival in about {minutes} minutes",
+        "etaHours": "Estimated arrival in about {hours} hours",
+        "etaHoursHalf": "Estimated arrival in about {hours} hours and a half",
+        "mode3dLocked": "3D Mode unlocks when Santa departs!"
     },
     "it": {
         "travelingTo": "In Viaggio Verso",
@@ -352,7 +359,14 @@
         "mode2d": "Modalità 2D",
         "distanceFromYou": "Distanza da te",
         "distanceTraveled": "Distanza Percorsa",
-        "distanceFormat": "{dist} km"
+        "distanceFormat": "{dist} km",
+        "etaTitle": "Tuo Arrivo Stimato",
+        "santaInArea": "Babbo Natale è nella tua zona!",
+        "santaComing": "Babbo Natale sta arrivando! Preparati!",
+        "etaMinutes": "Arrivo stimato tra circa {minutes} minuti",
+        "etaHours": "Arrivo stimato tra circa {hours} ore",
+        "etaHoursHalf": "Arrivo stimato tra circa {hours} ore e mezza",
+        "mode3dLocked": "La modalità 3D si sbloccherà alla partenza di Babbo Natale!"
     },
     "es": {
         "travelingTo": "Viajando a",
@@ -381,7 +395,14 @@
         "mode2d": "Modo 2D",
         "distanceFromYou": "Distancia de ti",
         "distanceTraveled": "Distancia Recorrida",
-        "distanceFormat": "{dist} km"
+        "distanceFormat": "{dist} km",
+        "etaTitle": "Tu Llegada Estimada",
+        "santaInArea": "¡Santa Claus está en tu zona!",
+        "santaComing": "¡Santa Claus ya viene! ¡Prepárate!",
+        "etaMinutes": "Llegada estimada en unos {minutes} minutos",
+        "etaHours": "Llegada estimada en unas {hours} horas",
+        "etaHoursHalf": "Llegada estimada en unas {hours} horas y media",
+        "mode3dLocked": "¡El modo 3D se desbloqueará cuando Santa parta!"
     },
     "fr": {
         "travelingTo": "En route vers",
@@ -410,7 +431,14 @@
         "mode2d": "Mode 2D",
         "distanceFromYou": "Distance de vous",
         "distanceTraveled": "Distance Parcourue",
-        "distanceFormat": "{dist} km"
+        "distanceFormat": "{dist} km",
+        "etaTitle": "Votre Arrivée Estimée",
+        "santaInArea": "Le Père Noël est dans votre région !",
+        "santaComing": "Le Père Noël arrive ! Préparez-vous !",
+        "etaMinutes": "Arrivée estimée dans environ {minutes} minutes",
+        "etaHours": "Arrivée estimée dans environ {hours} heures",
+        "etaHoursHalf": "Arrivée estimée dans environ {hours} heures et demie",
+        "mode3dLocked": "Le mode 3D se débloquera au départ du Père Noël !"
     },
     "de": {
         "travelingTo": "Reist nach",
@@ -439,7 +467,14 @@
         "mode2d": "2D-Modus",
         "distanceFromYou": "Entfernung von dir",
         "distanceTraveled": "Zurückgelegte Strecke",
-        "distanceFormat": "{dist} km"
+        "distanceFormat": "{dist} km",
+        "etaTitle": "Deine geschätzte Ankunftszeit",
+        "santaInArea": "Der Weihnachtsmann ist in deiner Nähe!",
+        "santaComing": "Der Weihnachtsmann kommt! Mach dich bereit!",
+        "etaMinutes": "Geschätzte Ankunft in etwa {minutes} Minuten",
+        "etaHours": "Geschätzte Ankunft in etwa {hours} Stunden",
+        "etaHoursHalf": "Geschätzte Ankunft in etwa {hours}einhalb Stunden",
+        "mode3dLocked": "Der 3D-Modus wird freigeschaltet, wenn der Weihnachtsmann abfliegt!"
     },
     "zh": {
         "travelingTo": "前往",
@@ -468,7 +503,14 @@
         "mode2d": "2D 模式",
         "distanceFromYou": "距离你",
         "distanceTraveled": "已行驶距离",
-        "distanceFormat": "{dist} km"
+        "distanceFormat": "{dist} km",
+        "etaTitle": "您的预计到达时间",
+        "santaInArea": "圣诞老人就在您所在的区域！",
+        "santaComing": "圣诞老人来了！做好准备！",
+        "etaMinutes": "预计约 {minutes} 分钟后到达",
+        "etaHours": "预计约 {hours} 小时后到达",
+        "etaHoursHalf": "预计约 {hours} 个半小时后到达",
+        "mode3dLocked": "3D 模式将在圣诞老人出发时解锁！"
     }
 };
         function t(key) { return translations[lang][key] || translations['en'][key]; }
@@ -1728,6 +1770,8 @@
         }
         const santaStatusData = allSantaStatusData[lang] || allSantaStatusData['en'];
         const cetDeadline = new Date('2025-12-24T08:00:00+01:00').getTime();
+        const threeDUnlockTime = new Date('2025-12-24T12:00:00+01:00').getTime();
+
         function initMusic() {
             const musicToggleBtn = document.getElementById('music-toggle-btn');
             const audio = document.getElementById('background-music');
@@ -1802,6 +1846,13 @@
             }
         }
         function toggleViewMode() {
+            // Check lock
+            const now = TimeManager.getNow().getTime();
+            if (now < threeDUnlockTime) {
+                alert(t('mode3dLocked'));
+                return;
+            }
+
             is3DMode = !is3DMode;
             if (is3DMode) {
                 initCesium(); // Initialize on first click
@@ -1823,13 +1874,16 @@
                 }
                 mapContainer.style.display = 'block';
                 globeContainer.style.display = 'none';
-                toggle3DButton.textContent = '3D';
+                // Button text update handled in updateUIText/loop
+                // toggle3DButton.textContent = '3D'; // Removed to let update loop handle it with lock
                 toggle3DButton.title = t('mode3d');
                 map.dragging.disable(); // Keep consistent with followSanta state
                  if (!followSanta) {
                     map.dragging.enable();
                 }
             }
+            // Trigger UI update immediately to reflect button text change
+            updateUIText();
         }
         async function fetchAndUpdateTemperature(lat, lon) {
             const apiUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current_weather=true`;
@@ -1858,7 +1912,22 @@
             currentDestinationElement.textContent = t('loading');
             toggleFollowButton.title = t('toggleFollowOn');
             document.getElementById('temperature-button').title = t('temperature');
-            toggle3DButton.title = t('mode3d');
+            document.getElementById('eta-title').textContent = t('etaTitle');
+
+            // 3D Button Lock Visuals
+            const now = TimeManager.getNow().getTime();
+            if (now < threeDUnlockTime) {
+                toggle3DButton.innerHTML = '🔒<br><span style="font-size:0.7em">3D</span>';
+                toggle3DButton.title = t('mode3dLocked');
+            } else {
+                 if (is3DMode) {
+                    toggle3DButton.textContent = '2D';
+                    toggle3DButton.title = t('mode2d');
+                 } else {
+                    toggle3DButton.textContent = '3D';
+                    toggle3DButton.title = t('mode3d');
+                 }
+            }
         }
         function updateSantaStatus(now) {
             if (!santaStatusData?.states) return t('offline');
@@ -1883,22 +1952,22 @@
         }
         function formatEtaMessage(minutes) {
             if (minutes <= 0) {
-                return "Babbo Natale è nella tua zona!";
+                return t('santaInArea');
             }
             if (minutes <= 30) {
-                return "Babbo Natale sta arrivando! Preparati!";
+                return t('santaComing');
             }
             if (minutes <= 60) {
-                return `Arrivo stimato tra circa ${Math.round(minutes)} minuti`;
+                return t('etaMinutes').replace('{minutes}', Math.round(minutes));
             }
             const hours = Math.floor(minutes / 60);
             const remainingMinutes = minutes % 60;
             if (remainingMinutes < 15) {
-                return `Arrivo stimato tra circa ${hours} ore`;
+                return t('etaHours').replace('{hours}', hours);
             } else if (remainingMinutes < 45) {
-                return `Arrivo stimato tra circa ${hours} ore e mezza`;
+                return t('etaHoursHalf').replace('{hours}', hours);
             } else {
-                return `Arrivo stimato tra circa ${hours + 1} ore`;
+                return t('etaHours').replace('{hours}', hours + 1);
             }
         }
         function updateUserETA(now, dest, userLoc) {
@@ -2137,8 +2206,8 @@
         }
         async function main() {
             await TimeManager.init();
+            updateUIText(); // Called after TimeManager init to ensure correct time check
             initGeolocation();
-            updateUIText();
             createSnowflakes();
             createSantaMarker(); // 2D
             initMusic();
