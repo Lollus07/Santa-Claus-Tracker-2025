@@ -42,8 +42,22 @@ const NotificationsManager = (function() {
         return R * c;
     }
 
+    function registerServiceWorker() {
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js')
+                .then(registration => {
+                    console.log('Service Worker Registered (NotificationsManager):', registration.scope);
+                })
+                .catch(error => {
+                    console.error('Service Worker Registration Failed (NotificationsManager):', error);
+                });
+        }
+    }
+
     async function requestPermission() {
         if (!('Notification' in window)) return false;
+
+        registerServiceWorker(); // Ensure SW is registered
 
         const result = await Notification.requestPermission();
         if (result === 'granted') {
@@ -78,8 +92,9 @@ const NotificationsManager = (function() {
             const reg = await navigator.serviceWorker.ready;
             const notificationOptions = {
                 body: body,
-                icon: '/app/icon-192.svg',
-                badge: '/app/icon-192.svg',
+                // Use absolute path or root-relative path for icons
+                icon: 'app/icon-192.svg',
+                badge: 'app/icon-192.svg',
                 vibrate: [200, 100, 200],
                 tag: 'santa-tracker-' + Date.now(),
                 data: {
