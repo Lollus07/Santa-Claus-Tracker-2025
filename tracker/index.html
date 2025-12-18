@@ -103,6 +103,35 @@
         }
         .snowflake{position:absolute;top:-5%;color:#fff;font-size:1.5em;animation:fall linear infinite;opacity:0.6;text-shadow:0 0 5px rgba(255,255,255,0.5);z-index:5;}
         @keyframes fall{to{transform:translateY(105vh);opacity:0}}
+
+        /* Loading Bar Styles */
+        .loading-bar-container {
+            width: 80%;
+            max-width: 300px;
+            height: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 2px solid #f0e68c;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px auto 0;
+            box-shadow: 0 0 10px rgba(240, 230, 140, 0.3);
+            position: relative;
+        }
+        .loading-bar-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #228b22, #32cd32); /* Green gradient */
+            /* Transition removed for JS-controlled smooth animation */
+            transition: none;
+            box-shadow: 0 0 5px #32cd32;
+        }
+        #loading-status-text {
+            margin-top: 10px;
+            color: #f0e68c;
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 1.5em;
+            min-height: 1.5em;
+        }
     </style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/cesium/1.133.0/Widgets/widgets.css" rel="stylesheet">
@@ -113,10 +142,12 @@
     <div id="snow-container"></div>
     <!-- Overlay Screens -->
     <div id="loading-screen" class="overlay-screen">
-        <div>
+        <div style="display: flex; flex-direction: column; align-items: center; width: 100%;">
             <h2 id="loading-title">Sincronizzazione con il Polo Nord...</h2>
-            <!-- Using a simple loader for now -->
-            <p class="text-2xl animate-pulse">🎄...Loading...🎄</p>
+            <div class="loading-bar-container">
+                <div id="loading-bar-fill" class="loading-bar-fill"></div>
+            </div>
+            <p id="loading-status-text">Attendere prego...</p>
         </div>
     </div>
     <div id="preflight-countdown-screen" class="overlay-screen hidden">
@@ -330,7 +361,14 @@
         "etaMinutes": "Estimated arrival in about {minutes} minutes",
         "etaHours": "Estimated arrival in about {hours} hours",
         "etaHoursHalf": "Estimated arrival in about {hours} hours and a half",
-        "mode3dLocked": "3D Mode unlocks when Santa departs!"
+        "mode3dLocked": "3D Mode unlocks when Santa departs!",
+        "loadingTitle": "Synchronizing with North Pole...",
+        "loadingWait": "Please wait...",
+        "loadingStarting": "System startup...",
+        "loadingSync": "Synchronizing clock...",
+        "loadingReindeer": "Contacting reindeer...",
+        "loadingRoute": "Calculating route...",
+        "loadingReady": "Ready for takeoff!"
     },
     "it": {
         "travelingTo": "In Viaggio Verso",
@@ -366,7 +404,14 @@
         "etaMinutes": "Arrivo stimato tra circa {minutes} minuti",
         "etaHours": "Arrivo stimato tra circa {hours} ore",
         "etaHoursHalf": "Arrivo stimato tra circa {hours} ore e mezza",
-        "mode3dLocked": "La modalità 3D si sbloccherà alla partenza di Babbo Natale!"
+        "mode3dLocked": "La modalità 3D si sbloccherà alla partenza di Babbo Natale!",
+        "loadingTitle": "Sincronizzazione con il Polo Nord...",
+        "loadingWait": "Attendere prego...",
+        "loadingStarting": "Avvio sistemi...",
+        "loadingSync": "Sincronizzazione orologio...",
+        "loadingReindeer": "Contattando le renne...",
+        "loadingRoute": "Elaborazione rotta...",
+        "loadingReady": "Pronti al decollo!"
     },
     "es": {
         "travelingTo": "Viajando a",
@@ -402,7 +447,14 @@
         "etaMinutes": "Llegada estimada en unos {minutes} minutos",
         "etaHours": "Llegada estimada en unas {hours} horas",
         "etaHoursHalf": "Llegada estimada en unas {hours} horas y media",
-        "mode3dLocked": "¡El modo 3D se desbloqueará cuando Santa parta!"
+        "mode3dLocked": "¡El modo 3D se desbloqueará cuando Santa parta!",
+        "loadingTitle": "Sincronizando con el Polo Norte...",
+        "loadingWait": "Por favor espere...",
+        "loadingStarting": "Iniciando sistemas...",
+        "loadingSync": "Sincronizando reloj...",
+        "loadingReindeer": "Contactando renos...",
+        "loadingRoute": "Calculando ruta...",
+        "loadingReady": "¡Listos para el despegue!"
     },
     "fr": {
         "travelingTo": "En route vers",
@@ -438,7 +490,14 @@
         "etaMinutes": "Arrivée estimée dans environ {minutes} minutes",
         "etaHours": "Arrivée estimée dans environ {hours} heures",
         "etaHoursHalf": "Arrivée estimée dans environ {hours} heures et demie",
-        "mode3dLocked": "Le mode 3D se débloquera au départ du Père Noël !"
+        "mode3dLocked": "Le mode 3D se débloquera au départ du Père Noël !",
+        "loadingTitle": "Synchronisation avec le Pôle Nord...",
+        "loadingWait": "Veuillez patienter...",
+        "loadingStarting": "Démarrage du système...",
+        "loadingSync": "Synchronisation de l'horloge...",
+        "loadingReindeer": "Contact avec les rennes...",
+        "loadingRoute": "Calcul de l'itinéraire...",
+        "loadingReady": "Prêt au décollage !"
     },
     "de": {
         "travelingTo": "Reist nach",
@@ -474,7 +533,14 @@
         "etaMinutes": "Geschätzte Ankunft in etwa {minutes} Minuten",
         "etaHours": "Geschätzte Ankunft in etwa {hours} Stunden",
         "etaHoursHalf": "Geschätzte Ankunft in etwa {hours}einhalb Stunden",
-        "mode3dLocked": "Der 3D-Modus wird freigeschaltet, wenn der Weihnachtsmann abfliegt!"
+        "mode3dLocked": "Der 3D-Modus wird freigeschaltet, wenn der Weihnachtsmann abfliegt!",
+        "loadingTitle": "Synchronisiere mit dem Nordpol...",
+        "loadingWait": "Bitte warten...",
+        "loadingStarting": "Systemstart...",
+        "loadingSync": "Synchronisiere Uhr...",
+        "loadingReindeer": "Kontaktiere Rentiere...",
+        "loadingRoute": "Berechne Route...",
+        "loadingReady": "Bereit zum Abflug!"
     },
     "zh": {
         "travelingTo": "前往",
@@ -510,7 +576,14 @@
         "etaMinutes": "预计约 {minutes} 分钟后到达",
         "etaHours": "预计约 {hours} 小时后到达",
         "etaHoursHalf": "预计约 {hours} 个半小时后到达",
-        "mode3dLocked": "3D 模式将在圣诞老人出发时解锁！"
+        "mode3dLocked": "3D 模式将在圣诞老人出发时解锁！",
+        "loadingTitle": "正在与北极同步...",
+        "loadingWait": "请稍候...",
+        "loadingStarting": "系统启动中...",
+        "loadingSync": "正在同步时钟...",
+        "loadingReindeer": "正在联系驯鹿...",
+        "loadingRoute": "正在计算路线...",
+        "loadingReady": "准备起飞！"
     }
 };
         function t(key) { return translations[lang][key] || translations['en'][key]; }
@@ -1901,7 +1974,7 @@
         function updateUIText() {
             document.documentElement.lang = lang;
             document.title = "Santa Tracker";
-            document.getElementById('loading-title').textContent = t('syncing');
+            // document.getElementById('loading-title').textContent = t('syncing'); // Keep Italian HTML default
             document.getElementById('preflight-title').textContent = t('trackingBegins');
             document.getElementById('countdown-label-days').textContent = t('days');
             document.getElementById('countdown-label-hours').textContent = t('hours');
@@ -2131,11 +2204,12 @@
                     presentsToShow = current.presentsDelivered || 0;
                 }
             }
-            if (!loadingScreenHidden && destNameText !== t('loading')) {
-                loadingScreen.classList.add('hidden'); 
-                loadingScreenHidden = true;
-            }
-            if (loadingScreenHidden) {
+            // Loading screen hiding is now handled in main()
+            // if (!loadingScreenHidden && destNameText !== t('loading')) {
+            //    loadingScreen.classList.add('hidden');
+            //    loadingScreenHidden = true;
+            // }
+            if (true) { // Always update UI behind the scenes
                 updateUserETA(now, dest, userLocation);
                 destinationTitleElement.textContent = destTitleText;
                 currentDestinationElement.textContent = destNameText;
@@ -2204,22 +2278,144 @@
             }
             requestAnimationFrame(updateSantaPosition);
         }
+        // Animation State
+        let targetProgress = 0;
+        let currentProgress = 0;
+        let progressAnimationId;
+
+        function updateLoadingBar() {
+            // "più lento, non deve arrivare finchè non si è caricato il successivo"
+            // We use a much smaller factor (0.005 instead of 0.05) for a very slow approach.
+            let diff = targetProgress - currentProgress;
+
+            // Only move if we are not at the target
+            if (diff > 0) {
+                // Acceleration: 5% of distance per frame (Smoother than 10%).
+                // Large diff = Fast movement (Acceleration). Small diff = Slow movement (Asymptotic waiting).
+                let step = diff * 0.05;
+
+                // Ensure a tiny minimum movement so it looks alive
+                if (step < 0.05) step = 0.05;
+
+                currentProgress += step;
+
+                // Hard clamp: never exceed target
+                if (currentProgress > targetProgress) currentProgress = targetProgress;
+
+                const bar = document.getElementById('loading-bar-fill');
+                if (bar) bar.style.width = `${currentProgress}%`;
+
+                progressAnimationId = requestAnimationFrame(updateLoadingBar);
+            } else if (targetProgress < 100) {
+                // "deve andare avanti lo stesso": Creep forward even if we reached the intermediate target
+                // Move slowly past the target (simulating estimated progress or just keeping it alive)
+                // but cap it so we don't accidentally finish (e.g., max target + 10%, but never >= 99%)
+
+                let limit = Math.min(targetProgress + 10, 99);
+                if (currentProgress < limit) {
+                    currentProgress += 0.1; // Faster creep
+                    const bar = document.getElementById('loading-bar-fill');
+                    if (bar) bar.style.width = `${currentProgress}%`;
+                }
+                progressAnimationId = requestAnimationFrame(updateLoadingBar);
+
+            } else if (targetProgress >= 100 && currentProgress < 100) {
+                 // Special handling for the final 100% trigger to ensure it completes
+                 currentProgress = 100;
+                 const bar = document.getElementById('loading-bar-fill');
+                 if (bar) bar.style.width = '100%';
+            } else {
+                // If we reached the target (diff <= 0), we stop.
+                // We do NOT creep past the target anymore.
+                // The loop effectively pauses here until setTargetProgress raises the target.
+                // However, to keep the loop checking for target updates (if we didn't use the setter trigger),
+                // we can just exit. The setter restarts the loop.
+            }
+        }
+
+        function setTargetProgress(percent, text) {
+            targetProgress = percent;
+            const status = document.getElementById('loading-status-text');
+            if (status && text) status.textContent = text;
+
+            // Ensure animation loop is running
+            cancelAnimationFrame(progressAnimationId);
+            updateLoadingBar();
+        }
+
         async function main() {
-            await TimeManager.init();
-            updateUIText(); // Called after TimeManager init to ensure correct time check
+            // Start the smooth animation loop
+            updateLoadingBar();
+
+            // Initial text update based on language
+            document.getElementById('loading-title').textContent = t('loadingTitle');
+            document.getElementById('loading-status-text').textContent = t('loadingWait');
+
+            setTargetProgress(10, t('loadingStarting'));
+
+            // Phase 1: Time Synchronization (0-20%)
+            try {
+                await TimeManager.init();
+            } catch (e) {
+                console.warn("TimeManager init warning:", e);
+            }
+            setTargetProgress(20, t('loadingSync'));
+
+            updateUIText();
             initGeolocation();
             createSnowflakes();
-            createSantaMarker(); // 2D
+            createSantaMarker();
             initMusic();
-            // Set initial follow mode state
+
             map.dragging.disable();
             toggleFollowButton.textContent = '🛰️';
             toggleFollowButton.title = t('toggleFollowOn');
             toggle3DButton.addEventListener('click', toggleViewMode);
             toggleFollowButton.addEventListener('click', toggleFollow);
-            fetch('https://api.npoint.io/c71f47d6f9762105a5d0').then(res => res.json())
-            .then(data => {
+
+            setTargetProgress(25, t('loadingReindeer'));
+
+            // Phase 2: Fetch Data with Real Progress (25-100%)
+            try {
+                const response = await fetch('https://api.npoint.io/c71f47d6f9762105a5d0');
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                const contentLength = response.headers.get('content-length');
+                const total = contentLength ? parseInt(contentLength, 10) : 0;
+                let loaded = 0;
+
+                const reader = response.body.getReader();
+                const chunks = [];
+
+                setTargetProgress(30, t('loadingRoute'));
+
+                while (true) {
+                    const { done, value } = await reader.read();
+                    if (done) break;
+
+                    chunks.push(value);
+                    loaded += value.byteLength;
+
+                    // Update progress if we know the total size
+                    if (total > 0) {
+                        // Cap at 90% to ensure the final jump to 100% is visible
+                        const percent = Math.min(30 + (loaded / total) * 60, 90);
+                        setTargetProgress(percent, t('loadingRoute'));
+                    } else {
+                        // Fallback
+                        const estimatedTotal = 35000; // 35KB estimate
+                        const percent = Math.min(30 + (loaded / estimatedTotal) * 60, 90);
+                        setTargetProgress(percent, t('loadingRoute'));
+                    }
+                }
+
+                // Combine chunks into a single Blob/JSON
+                const blob = new Blob(chunks);
+                const text = await blob.text();
+                const data = JSON.parse(text);
+
                 if (!data.destinations?.length) throw new Error('No destinations found.');
+
                 let lastUnwrappedLng = 0;
                 data.destinations.forEach(dest => {
                     const l1 = lastUnwrappedLng;
@@ -2229,12 +2425,35 @@
                     lastUnwrappedLng = dest.unwrappedLng;
                 });
                 santaData = data;
+
+                // Start tracking logic (Calculate position)
                 updateSantaPosition();
-            }).catch(error => {
+
+                // Wait for the position calculation to produce a real location name
+                const checkReady = setInterval(() => {
+                    const currentText = currentDestinationElement.textContent;
+
+                    if (currentText !== t('loading') && currentText !== '...') {
+                        clearInterval(checkReady);
+
+                        // Only NOW set the bar to 100%
+                        setTargetProgress(100, t('loadingReady'));
+
+                        // Give it time to visually fill to 100% via JS animation
+                        // The loop will handle the smoothing. We just wait enough time before hiding.
+                        setTimeout(() => {
+                            loadingScreen.classList.add('hidden');
+                            loadingScreenHidden = true;
+                            cancelAnimationFrame(progressAnimationId); // Stop animation
+                        }, 2000);
+                    }
+                }, 100);
+
+            } catch (error) {
                 console.error('Errore caricamento dati:', error);
                 loadingScreen.classList.add('hidden');
                 currentDestinationElement.textContent = t('connectionError');
-            });
+            }
         }
         main();
     </script>
