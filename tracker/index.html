@@ -1838,7 +1838,7 @@
                     map.dragging.disable();
                     if(santaMarker) {
                        const currentLatLng = santaMarker.getLatLng();
-                       map.setView(currentLatLng, 5, { animate: true, pan: { duration: 1 } });
+                       map.setView(currentLatLng, map.getZoom(), { animate: true, pan: { duration: 1 } });
                     }
                 } else {
                     map.dragging.enable();
@@ -2171,7 +2171,7 @@
                 const newLatLng = [currentLat, currentLng];
                 santaMarker.setLatLng(newLatLng);
                 if (followSanta && !is3DMode) {
-                    map.setView(newLatLng, 5, { animate: true, pan: { duration: 1 } });
+                    map.setView(newLatLng, map.getZoom(), { animate: true, pan: { duration: 1 } });
                 }
                 // Update 3D map
                 if (cesiumInitialized && sleighEntity) {
