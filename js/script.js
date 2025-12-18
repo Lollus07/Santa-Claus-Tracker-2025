@@ -38,6 +38,31 @@ document.addEventListener('DOMContentLoaded', async () => {
     initApp();
 });
 
+// Initialize Notifications on first user interaction to comply with browser policy
+// The user requested "the browser asks", but browsers block this on load.
+// We bind it to the first click anywhere.
+function triggerNotificationPermission() {
+    if (typeof NotificationsManager !== 'undefined') {
+        NotificationsManager.requestPermission().then(granted => {
+            if (granted) {
+                 // Permission granted or already granted
+                 console.log("Notification flow started");
+            }
+        });
+    }
+    document.removeEventListener('click', triggerNotificationPermission);
+    document.removeEventListener('touchstart', triggerNotificationPermission);
+}
+
+// Check if we already have permission, if so init immediately
+if (Notification.permission === 'granted' && typeof NotificationsManager !== 'undefined') {
+    NotificationsManager.init();
+} else {
+    // Otherwise wait for interaction
+    document.addEventListener('click', triggerNotificationPermission);
+    document.addEventListener('touchstart', triggerNotificationPermission);
+}
+
 async function loadTranslations(lang) {
     let response;
     try {

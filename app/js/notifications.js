@@ -76,19 +76,21 @@ const NotificationsManager = (function() {
 
         try {
             const reg = await navigator.serviceWorker.ready;
+            const notificationOptions = {
+                body: body,
+                icon: '/app/icon-192.svg',
+                badge: '/app/icon-192.svg',
+                vibrate: [200, 100, 200],
+                tag: 'santa-tracker-' + Date.now(),
+                data: {
+                    url: window.location.pathname.includes('/app/') ? '/app/' : '/'
+                }
+            };
+
             if (reg && reg.showNotification) {
-                await reg.showNotification(title, {
-                    body: body,
-                    icon: '/app/icon-192.svg',
-                    badge: '/app/icon-192.svg',
-                    vibrate: [200, 100, 200],
-                    tag: 'santa-tracker-' + Date.now()
-                });
+                await reg.showNotification(title, notificationOptions);
             } else {
-                new Notification(title, {
-                    body: body,
-                    icon: '/app/icon-192.svg'
-                });
+                new Notification(title, notificationOptions);
             }
         } catch (e) {
             console.error("Notification failed", e);
