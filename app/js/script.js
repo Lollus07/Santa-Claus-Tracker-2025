@@ -228,7 +228,7 @@ function openModal(modalId) {
     if (modalId === 'whacGameModal' && !whacGame.isRunning) { whacGame.showStartScreen(); }
     if (modalId === 'newsModal') { getLatestNews(); }
     // if (modalId === 'preTrackingModal') { displayPreTrackingTimes(); } // Not in app view list yet?
-    // if (modalId === 'trackersComparisonModal') { renderTrackerComparison(); } // Not in app view list yet?
+    if (modalId === 'trackersComparisonModal') { renderTrackerComparison(); }
     if (modalId === 'postOfficeModal') {
         document.getElementById('writeView')?.classList.remove('hidden');
         document.getElementById('checkView')?.classList.add('hidden');
@@ -1877,6 +1877,45 @@ function showReindeerFact() {
     if (!factElement || !translations.reindeerFacts) return;
     const facts = translations.reindeerFacts;
     factElement.innerHTML = `<p class="text-lg font-semibold">${facts[Math.floor(Math.random() * facts.length)]}</p>`;
+}
+
+function renderTrackerComparison() {
+    const grid = document.getElementById('trackers-grid');
+    if (!grid || !translations.trackerComparison) return;
+
+    const data = translations.trackerComparison;
+    const trackers = data.trackers;
+    const keys = ['google', 'norad', 'flightradar', 'santatrackernet', 'santaclaustracker', 'emailsanta', 'whereissanta', 'thesantatracker', 'santaupdate', 'holidaytracker', 'holidayflight', 'santasjourney'];
+
+    grid.innerHTML = '';
+
+    keys.forEach(key => {
+        const tracker = trackers[key];
+        if (!tracker) return;
+
+        const card = document.createElement('div');
+        card.className = "bg-white p-4 rounded-xl border-2 border-yellow-500 shadow-lg flex flex-col gap-3 relative overflow-hidden transition-transform hover:scale-[1.02]";
+
+        card.innerHTML = `
+            <div class="flex flex-col gap-2 h-full">
+                <h3 class="text-xl font-bold text-blue-900 title-font tracking-wide border-b border-gray-200 pb-2">${tracker.name}</h3>
+
+                <p class="text-sm text-gray-700 leading-relaxed flex-grow">"${tracker.desc}"</p>
+
+                <div class="mt-auto pt-2 space-y-3">
+                     <div class="bg-blue-50 p-2 rounded border border-blue-100">
+                        <span class="font-bold text-gray-500 block uppercase tracking-wider text-[10px] mb-1">${data.time}</span>
+                        <span class="text-blue-800 font-bold font-mono text-sm">${tracker.time}</span>
+                    </div>
+
+                    <a href="${tracker.url}" target="_blank" rel="noopener noreferrer" class="skeu-button btn-blue w-full text-center block no-underline text-white text-sm py-2">
+                        ${translations.visitSite || 'Visit Site'} 🔗
+                    </a>
+                </div>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
 }
 
 // --- Elf Chat Logic ---

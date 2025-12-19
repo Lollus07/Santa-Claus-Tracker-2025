@@ -1,21 +1,27 @@
 {
   "name": "Santa Claus Tracker",
-  "short_name": "SantaTracker",
-  "start_url": "./app/index.html",
+  "short_name": "Santa Tracker",
+  "start_url": "/app/index.html",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#1e4620",
   "theme_color": "#d4af37",
-  "orientation": "portrait",
+  "orientation": "any",
   "icons": [
     {
-      "src": "app/icon-192.svg",
+      "src": "favicon.ico",
       "sizes": "192x192",
-      "type": "image/svg+xml"
+      "type": "image/png"
     },
     {
-      "src": "app/icon-512.svg",
+      "src": "favicon.ico",
       "sizes": "512x512",
-      "type": "image/svg+xml"
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.ico",
+      "sizes": "any",
+      "type": "image/x-icon"
     }
   ]
 }
