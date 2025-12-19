@@ -27,9 +27,9 @@
 
     <!-- Scrollable Grid Area -->
     <div class="flex-grow overflow-y-auto p-6 z-10 christmas-scrollbar">
-        <div class="grid grid-cols-2 gap-6 pb-24">
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 pb-24 max-w-7xl mx-auto">
              <!-- Tracker Button (Large) -->
-             <button id="app-tracker-btn" onclick="openTrackerModal()" class="col-span-2 skeu-button btn-green h-28 flex flex-col md:flex-row items-center justify-center gap-2 text-3xl shadow-2xl rounded-2xl border-4 border-white/20 transform transition active:scale-95">
+             <button id="app-tracker-btn" onclick="openTrackerModal()" class="col-span-2 md:col-span-4 lg:col-span-6 skeu-button btn-green h-28 flex flex-col md:flex-row items-center justify-center gap-2 text-3xl shadow-2xl rounded-2xl border-4 border-white/20 transform transition active:scale-95">
                 <span class="text-5xl filter drop-shadow-lg">🚀</span>
                 <span class="title-font font-bold text-yellow-100" data-key="goToTracker">Track Santa</span>
              </button>
@@ -39,6 +39,7 @@
              <button onclick="openModal('stablesModal')" class="app-icon-btn btn-brown"><span class="text-4xl">🦌</span><span class="text-xs mt-1" data-key="stablesLabel">Stables</span></button>
              <button onclick="openModal('newsModal')" class="app-icon-btn btn-red"><span class="text-4xl">📰</span><span class="text-xs mt-1" data-key="newsLabel">News</span></button>
              <button onclick="openModal('postOfficeModal')" class="app-icon-btn btn-blue"><span class="text-4xl">💌</span><span class="text-xs mt-1" data-key="postOfficeLabel">Post</span></button>
+             <button onclick="openModal('trackersComparisonModal')" class="app-icon-btn btn-yellow-bright"><span class="text-4xl">🆚</span><span class="text-xs mt-1" data-key="trackersComparisonLabel">Comparison</span></button>
              <button onclick="openModal('snakeGameModal')" class="app-icon-btn btn-green"><span class="text-4xl">🐍</span><span class="text-xs mt-1" data-key="snakeLabel">Snake</span></button>
              <button onclick="openModal('giftGameModal')" class="app-icon-btn btn-brown"><span class="text-4xl">🎁</span><span class="text-xs mt-1" data-key="giftsLabel">Gifts</span></button>
              <button onclick="openModal('memoryGameModal')" class="app-icon-btn btn-blue"><span class="text-4xl">🤔</span><span class="text-xs mt-1" data-key="memoryLabel">Memory</span></button>
@@ -383,6 +384,26 @@
         <div class="modal-content w-full h-full p-0 relative overflow-hidden rounded-none border-0">
             <iframe id="forza4-iframe" src="about:blank" data-src="https://santaclaustracker.net/forza4/" class="w-full h-full border-0"></iframe>
             <button onclick="closeModal('forza4Modal')" class="skeu-button btn-red text-2xl w-12 h-12 flex items-center justify-center absolute top-6 right-6 z-10">&times;</button>
+        </div>
+    </div>
+
+    <!-- Tracker Comparison Modal -->
+    <div id="trackersComparisonModal" class="hidden fixed inset-0 modal-backdrop z-50">
+        <div class="modal-content w-full h-full bg-gradient-to-br from-red-50 to-green-50 text-gray-800 p-4 flex flex-col">
+            <div class="flex justify-between items-center mb-4 flex-shrink-0 relative">
+                 <h2 class="title-font text-3xl md:text-4xl font-bold text-center text-red-800 shadow-text w-full pt-2" data-key="trackerComparison.title">Santa Tracker Comparison</h2>
+                 <button onclick="closeModal('trackersComparisonModal')" class="skeu-button btn-red text-xl w-10 h-10 flex items-center justify-center rounded-full absolute top-0 right-0">&times;</button>
+            </div>
+
+            <div class="flex-grow overflow-y-auto pr-2 christmas-scrollbar">
+                <div id="trackers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-4">
+                    <!-- Dynamic content populated by JS -->
+                </div>
+            </div>
+
+            <div class="flex justify-center mt-4 flex-shrink-0">
+                <button onclick="closeModal('trackersComparisonModal')" class="skeu-button btn-gray" data-key="close">Close</button>
+            </div>
         </div>
     </div>
 
