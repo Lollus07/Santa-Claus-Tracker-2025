@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Santa Editor v2.6</title>
+    <title>Santa Editor v2.7</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
@@ -148,7 +148,7 @@
             <div class="p-6 pb-2 flex justify-between items-start">
                 <div>
                     <h1 class="text-3xl text-[var(--accent-color)] font-bold tracking-wide" data-i18n="appTitle">Santa Editor</h1>
-                    <p class="text-xs text-[var(--text-muted)] mt-1">v2.6 • <span data-i18n="by">by Royal Realm</span></p>
+                    <p class="text-xs text-[var(--text-muted)] mt-1">v2.7 • <span data-i18n="by">by Royal Realm</span></p>
                 </div>
                 <div class="flex space-x-2">
                     <button id="langToggle" class="w-10 h-10 rounded-full bg-[var(--input-bg)] hover:bg-black/10 dark:hover:bg-white/10 flex items-center justify-center transition-colors text-xl" title="Switch Language">
@@ -443,7 +443,7 @@
             function updateLanguageUI() {
                 langToggle.textContent = currentLang === 'it' ? '🇮🇹' : '🇬🇧';
                 document.documentElement.lang = currentLang;
-                document.title = translations[currentLang]['appTitle'] + ' v2.6';
+                document.title = translations[currentLang]['appTitle'] + ' v2.7';
                 document.querySelectorAll('[data-i18n]').forEach(el => {
                     const key = el.getAttribute('data-i18n');
                     if (translations[currentLang][key]) el.innerHTML = translations[currentLang][key]; 
@@ -484,17 +484,26 @@
                 
                 let raw = Array.isArray(data.destinations) ? data.destinations : Object.values(data.destinations);
                 
-                let processed = raw.map(s => ({
-                    id: Date.now() + Math.random(),
-                    city: s.city || "Unknown",
-                    lat: s.lat ?? s.location?.lat,
-                    lng: s.lng ?? s.location?.lng,
-                    unixarrival: s.unixarrival ?? (s.arrival / 1000),
-                    unixdeparture: s.unixdeparture ?? (s.departure ? s.departure / 1000 : null),
-                    presents: s.presentsDelivered || s.eggsdelivered || 0,
-                    region: s.region || "",
-                    country: s.countrycode || ""
-                })).filter(s => s.lat != null && s.lng != null);
+                let processed = raw.map(s => {
+                    // Create a copy preserving ALL original fields
+                    let stop = { ...s };
+                    
+                    // Add Internal ID (needed for drag/drop)
+                    stop.id = Date.now() + Math.random();
+                    
+                    // Normalize standard fields for editor usage
+                    // We check common aliases but keep data in sync
+                    stop.city = s.city || "Unknown";
+                    stop.lat = s.lat ?? s.location?.lat;
+                    stop.lng = s.lng ?? s.location?.lng;
+                    stop.unixarrival = s.unixarrival ?? (s.arrival ? Math.floor(s.arrival / 1000) : 0);
+                    stop.unixdeparture = s.unixdeparture ?? (s.departure ? Math.floor(s.departure / 1000) : null);
+                    stop.presents = s.presentsDelivered || s.eggsdelivered || 0;
+                    stop.region = s.region || "";
+                    stop.country = s.countrycode || "";
+                    
+                    return stop;
+                }).filter(s => s.lat != null && s.lng != null);
 
                 // Date Fixer
                 if (processed.length > 0) {
@@ -635,26 +644,18 @@
                 markers.clearLayers();
                 if (polyline) map.removeLayer(polyline);
                 
-                // Logic for Polyline AND Markers Crossing IDL (International Date Line)
                 const polylinePoints = [];
                 
                 stops.forEach((s, i) => {
-                    // 1. Calculate the continuous (wrapped) longitude
                     let currentLng = s.lng;
-                    
                     if (i > 0) {
                        const prevPointLng = polylinePoints[i-1][1]; 
                        let diff = currentLng - prevPointLng;
-                       
-                       // If jump is > 180 degrees, wrap around (e.g. crossing from +179 to -179)
                        while (diff > 180) { currentLng -= 360; diff -= 360; }
                        while (diff < -180) { currentLng += 360; diff += 360; }
                     }
-                    
-                    // Store coordinate for polyline AND next iteration calculation
                     polylinePoints.push([s.lat, currentLng]);
 
-                    // 2. Prepare Marker UI
                     const popup = `
                         <div class="text-sm">
                             <strong class="text-lg block mb-1 text-[var(--accent-color)] font-['Mountains_of_Christmas']">${i + 1}. ${s.city}</strong>
@@ -674,8 +675,6 @@
                         iconAnchor: [12, 12]
                     });
                     
-                    // 3. Add Marker at the WRAPPED coordinate (currentLng) instead of raw s.lng
-                    // This ensures the marker stays with the line when crossing the date line
                     markers.addLayer(L.marker([s.lat, currentLng], { icon }).bindPopup(popup));
                 });
 
@@ -711,7 +710,6 @@
             
             document.getElementById('cancelAddStopBtn').onclick = () => toggleModal('addStopModal', false);
             
-            // Geocoding
             document.getElementById('stopNameInput').addEventListener('blur', async function() {
                 const q = this.value;
                 if (!q) return;
@@ -722,11 +720,9 @@
                     if (data[0]) {
                         document.getElementById('stopLatInput').value = data[0].lat;
                         document.getElementById('stopLngInput').value = data[0].lon;
-                        
                         const addr = data[0].address || {};
                         document.getElementById('stopRegionInput').value = addr.state || addr.region || addr.county || '';
                         document.getElementById('stopCountryCodeInput').value = addr.country_code ? addr.country_code.toUpperCase() : ''; 
-                        
                         showToast(t('toastCoordsFound'));
                     } else {
                         showToast(t('toastCityNotFound'), 'error');
@@ -806,20 +802,46 @@
                 toggleModal('exportModal', false);
             };
 
+            // NEW EXPORT LOGIC: Preserves all original keys
             const cleanStop = (s, type) => {
-                if (type === 'array') {
-                    return {
-                        city: s.city, location: { lat: s.lat, lng: s.lng },
-                        arrival: s.unixarrival * 1000, departure: (s.unixdeparture || s.unixarrival) * 1000,
-                        presentsDelivered: s.presents, region: s.region, countrycode: s.country
-                    };
-                } else {
-                    return {
-                        city: s.city, lat: s.lat, lng: s.lng,
-                        unixarrival: s.unixarrival, unixdeparture: s.unixdeparture,
-                        eggsdelivered: s.presents, region: s.region, countrycode: s.country
-                    };
+                // 1. Shallow copy to keep all original fields (weather, photos, etc.)
+                let exportObj = { ...s };
+                
+                // 2. Remove purely internal editor fields
+                delete exportObj.id;
+                
+                // 3. Update common fields with current editor state
+                exportObj.city = s.city;
+                exportObj.region = s.region;
+                exportObj.countrycode = s.country;
+
+                // 4. Update known variations to ensure consistency
+                // If the object had 'presentsDelivered' originally, update it. 
+                // If it had 'eggsdelivered', update that too.
+                if (exportObj.hasOwnProperty('presentsDelivered')) exportObj.presentsDelivered = s.presents;
+                if (exportObj.hasOwnProperty('eggsdelivered')) exportObj.eggsdelivered = s.presents;
+                if (exportObj.hasOwnProperty('location')) exportObj.location = { lat: s.lat, lng: s.lng };
+                
+                // 5. Clean up our internal temporary aliases to not pollute the file
+                // (unless they happen to be part of the requested format)
+                delete exportObj.presents; 
+                delete exportObj.country;
+
+                // 6. Enforce format-specific structure
+                if (type === 'array') { // GST Format
+                    exportObj.location = { lat: s.lat, lng: s.lng };
+                    exportObj.arrival = s.unixarrival * 1000;
+                    exportObj.departure = (s.unixdeparture || s.unixarrival) * 1000;
+                    exportObj.presentsDelivered = s.presents;
+                } else { // TEBCC Format
+                    exportObj.lat = s.lat;
+                    exportObj.lng = s.lng;
+                    exportObj.unixarrival = s.unixarrival;
+                    exportObj.unixdeparture = s.unixdeparture;
+                    exportObj.eggsdelivered = s.presents;
                 }
+                
+                return exportObj;
             };
 
             document.getElementById('exportAsArrayBtn').onclick = () => download({ destinations: stops.map(s => cleanStop(s, 'array')) }, 'route_GST.json');
