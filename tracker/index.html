@@ -279,20 +279,44 @@
             }, false);
         }
 
+        // Helper per disegnare l'emoji su canvas e ottenere un'immagine (preserva i colori)
+        function createEmojiImage(emoji) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            ctx.font = '48px serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(emoji, 32, 34);
+            return canvas.toDataURL();
+        }
+
         // 3D Sleigh model "ropdolfo the reindeer and santa's sleigh" by aayala2606
         // is licensed under Creative Commons Attribution
         // http://creativecommons.org/licenses/by/4.0/
         // Source: https://sketchfab.com/3d-models/ropdolfo-the-reindeer-and-santas-sleigh-1b3a4a2ebb694640a9a33e7aef189214
         function createSleigh() {
             const modelUri = '../assets/scene.gltf';
+            // Distanza di commutazione molto più bassa: il modello 3D si vede solo da vicino (< 5km)
+            const switchDistance = 5000.0;
+
             sleighEntity = viewer.entities.add({
                 name: 'Sleigh',
                 position: santaPositionProperty || Cesium.Cartesian3.fromDegrees(0, 90, 7000),
                 orientation: sleighOrientationProperty || setupSleighOrientation(),
                 model: {
                     uri: modelUri,
-                    minimumPixelSize: 128,
-                    scale: 1.0
+                    // minimumPixelSize rimosso: il modello si rimpicciolisce naturalmente
+                    scale: 1.0,
+                    distanceDisplayCondition: new Cesium.DistanceDisplayCondition(0.0, switchDistance)
+                },
+                billboard: {
+                    image: createEmojiImage('🎅'),
+                    scale: 1.0,
+                    verticalOrigin: Cesium.VerticalOrigin.CENTER,
+                    horizontalOrigin: Cesium.HorizontalOrigin.CENTER,
+                    distanceDisplayCondition: new Cesium.DistanceDisplayCondition(switchDistance, Number.MAX_VALUE)
                 }
             });
         }
