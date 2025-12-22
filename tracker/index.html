@@ -545,7 +545,8 @@
         "loadingSync": "Synchronizing clock...",
         "loadingReindeer": "Contacting reindeer...",
         "loadingRoute": "Calculating route...",
-        "loadingReady": "Ready for takeoff!"
+        "loadingReady": "Ready for takeoff!",
+        "northPole": "North Pole"
     },
     "it": {
         "travelingTo": "In Viaggio Verso",
@@ -588,7 +589,8 @@
         "loadingSync": "Sincronizzazione orologio...",
         "loadingReindeer": "Contattando le renne...",
         "loadingRoute": "Elaborazione rotta...",
-        "loadingReady": "Pronti al decollo!"
+        "loadingReady": "Pronti al decollo!",
+        "northPole": "Polo Nord"
     },
     "es": {
         "travelingTo": "Viajando a",
@@ -631,7 +633,8 @@
         "loadingSync": "Sincronizando reloj...",
         "loadingReindeer": "Contactando renos...",
         "loadingRoute": "Calculando ruta...",
-        "loadingReady": "¡Listos para el despegue!"
+        "loadingReady": "¡Listos para el despegue!",
+        "northPole": "Polo Norte"
     },
     "fr": {
         "travelingTo": "En route vers",
@@ -674,7 +677,8 @@
         "loadingSync": "Synchronisation de l'horloge...",
         "loadingReindeer": "Contact avec les rennes...",
         "loadingRoute": "Calcul de l'itinéraire...",
-        "loadingReady": "Prêt au décollage !"
+        "loadingReady": "Prêt au décollage !",
+        "northPole": "Pôle Nord"
     },
     "de": {
         "travelingTo": "Reist nach",
@@ -717,7 +721,8 @@
         "loadingSync": "Synchronisiere Uhr...",
         "loadingReindeer": "Kontaktiere Rentiere...",
         "loadingRoute": "Berechne Route...",
-        "loadingReady": "Bereit zum Abflug!"
+        "loadingReady": "Bereit zum Abflug!",
+        "northPole": "Nordpol"
     },
     "zh": {
         "travelingTo": "前往",
@@ -760,7 +765,8 @@
         "loadingSync": "正在同步时钟...",
         "loadingReindeer": "正在联系驯鹿...",
         "loadingRoute": "正在计算路线...",
-        "loadingReady": "准备起飞！"
+        "loadingReady": "准备起飞！",
+        "northPole": "北极"
     }
 };
         function t(key) { return translations[lang][key] || translations['en'][key]; }
@@ -2044,6 +2050,15 @@
             });
             santaMarker = L.marker([90, 0], { icon: santaIcon, zIndexOffset: 1000 }).addTo(map);
         }
+        function createNorthPoleMarker() {
+            const northPoleIcon = L.divIcon({
+                html: '❄️',
+                className: 'text-6xl',
+                iconSize: [60, 60],
+                iconAnchor: [30, 30]
+            });
+            L.marker([84.6, 168], { icon: northPoleIcon, zIndexOffset: 500 }).addTo(map).bindTooltip(t('northPole'));
+        }
         function createSnowflakes() {
             const container = document.getElementById('snow-container');
             for (let i = 0; i < 50; i++) {
@@ -2524,6 +2539,7 @@
             initGeolocation();
             createSnowflakes();
             createSantaMarker();
+            createNorthPoleMarker();
             initMusic();
 
             map.dragging.disable();
