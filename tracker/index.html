@@ -379,10 +379,10 @@
                 });
 
                 // Q_Arrival
-                const qArrival = Cesium.Transforms.headingPitchRollQuaternion(stopPosition, new Cesium.HeadingPitchRoll(headingArrival, 0, 0));
+                const qArrival = Cesium.Transforms.headingPitchRollQuaternion(stopPosition, new Cesium.HeadingPitchRoll(headingArrival - Math.PI / 2.0, 0, 0));
 
                 // Q_Next
-                const qNext = Cesium.Transforms.headingPitchRollQuaternion(stopPosition, new Cesium.HeadingPitchRoll(headingNext, 0, 0));
+                const qNext = Cesium.Transforms.headingPitchRollQuaternion(stopPosition, new Cesium.HeadingPitchRoll(headingNext - Math.PI / 2.0, 0, 0));
 
                 // Add samples
                 rotationProperty.addSample(arrivalTime, qArrival);
