@@ -218,6 +218,7 @@
         let viewer;
         let sleighEntity;
         let santaPositionProperty; // La rotta interpolata
+        let sleighOrientationProperty; // L'orientamento della slitta
         let is3DMode = false; // To track the current mode
         let cesiumInitialized = false; // To track if 3D has been initialized
         const globeContainer = document.getElementById('globe-container');
@@ -287,7 +288,7 @@
             sleighEntity = viewer.entities.add({
                 name: 'Sleigh',
                 position: santaPositionProperty || Cesium.Cartesian3.fromDegrees(0, 90, 7000),
-                orientation: setupSleighOrientation(),
+                orientation: sleighOrientationProperty || setupSleighOrientation(),
                 model: {
                     uri: modelUri,
                     minimumPixelSize: 128,
@@ -335,6 +336,10 @@
             const altitude = 7000;
             const geodesic = new Cesium.EllipsoidGeodesic();
 
+            // Setup orientation property
+            sleighOrientationProperty = new Cesium.CompositeProperty();
+            const intervals = sleighOrientationProperty.intervals;
+
             for (let i = 0; i < destinations.length; i++) {
                 const dest = destinations[i];
                 const arrivalTime = Cesium.JulianDate.fromDate(new Date(dest.arrival));
@@ -346,8 +351,65 @@
                 // Add departure sample (stays still during stop)
                 santaPositionProperty.addSample(departureTime, stopPosition);
 
-                // Calculate flight path to next destination
+                // --- ORIENTAMENTO DURANTE LA SOSTA ---
+                let headingArrival = 0;
+                if (i > 0) {
+                    const prev = destinations[i-1];
+                    const p1 = Cesium.Cartographic.fromDegrees(prev.unwrappedLng, prev.location.lat);
+                    const p2 = Cesium.Cartographic.fromDegrees(dest.unwrappedLng, dest.location.lat);
+                    geodesic.setEndPoints(p1, p2);
+                    headingArrival = geodesic.endHeading;
+                }
+
+                let headingNext = headingArrival;
                 const nextDest = destinations[i + 1];
+
+                if (nextDest) {
+                    const p1 = Cesium.Cartographic.fromDegrees(dest.unwrappedLng, dest.location.lat);
+                    const p2 = Cesium.Cartographic.fromDegrees(nextDest.unwrappedLng, nextDest.location.lat);
+                    geodesic.setEndPoints(p1, p2);
+                    headingNext = geodesic.startHeading;
+                }
+
+                // Crea Property per la rotazione
+                const rotationProperty = new Cesium.SampledProperty(Cesium.Quaternion);
+                rotationProperty.setInterpolationOptions({
+                    interpolationDegree: 1,
+                    interpolationAlgorithm: Cesium.LinearApproximation
+                });
+
+                // Q_Arrival
+                const qArrival = Cesium.Transforms.headingPitchRollQuaternion(stopPosition, new Cesium.HeadingPitchRoll(headingArrival, 0, 0));
+
+                // Q_Next
+                const qNext = Cesium.Transforms.headingPitchRollQuaternion(stopPosition, new Cesium.HeadingPitchRoll(headingNext, 0, 0));
+
+                // Add samples
+                rotationProperty.addSample(arrivalTime, qArrival);
+
+                const rotationDuration = 5; // secondi
+                let rotationEndTime = Cesium.JulianDate.addSeconds(arrivalTime, rotationDuration, new Cesium.JulianDate());
+
+                if (Cesium.JulianDate.compare(rotationEndTime, departureTime) > 0) {
+                    rotationEndTime = departureTime;
+                }
+
+                rotationProperty.addSample(rotationEndTime, qNext);
+
+                if (Cesium.JulianDate.compare(rotationEndTime, departureTime) < 0) {
+                     rotationProperty.addSample(departureTime, qNext);
+                }
+
+                intervals.addInterval(new Cesium.TimeInterval({
+                    start: arrivalTime,
+                    stop: departureTime,
+                    isStartIncluded: true,
+                    isStopIncluded: false,
+                    data: rotationProperty
+                }));
+                // -------------------------------------
+
+                // Calculate flight path to next destination
                 if (nextDest) {
                     const startCoords = Cesium.Cartographic.fromDegrees(dest.unwrappedLng, dest.location.lat);
                     const endCoords = Cesium.Cartographic.fromDegrees(nextDest.unwrappedLng, nextDest.location.lat);
@@ -355,6 +417,19 @@
                     geodesic.setEndPoints(startCoords, endCoords);
                     const distance = geodesic.surfaceDistance;
                     const flightDuration = (new Date(nextDest.arrival).getTime() - new Date(dest.departure).getTime()) / 1000;
+
+                    const nextArrival = Cesium.JulianDate.fromDate(new Date(nextDest.arrival));
+
+                    // --- ORIENTAMENTO DURANTE IL VOLO ---
+                    const flightProp = new Cesium.VelocityOrientationProperty(santaPositionProperty);
+                    intervals.addInterval(new Cesium.TimeInterval({
+                        start: departureTime,
+                        stop: nextArrival,
+                        isStartIncluded: true,
+                        isStopIncluded: true,
+                        data: flightProp
+                    }));
+                    // ------------------------------------
 
                     // Sample every 10km or at least 20 points for high precision altitude
                     const numSamples = Math.max(20, Math.floor(distance / 10000));
@@ -376,7 +451,7 @@
             // Se l'entità esiste già (es. initCesium chiamato prima), aggiorniamola
             if (sleighEntity) {
                 sleighEntity.position = santaPositionProperty;
-                sleighEntity.orientation = setupSleighOrientation();
+                sleighEntity.orientation = sleighOrientationProperty;
             }
         }
         // --- Global Variables & State ---
