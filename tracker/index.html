@@ -217,6 +217,7 @@
         // --- CesiumJS Setup ---
         let viewer;
         let sleighEntity;
+        let santaPositionProperty; // La rotta interpolata
         let is3DMode = false; // To track the current mode
         let cesiumInitialized = false; // To track if 3D has been initialized
         const globeContainer = document.getElementById('globe-container');
@@ -263,6 +264,20 @@
             }
             cesiumInitialized = true;
         }
+        function setupSleighOrientation() {
+            if (!santaPositionProperty) return undefined;
+            const velProp = new Cesium.VelocityOrientationProperty(santaPositionProperty);
+            let lastOrientation;
+            return new Cesium.CallbackProperty((time, result) => {
+                const q = velProp.getValue(time, result);
+                if (q) {
+                    lastOrientation = q;
+                    return q;
+                }
+                return lastOrientation;
+            }, false);
+        }
+
         // 3D Sleigh model "ropdolfo the reindeer and santa's sleigh" by aayala2606
         // is licensed under Creative Commons Attribution
         // http://creativecommons.org/licenses/by/4.0/
@@ -271,7 +286,8 @@
             const modelUri = '../assets/scene.gltf';
             sleighEntity = viewer.entities.add({
                 name: 'Sleigh',
-                position: Cesium.Cartesian3.fromDegrees(0, 90, 500000), // Start at North Pole, high altitude
+                position: santaPositionProperty || Cesium.Cartesian3.fromDegrees(0, 90, 7000),
+                orientation: setupSleighOrientation(),
                 model: {
                     uri: modelUri,
                     minimumPixelSize: 128,
@@ -300,6 +316,68 @@
                 }
             });
             visitedLocations3D.add(name);
+        }
+
+        function buildSantaRoute(destinations) {
+            if (!destinations || destinations.length === 0) return;
+
+            console.log("Costruzione rotta Cesium...");
+            santaPositionProperty = new Cesium.SampledPositionProperty();
+            santaPositionProperty.forwardExtrapolationType = Cesium.ExtrapolationType.HOLD;
+            santaPositionProperty.backwardExtrapolationType = Cesium.ExtrapolationType.HOLD;
+
+            // Use Linear approximation with dense sampling to follow Earth's curvature
+            santaPositionProperty.setInterpolationOptions({
+                interpolationDegree: 1,
+                interpolationAlgorithm: Cesium.LinearApproximation
+            });
+
+            const altitude = 7000;
+            const geodesic = new Cesium.EllipsoidGeodesic();
+
+            for (let i = 0; i < destinations.length; i++) {
+                const dest = destinations[i];
+                const arrivalTime = Cesium.JulianDate.fromDate(new Date(dest.arrival));
+                const departureTime = Cesium.JulianDate.fromDate(new Date(dest.departure));
+
+                // Add arrival sample
+                const stopPosition = Cesium.Cartesian3.fromDegrees(dest.unwrappedLng, dest.location.lat, altitude);
+                santaPositionProperty.addSample(arrivalTime, stopPosition);
+                // Add departure sample (stays still during stop)
+                santaPositionProperty.addSample(departureTime, stopPosition);
+
+                // Calculate flight path to next destination
+                const nextDest = destinations[i + 1];
+                if (nextDest) {
+                    const startCoords = Cesium.Cartographic.fromDegrees(dest.unwrappedLng, dest.location.lat);
+                    const endCoords = Cesium.Cartographic.fromDegrees(nextDest.unwrappedLng, nextDest.location.lat);
+
+                    geodesic.setEndPoints(startCoords, endCoords);
+                    const distance = geodesic.surfaceDistance;
+                    const flightDuration = (new Date(nextDest.arrival).getTime() - new Date(dest.departure).getTime()) / 1000;
+
+                    // Sample every 10km or at least 20 points for high precision altitude
+                    const numSamples = Math.max(20, Math.floor(distance / 10000));
+
+                    for (let j = 1; j < numSamples; j++) {
+                        const fraction = j / numSamples;
+                        const time = Cesium.JulianDate.addSeconds(departureTime, flightDuration * fraction, new Cesium.JulianDate());
+
+                        // Calculate intermediate position on the Great Circle
+                        const interpCartographic = geodesic.interpolateUsingFraction(fraction, new Cesium.Cartographic());
+                        const interpPosition = Cesium.Cartesian3.fromRadians(interpCartographic.longitude, interpCartographic.latitude, altitude);
+
+                        santaPositionProperty.addSample(time, interpPosition);
+                    }
+                }
+            }
+            console.log("Rotta costruita con " + destinations.length + " fermate.");
+
+            // Se l'entità esiste già (es. initCesium chiamato prima), aggiorniamola
+            if (sleighEntity) {
+                sleighEntity.position = santaPositionProperty;
+                sleighEntity.orientation = setupSleighOrientation();
+            }
         }
         // --- Global Variables & State ---
         let santaMarker;
@@ -2248,31 +2326,13 @@
                     map.setView(newLatLng, map.getZoom(), { animate: true, pan: { duration: 1 } });
                 }
                 // Update 3D map
-                if (cesiumInitialized && sleighEntity) {
-                    const isMoving = (destTitleText === t('travelingTo'));
-                    const altitude = 7000; // Altitude in meters
-                    const santaPosition = Cesium.Cartesian3.fromDegrees(currentLng, currentLat, altitude);
-                    sleighEntity.position = santaPosition;
-                    if (isMoving && dest[currentIndex + 1]) {
-                        const nextDest = dest[currentIndex + 1];
-                        const nextPosition = Cesium.Cartesian3.fromDegrees(nextDest.unwrappedLng, nextDest.location.lat, altitude);
-                        const velocity = Cesium.Cartesian3.subtract(nextPosition, santaPosition, new Cesium.Cartesian3());
-                        Cesium.Cartesian3.normalize(velocity, velocity);
-                        const up = Cesium.Cartesian3.normalize(santaPosition, new Cesium.Cartesian3());
-                        const east = Cesium.Cartesian3.cross(Cesium.Cartesian3.UNIT_Z, up, new Cesium.Cartesian3());
-                        const north = Cesium.Cartesian3.cross(up, east, new Cesium.Cartesian3());
-                        const heading = Cesium.Math.toDegrees(Math.atan2(Cesium.Cartesian3.dot(velocity, east), Cesium.Cartesian3.dot(velocity, north)));
-                        const pitch = 0;
-                        const roll = 0;
-                        // Add 90 degrees to heading to correct model's orientation
-                        const hpr = new Cesium.HeadingPitchRoll(Cesium.Math.toRadians(heading - 90), pitch, roll);
-                        const orientation = Cesium.Transforms.headingPitchRollQuaternion(santaPosition, hpr);
-                        sleighEntity.orientation = orientation;
-                    }
-                    if (followSanta && is3DMode) {
-                        viewer.trackedEntity = sleighEntity;
-                    } else if (!followSanta && is3DMode) {
-                        viewer.trackedEntity = undefined; // Untrack
+                if (cesiumInitialized && sleighEntity && is3DMode) {
+                    viewer.clock.currentTime = Cesium.JulianDate.fromDate(TimeManager.getNow());
+
+                    if (followSanta) {
+                        if (viewer.trackedEntity !== sleighEntity) viewer.trackedEntity = sleighEntity;
+                    } else {
+                        if (viewer.trackedEntity) viewer.trackedEntity = undefined;
                     }
                 }
             }
@@ -2425,6 +2485,9 @@
                     lastUnwrappedLng = dest.unwrappedLng;
                 });
                 santaData = data;
+
+                // Costruisci la rotta interpolata per Cesium
+                buildSantaRoute(santaData.destinations);
 
                 // Start tracking logic (Calculate position)
                 updateSantaPosition();
