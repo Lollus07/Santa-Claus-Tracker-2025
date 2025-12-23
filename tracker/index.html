@@ -2419,20 +2419,18 @@
             audio.onpause = () => musicToggleBtn.textContent = '🔇';
         }
         function createSantaMarker() {
-            const santaIcon = L.divIcon({
-                html: '🎅',
-                className: 'text-4xl',
-                iconSize: [40, 40],
-                iconAnchor: [20, 20]
+            const santaIcon = L.icon({
+                iconUrl: '../assets/santa_sleigh.png',
+                iconSize: [64, 64],
+                iconAnchor: [32, 32]
             });
             santaMarker = L.marker([90, 0], { icon: santaIcon, zIndexOffset: 1000 }).addTo(map);
         }
         function createNorthPoleMarker() {
-            const northPoleIcon = L.divIcon({
-                html: '❄️',
-                className: 'text-6xl',
-                iconSize: [60, 60],
-                iconAnchor: [30, 30]
+            const northPoleIcon = L.icon({
+                iconUrl: '../assets/north_pole.png',
+                iconSize: [100, 100],
+                iconAnchor: [50, 50]
             });
             L.marker([84.6, 168], { icon: northPoleIcon, zIndexOffset: 500 }).addTo(map).bindTooltip(t('northPole'));
         }
