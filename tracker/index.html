@@ -205,6 +205,157 @@
             font-size: 1.5em;
             min-height: 1.5em;
         }
+
+        /* Options Modal Styles */
+        #options-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s;
+        }
+
+        #options-modal:not(.hidden) {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .options-content {
+            background: #a52a2a;
+            border: 4px solid #f0e68c;
+            border-radius: 15px;
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .options-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(240, 230, 140, 0.5);
+            padding-bottom: 10px;
+        }
+
+        .options-header h2 {
+            font-family: 'Mountains of Christmas', cursive;
+            font-size: 2em;
+            margin: 0;
+            color: #f0e68c;
+        }
+
+        .close-button {
+            background: none;
+            border: none;
+            color: #f0e68c;
+            font-size: 2em;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1.2em;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #555;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #228b22;
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px #228b22;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Select Dropdown Styles */
+        .option-select {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            border: 1px solid #f0e68c;
+            border-radius: 8px;
+            padding: 5px;
+            font-size: 0.9em;
+            font-family: inherit;
+        }
+        .option-select option {
+            background: #a52a2a;
+            color: white;
+        }
+
+        .options-divider {
+            height: 2px;
+            background: rgba(240, 230, 140, 0.3);
+            margin: 10px 0;
+        }
+
+        .section-title {
+            color: #f0e68c;
+            font-family: 'Merriweather', serif;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
     </style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
@@ -239,6 +390,90 @@
                     id="countdown-label-seconds">Secondi</label></div>
         </div>
     </div>
+
+    <!-- Options Modal -->
+    <div id="options-modal" class="hidden">
+        <div class="options-content">
+            <div class="options-header">
+                <h2 id="options-title">Opzioni</h2>
+                <button id="close-options" class="close-button">&times;</button>
+            </div>
+            <div class="options-body">
+                <h3 id="visible-stats-title" style="margin-bottom: 15px; color: #f0e68c; font-family: 'Merriweather', serif;">Statistiche Visibili</h3>
+                <div class="options-list">
+                    <div class="option-item">
+                        <span id="opt-traveling-label">In Viaggio Verso</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="check-traveling" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <span id="opt-stop-label">Fermata Attuale</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="check-stop" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <span id="opt-eta-label">Arrivo Stimato</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="check-eta" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <span id="opt-status-label">Stato</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="check-status" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <span id="opt-dist-total-label">Distanza Percorsa</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="check-dist-total" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <span id="opt-dist-user-label">Distanza da Te</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="check-dist-user" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="option-item">
+                        <span id="opt-presents-label">Regali</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="check-presents" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="options-divider"></div>
+                    <div class="section-title" id="options-priorities-title">Priorità</div>
+
+                    <div class="option-item">
+                        <span id="opt-prio-eta-label">Priorità: Arrivo / Stato</span>
+                        <select id="select-prio-eta" class="option-select">
+                            <option value="eta" id="opt-val-eta">Arrivo Stimato</option>
+                            <option value="status" id="opt-val-status">Stato</option>
+                        </select>
+                    </div>
+
+                    <div class="option-item">
+                        <span id="opt-prio-dist-label">Priorità: Distanza</span>
+                        <select id="select-prio-dist" class="option-select">
+                            <option value="user" id="opt-val-user">Distanza da Te</option>
+                            <option value="total" id="opt-val-total">Distanza Percorsa</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Main UI -->
     <div id="top-info-wrapper" class="fixed top-4 left-4 right-4 z-10 flex flex-col gap-2">
         <div class="flex flex-row gap-2">
@@ -278,6 +513,8 @@
             </button>
             <button id="music-toggle-btn"
                 class="skeu-button btn-gray flex items-center justify-center w-14 h-14 rounded-full text-2xl">🔇</button>
+            <button id="options-btn"
+                class="skeu-button btn-gray flex items-center justify-center w-14 h-14 rounded-full text-2xl">⚙️</button>
         </div>
     </div>
     <audio id="background-music" autoplay loop>
@@ -865,6 +1102,7 @@
         let lastStopName = '', lastStopChangeTime = 0;
         let lastWeatherFetchLocation = '';
         let userEtaMinutes = Infinity;
+        let currentSleighSpeed = 0; // km/h
         const visitedLocations = new Set(); // For 2D markers
         const visitedLocations3D = new Set(); // For 3D markers
         // --- DOM Elements ---
@@ -879,6 +1117,22 @@
         const loadingScreen = document.getElementById('loading-screen');
         const preflightCountdownScreen = document.getElementById('preflight-countdown-screen');
         const mapContainer = document.getElementById('map');
+        // Options Elements
+        const optionsBtn = document.getElementById('options-btn');
+        const optionsModal = document.getElementById('options-modal');
+        const closeOptionsBtn = document.getElementById('close-options');
+
+        const checkTraveling = document.getElementById('check-traveling');
+        const checkStop = document.getElementById('check-stop');
+        const checkEta = document.getElementById('check-eta');
+        const checkStatus = document.getElementById('check-status');
+        const checkDistTotal = document.getElementById('check-dist-total');
+        const checkDistUser = document.getElementById('check-dist-user');
+        const checkPresents = document.getElementById('check-presents');
+
+        const selectPrioEta = document.getElementById('select-prio-eta');
+        const selectPrioDist = document.getElementById('select-prio-dist');
+
         // --- Translations (simplified for tracker) ---
         const translations = {
             "en": {
@@ -915,8 +1169,25 @@
                 "etaMinutes": "Estimated arrival in about {minutes} minutes",
                 "etaHours": "Estimated arrival in about {hours} hours",
                 "etaHoursHalf": "Estimated arrival in about {hours} hours and a half",
+            "currentSpeed": "Current Speed",
+            "speedUnit": "km/h",
                 "mode3dLocked": "3D Mode unlocks when Santa departs!",
                 "loadingTitle": "Synchronizing with North Pole...",
+            "options": "Options",
+            "visibleStats": "Visible Statistics",
+            "optTraveling": "Traveling To",
+            "optStop": "Current Stop",
+            "optEta": "Estimated Arrival",
+            "optStatus": "Status",
+            "optDistTotal": "Distance Traveled",
+            "optDistUser": "Distance From You",
+            "optPresents": "Presents",
+            "optPrioEta": "Priority: ETA / Status",
+            "optPrioDist": "Priority: Distance",
+            "prioEta": "ETA",
+            "prioStatus": "Status",
+            "prioUser": "Distance from You",
+            "prioTotal": "Distance Traveled",
                 "loadingWait": "Please wait...",
                 "loadingStarting": "System startup...",
                 "loadingSync": "Synchronizing clock...",
@@ -959,8 +1230,25 @@
                 "etaMinutes": "Arrivo stimato tra circa {minutes} minuti",
                 "etaHours": "Arrivo stimato tra circa {hours} ore",
                 "etaHoursHalf": "Arrivo stimato tra circa {hours} ore e mezza",
+            "currentSpeed": "Velocità Attuale",
+            "speedUnit": "km/h",
                 "mode3dLocked": "La modalità 3D si sbloccherà alla partenza di Babbo Natale!",
                 "loadingTitle": "Sincronizzazione con il Polo Nord...",
+            "options": "Opzioni",
+            "visibleStats": "Statistiche Visibili",
+            "optTraveling": "In Viaggio Verso",
+            "optStop": "Fermata Attuale",
+            "optEta": "Arrivo Stimato",
+            "optStatus": "Stato",
+            "optDistTotal": "Distanza Percorsa",
+            "optDistUser": "Distanza da Te",
+            "optPresents": "Regali",
+            "optPrioEta": "Priorità: Arrivo / Stato",
+            "optPrioDist": "Priorità: Distanza",
+            "prioEta": "Arrivo Stimato",
+            "prioStatus": "Stato",
+            "prioUser": "Distanza da Te",
+            "prioTotal": "Distanza Percorsa",
                 "loadingWait": "Attendere prego...",
                 "loadingStarting": "Avvio sistemi...",
                 "loadingSync": "Sincronizzazione orologio...",
@@ -1003,8 +1291,25 @@
                 "etaMinutes": "Llegada estimada en unos {minutes} minutos",
                 "etaHours": "Llegada estimada en unas {hours} horas",
                 "etaHoursHalf": "Llegada estimada en unas {hours} horas y media",
+            "currentSpeed": "Velocidad Actual",
+            "speedUnit": "km/h",
                 "mode3dLocked": "¡El modo 3D se desbloqueará cuando Santa parta!",
                 "loadingTitle": "Sincronizando con el Polo Norte...",
+            "options": "Opciones",
+            "visibleStats": "Estadísticas Visibles",
+            "optTraveling": "Viajando A",
+            "optStop": "Parada Actual",
+            "optEta": "Llegada Estimada",
+            "optStatus": "Estado",
+            "optDistTotal": "Distancia Recorrida",
+            "optDistUser": "Distancia de Ti",
+            "optPresents": "Regalos",
+            "optPrioEta": "Prioridad: ETA / Estado",
+            "optPrioDist": "Prioridad: Distancia",
+            "prioEta": "ETA",
+            "prioStatus": "Estado",
+            "prioUser": "Distancia de Ti",
+            "prioTotal": "Distancia Recorrida",
                 "loadingWait": "Por favor espere...",
                 "loadingStarting": "Iniciando sistemas...",
                 "loadingSync": "Sincronizando reloj...",
@@ -1047,8 +1352,25 @@
                 "etaMinutes": "Arrivée estimée dans environ {minutes} minutes",
                 "etaHours": "Arrivée estimée dans environ {hours} heures",
                 "etaHoursHalf": "Arrivée estimée dans environ {hours} heures et demie",
+            "currentSpeed": "Vitesse Actuelle",
+            "speedUnit": "km/h",
                 "mode3dLocked": "Le mode 3D se débloquera au départ du Père Noël !",
                 "loadingTitle": "Synchronisation avec le Pôle Nord...",
+            "options": "Options",
+            "visibleStats": "Statistiques Visibles",
+            "optTraveling": "En Route Vers",
+            "optStop": "Arrêt Actuel",
+            "optEta": "Arrivée Estimée",
+            "optStatus": "Statut",
+            "optDistTotal": "Distance Parcourue",
+            "optDistUser": "Distance de Vous",
+            "optPresents": "Cadeaux",
+            "optPrioEta": "Priorité : ETA / Statut",
+            "optPrioDist": "Priorité : Distance",
+            "prioEta": "ETA",
+            "prioStatus": "Statut",
+            "prioUser": "Distance de Vous",
+            "prioTotal": "Distance Parcourue",
                 "loadingWait": "Veuillez patienter...",
                 "loadingStarting": "Démarrage du système...",
                 "loadingSync": "Synchronisation de l'horloge...",
@@ -1091,8 +1413,25 @@
                 "etaMinutes": "Geschätzte Ankunft in etwa {minutes} Minuten",
                 "etaHours": "Geschätzte Ankunft in etwa {hours} Stunden",
                 "etaHoursHalf": "Geschätzte Ankunft in etwa {hours}einhalb Stunden",
+            "currentSpeed": "Aktuelle Geschwindigkeit",
+            "speedUnit": "km/h",
                 "mode3dLocked": "Der 3D-Modus wird freigeschaltet, wenn der Weihnachtsmann abfliegt!",
                 "loadingTitle": "Synchronisiere mit dem Nordpol...",
+            "options": "Optionen",
+            "visibleStats": "Sichtbare Statistiken",
+            "optTraveling": "Reist Nach",
+            "optStop": "Aktueller Halt",
+            "optEta": "Geschätzte Ankunft",
+            "optStatus": "Status",
+            "optDistTotal": "Zurückgelegte Strecke",
+            "optDistUser": "Entfernung von Dir",
+            "optPresents": "Geschenke",
+            "optPrioEta": "Priorität: Ankunft / Status",
+            "optPrioDist": "Priorität: Entfernung",
+            "prioEta": "Ankunft",
+            "prioStatus": "Status",
+            "prioUser": "Entfernung von Dir",
+            "prioTotal": "Zurückgelegte Strecke",
                 "loadingWait": "Bitte warten...",
                 "loadingStarting": "Systemstart...",
                 "loadingSync": "Synchronisiere Uhr...",
@@ -1135,8 +1474,25 @@
                 "etaMinutes": "预计约 {minutes} 分钟后到达",
                 "etaHours": "预计约 {hours} 小时后到达",
                 "etaHoursHalf": "预计约 {hours} 个半小时后到达",
+            "currentSpeed": "当前速度",
+            "speedUnit": "km/h",
                 "mode3dLocked": "3D 模式将在圣诞老人出发时解锁！",
                 "loadingTitle": "正在与北极同步...",
+            "options": "选项",
+            "visibleStats": "可见统计数据",
+            "optTraveling": "前往",
+            "optStop": "当前站点",
+            "optEta": "预计到达",
+            "optStatus": "状态",
+            "optDistTotal": "已行驶距离",
+            "optDistUser": "距离你",
+            "optPresents": "礼物",
+            "optPrioEta": "优先级：到达 / 状态",
+            "optPrioDist": "优先级：距离",
+            "prioEta": "预计到达",
+            "prioStatus": "状态",
+            "prioUser": "距离你",
+            "prioTotal": "已行驶距离",
                 "loadingWait": "请稍候...",
                 "loadingStarting": "系统启动中...",
                 "loadingSync": "正在同步时钟...",
@@ -2419,20 +2775,18 @@
             audio.onpause = () => musicToggleBtn.textContent = '🔇';
         }
         function createSantaMarker() {
-            const santaIcon = L.divIcon({
-                html: '🎅',
-                className: 'text-4xl',
-                iconSize: [40, 40],
-                iconAnchor: [20, 20]
+            const santaIcon = L.icon({
+                iconUrl: '../assets/santa_sleigh.png',
+                iconSize: [200, 109], // 677x369 -> 200x109 (approx 1.83 ratio)
+                iconAnchor: [100, 54]
             });
             santaMarker = L.marker([90, 0], { icon: santaIcon, zIndexOffset: 1000 }).addTo(map);
         }
         function createNorthPoleMarker() {
-            const northPoleIcon = L.divIcon({
-                html: '❄️',
-                className: 'text-6xl',
-                iconSize: [60, 60],
-                iconAnchor: [30, 30]
+            const northPoleIcon = L.icon({
+                iconUrl: '../assets/north_pole.png',
+                iconSize: [160, 160], // 500x500 -> 160x160
+                iconAnchor: [80, 80]
             });
             L.marker([84.6, 168], { icon: northPoleIcon, zIndexOffset: 500 }).addTo(map).bindTooltip(t('northPole'));
         }
@@ -2560,7 +2914,37 @@
             currentDestinationElement.textContent = t('loading');
             toggleFollowButton.title = t('toggleFollowOn');
             document.getElementById('temperature-button').title = t('temperature');
-            document.getElementById('eta-title').textContent = t('etaTitle');
+            // document.getElementById('eta-title').textContent = t('etaTitle'); // Handled dynamically in updateUserETA
+
+            // Options Translations
+            document.getElementById('options-title').textContent = t('options');
+            document.getElementById('visible-stats-title').textContent = t('visibleStats');
+            document.getElementById('opt-traveling-label').textContent = t('optTraveling');
+            document.getElementById('opt-stop-label').textContent = t('optStop');
+            document.getElementById('opt-eta-label').textContent = t('optEta');
+            document.getElementById('opt-status-label').textContent = t('optStatus');
+            document.getElementById('opt-dist-total-label').textContent = t('optDistTotal');
+            document.getElementById('opt-dist-user-label').textContent = t('optDistUser');
+            document.getElementById('opt-presents-label').textContent = t('optPresents');
+
+            // Priority Translations
+            document.getElementById('options-priorities-title').textContent = t('options'); // Re-using Options? No, specific word "Priorities"?
+            // Actually I don't have a generic "Priorities" key, I'll use "Options" or hardcode "Priorities" if needed,
+            // but I added specific labels for the selects.
+            // Let's use the Labels.
+            document.getElementById('options-priorities-title').textContent = t('visibleStats'); // Or just leave it as "Priorities" hardcoded or add a key?
+            // I'll leave the hardcoded "Priorità" in HTML for now or add a key if strict.
+            // Wait, I didn't add a key for the section title in my plan.
+            // The HTML has "Priorità" hardcoded. I should probably update it dynamically.
+            // Let's use "visibleStats" for now or just skip it if it looks bad.
+            // Actually, I added keys for labels: optPrioEta, optPrioDist.
+            document.getElementById('opt-prio-eta-label').textContent = t('optPrioEta');
+            document.getElementById('opt-prio-dist-label').textContent = t('optPrioDist');
+
+            document.getElementById('opt-val-eta').textContent = t('prioEta');
+            document.getElementById('opt-val-status').textContent = t('prioStatus');
+            document.getElementById('opt-val-user').textContent = t('prioUser');
+            document.getElementById('opt-val-total').textContent = t('prioTotal');
 
             // 3D Button Lock Visuals
             const now = TimeManager.getNow().getTime();
@@ -2620,58 +3004,101 @@
                 return t('etaHours').replace('{hours}', hours + 1);
             }
         }
-        function updateUserETA(now, dest, userLoc) {
+        function updateUserETA(now, dest, userLoc, currentStatusText) {
             const etaPanel = document.getElementById('eta-panel');
+            const etaTitle = document.getElementById('eta-title');
             const userEtaElement = document.getElementById('user-eta');
-            if (!userLoc || dest.length < 2) {
-                etaPanel.classList.add('hidden');
-                return;
-            }
-            let closestSegment = {
-                distance: Infinity,
-                etaMinutes: Infinity
-            };
-            const userPos = Cesium.Cartesian3.fromDegrees(userLoc.lng, userLoc.lat, 0);
-            for (let i = 0; i < dest.length - 1; i++) {
-                const startDest = dest[i];
-                const endDest = dest[i + 1];
-                const startPos = Cesium.Cartesian3.fromDegrees(startDest.unwrappedLng, startDest.location.lat, 0);
-                const endPos = Cesium.Cartesian3.fromDegrees(endDest.unwrappedLng, endDest.location.lat, 0);
-                const ab = Cesium.Cartesian3.subtract(endPos, startPos, new Cesium.Cartesian3());
-                const ap = Cesium.Cartesian3.subtract(userPos, startPos, new Cesium.Cartesian3());
-                const dot_ap_ab = Cesium.Cartesian3.dot(ap, ab);
-                const dot_ab_ab = Cesium.Cartesian3.dot(ab, ab);
-                let t = 0;
-                if (dot_ab_ab > 0) {
-                    t = dot_ap_ab / dot_ab_ab;
+
+            // --- 1. Calculate ETA if User Location is available ---
+            if (userLoc && dest.length >= 2) {
+                let closestSegment = {
+                    distance: Infinity,
+                    etaMinutes: Infinity
+                };
+                const userPos = Cesium.Cartesian3.fromDegrees(userLoc.lng, userLoc.lat, 0);
+                for (let i = 0; i < dest.length - 1; i++) {
+                    const startDest = dest[i];
+                    const endDest = dest[i + 1];
+                    const startPos = Cesium.Cartesian3.fromDegrees(startDest.unwrappedLng, startDest.location.lat, 0);
+                    const endPos = Cesium.Cartesian3.fromDegrees(endDest.unwrappedLng, endDest.location.lat, 0);
+                    const ab = Cesium.Cartesian3.subtract(endPos, startPos, new Cesium.Cartesian3());
+                    const ap = Cesium.Cartesian3.subtract(userPos, startPos, new Cesium.Cartesian3());
+                    const dot_ap_ab = Cesium.Cartesian3.dot(ap, ab);
+                    const dot_ab_ab = Cesium.Cartesian3.dot(ab, ab);
+                    let t = 0;
+                    if (dot_ab_ab > 0) {
+                        t = dot_ap_ab / dot_ab_ab;
+                    }
+                    let closestPointOnSegment;
+                    if (t < 0) {
+                        closestPointOnSegment = startPos;
+                    } else if (t > 1) {
+                        closestPointOnSegment = endPos;
+                    } else {
+                        const scaled_ab = Cesium.Cartesian3.multiplyByScalar(ab, t, new Cesium.Cartesian3());
+                        closestPointOnSegment = Cesium.Cartesian3.add(startPos, scaled_ab, new Cesium.Cartesian3());
+                    }
+                    const distance = Cesium.Cartesian3.distance(userPos, closestPointOnSegment);
+                    if (distance < closestSegment.distance) {
+                        const departureTime = getTimestamp(startDest.departure);
+                        const segmentDuration = getTimestamp(endDest.arrival) - departureTime;
+                        const timeToClosestPoint = Math.max(0, Math.min(1, t)) * segmentDuration;
+                        const etaTimestamp = departureTime + timeToClosestPoint;
+                        closestSegment = {
+                            distance: distance,
+                            etaMinutes: (etaTimestamp - now) / (1000 * 60),
+                        };
+                    }
                 }
-                let closestPointOnSegment;
-                if (t < 0) {
-                    closestPointOnSegment = startPos;
-                } else if (t > 1) {
-                    closestPointOnSegment = endPos;
-                } else {
-                    const scaled_ab = Cesium.Cartesian3.multiplyByScalar(ab, t, new Cesium.Cartesian3());
-                    closestPointOnSegment = Cesium.Cartesian3.add(startPos, scaled_ab, new Cesium.Cartesian3());
-                }
-                const distance = Cesium.Cartesian3.distance(userPos, closestPointOnSegment);
-                if (distance < closestSegment.distance) {
-                    const departureTime = getTimestamp(startDest.departure);
-                    const segmentDuration = getTimestamp(endDest.arrival) - departureTime;
-                    const timeToClosestPoint = Math.max(0, Math.min(1, t)) * segmentDuration;
-                    const etaTimestamp = departureTime + timeToClosestPoint;
-                    closestSegment = {
-                        distance: distance,
-                        etaMinutes: (etaTimestamp - now) / (1000 * 60),
-                    };
-                }
-            }
-            userEtaMinutes = closestSegment.etaMinutes; // Update global ETA
-            if (userEtaMinutes < 0) {
-                etaPanel.classList.add('hidden');
+                userEtaMinutes = closestSegment.etaMinutes; // Update global ETA
             } else {
+                userEtaMinutes = -1;
+            }
+
+            // --- 2. Determine what to show in the panel (ETA or Status) ---
+
+            const isPreFlight = (now < threeDUnlockTime);
+
+            // Availability Checks
+            const hasEta = (userLoc && userEtaMinutes >= 0);
+
+            // Visibility Preferences
+            const enableEta = checkEta.checked;
+            const enableStatus = checkStatus.checked && !isPreFlight; // Status in this panel only if not preflight
+
+            // Priority
+            const priority = selectPrioEta.value; // 'eta' or 'status'
+
+            let showMode = null; // 'eta' or 'status' or null
+
+            if (priority === 'status') {
+                // Try Status First
+                if (enableStatus) {
+                    showMode = 'status';
+                } else if (enableEta && hasEta) {
+                    showMode = 'eta';
+                }
+            } else {
+                // Try ETA First (Default)
+                if (enableEta && hasEta) {
+                    showMode = 'eta';
+                } else if (enableStatus) {
+                    showMode = 'status';
+                }
+            }
+
+            if (showMode === 'eta') {
                 etaPanel.classList.remove('hidden');
+                etaTitle.textContent = t('etaTitle');
                 userEtaElement.textContent = formatEtaMessage(userEtaMinutes);
+                userEtaElement.style.fontSize = "";
+            } else if (showMode === 'status') {
+                etaPanel.classList.remove('hidden');
+                etaTitle.textContent = t('currentStatus');
+                userEtaElement.style.fontSize = "0.9em";
+                userEtaElement.textContent = currentStatusText || t('offline');
+            } else {
+                etaPanel.classList.add('hidden');
             }
         }
         function updateSantaPosition() {
@@ -2790,31 +3217,102 @@
             //    loadingScreenHidden = true;
             // }
             if (true) { // Always update UI behind the scenes
-                updateUserETA(now, dest, userLocation);
-                destinationTitleElement.textContent = destTitleText;
-                currentDestinationElement.textContent = destNameText;
-                countdownElement.textContent = countdownText;
-                presentsDeliveredElement.textContent = Math.floor(presentsToShow).toLocaleString(lang);
-                const isTraveling = (destTitleText === t('travelingTo'));
-                const statusTitleElement = document.getElementById('status-title');
-                if (isTraveling && userLocation && currentLat !== undefined && currentLng !== undefined) {
-                    if (userEtaMinutes < 0) {
-                        // Santa has passed the user
-                        statusTitleElement.textContent = t('distanceTraveled');
-                        const totalDist = calculateTotalDistanceTraveled(now, dest, currentIndex);
-                        santaStatusDisplayElement.textContent = t('distanceFormat').replace('{dist}', Math.round(totalDist));
+                // Revert Speed Calculation: We don't need currentSleighSpeed anymore
+
+                updateUserETA(now, dest, userLocation, currentStatus);
+
+                // Destination Panel Logic
+                const destinationPanel = document.getElementById('destination-panel');
+                if (destTitleText === t('travelingTo')) {
+                    if (checkTraveling.checked) {
+                        destinationPanel.classList.remove('hidden');
+                        destinationTitleElement.textContent = destTitleText;
+                        currentDestinationElement.textContent = destNameText;
+                        countdownElement.textContent = countdownText;
                     } else {
-                        // Santa is on the way
+                        destinationPanel.classList.add('hidden');
+                    }
+                } else { // Current Stop / Last Stop
+                    if (checkStop.checked) {
+                        destinationPanel.classList.remove('hidden');
+                        destinationTitleElement.textContent = destTitleText;
+                        currentDestinationElement.textContent = destNameText;
+                        countdownElement.textContent = countdownText;
+                    } else {
+                        destinationPanel.classList.add('hidden');
+                    }
+                }
+
+                // Presents Panel Logic
+                const presentsPanel = document.getElementById('presents-panel');
+                if (checkPresents.checked) {
+                    presentsPanel.classList.remove('hidden');
+                    presentsDeliveredElement.textContent = Math.floor(presentsToShow).toLocaleString(lang);
+                } else {
+                    presentsPanel.classList.add('hidden');
+                }
+
+                // Bottom-Right Panel Logic (Distance or Pre-Flight Status)
+                const statusPanel = document.getElementById('status-panel');
+                const statusTitleElement = document.getElementById('status-title');
+
+                const isPreFlight = (now < threeDUnlockTime);
+
+                if (isPreFlight) {
+                    // Pre-flight: Show Status Text if enabled
+                    if (checkStatus.checked) {
+                        statusPanel.classList.remove('hidden');
+                        statusTitleElement.textContent = t('currentStatus');
+                        santaStatusDisplayElement.textContent = currentStatus;
+                        santaStatusDisplayElement.style.fontSize = "0.9em";
+                    } else {
+                        statusPanel.classList.add('hidden');
+                    }
+                } else {
+                    // In-flight: Show Distance
+                    const isTraveling = (destTitleText === t('travelingTo'));
+
+                    const canShowUserDist = (isTraveling && userLocation && userEtaMinutes >= 0 && currentLat !== undefined && currentLng !== undefined);
+                    const enableUserDist = checkDistUser.checked;
+                    const enableTotalDist = checkDistTotal.checked;
+                    const priority = selectPrioDist.value; // 'user' or 'total'
+
+                    let showMode = null; // 'user' or 'total'
+
+                    if (priority === 'total') {
+                        // Prefer Total Distance
+                        if (enableTotalDist) {
+                            showMode = 'total';
+                        } else if (canShowUserDist && enableUserDist) {
+                            showMode = 'user';
+                        }
+                    } else {
+                        // Prefer User Distance (Default)
+                        if (canShowUserDist && enableUserDist) {
+                            showMode = 'user';
+                        } else if (enableTotalDist) {
+                            showMode = 'total';
+                        }
+                    }
+
+                    if (showMode === 'user') {
+                        statusPanel.classList.remove('hidden');
                         statusTitleElement.textContent = t('distanceFromYou');
                         const santaLocation = { lat: currentLat, lng: currentLng };
                         const distance = haversineDistance(userLocation, santaLocation);
-                        santaStatusDisplayElement.textContent = t('distanceFormat').replace('{dist}', Math.round(distance));
+                        santaStatusDisplayElement.textContent = t('distanceFormat').replace('{dist}', Math.round(distance).toLocaleString(lang));
+                        santaStatusDisplayElement.style.fontSize = "";
+                    } else if (showMode === 'total') {
+                        statusPanel.classList.remove('hidden');
+                        statusTitleElement.textContent = t('distanceTraveled');
+                        const totalDist = calculateTotalDistanceTraveled(now, dest, currentIndex);
+                        santaStatusDisplayElement.textContent = t('distanceFormat').replace('{dist}', Math.round(totalDist).toLocaleString(lang));
+                        santaStatusDisplayElement.style.fontSize = "";
+                    } else {
+                        statusPanel.classList.add('hidden');
                     }
-                } else {
-                    // Not traveling or no user location
-                    statusTitleElement.textContent = t('currentStatus');
-                    santaStatusDisplayElement.textContent = currentStatus;
                 }
+
                 if (destNameText !== lastWeatherFetchLocation && currentLat !== undefined) {
                     fetchAndUpdateTemperature(currentLat, currentLng);
                     lastWeatherFetchLocation = destNameText;
@@ -2904,10 +3402,78 @@
             updateLoadingBar();
         }
 
+        // Options Menu Logic
+        function initOptions() {
+            // Load preferences
+            const prefs = JSON.parse(localStorage.getItem('santaTrackerPrefs') || '{}');
+
+            // Set checkboxes based on prefs (default true)
+            checkTraveling.checked = prefs.optTraveling !== false;
+            checkStop.checked = prefs.optStop !== false;
+            checkEta.checked = prefs.optEta !== false;
+            checkStatus.checked = prefs.optStatus !== false;
+            checkDistTotal.checked = prefs.optDistTotal !== false;
+            checkDistUser.checked = prefs.optDistUser !== false;
+            checkPresents.checked = prefs.optPresents !== false;
+
+            // Set priorities (default: eta, user)
+            selectPrioEta.value = prefs.prioEta || 'eta';
+            selectPrioDist.value = prefs.prioDist || 'user';
+
+            // Event Listeners
+            optionsBtn.addEventListener('click', () => {
+                optionsModal.classList.remove('hidden');
+            });
+
+            closeOptionsBtn.addEventListener('click', () => {
+                optionsModal.classList.add('hidden');
+            });
+
+            optionsModal.addEventListener('click', (e) => {
+                if (e.target === optionsModal) {
+                    optionsModal.classList.add('hidden');
+                }
+            });
+
+            const savePrefs = () => {
+                const newPrefs = {
+                    optTraveling: checkTraveling.checked,
+                    optStop: checkStop.checked,
+                    optEta: checkEta.checked,
+                    optStatus: checkStatus.checked,
+                    optDistTotal: checkDistTotal.checked,
+                    optDistUser: checkDistUser.checked,
+                    optPresents: checkPresents.checked,
+                    prioEta: selectPrioEta.value,
+                    prioDist: selectPrioDist.value
+                };
+                localStorage.setItem('santaTrackerPrefs', JSON.stringify(newPrefs));
+            };
+
+            [checkTraveling, checkStop, checkEta, checkStatus, checkDistTotal, checkDistUser, checkPresents].forEach(cb => {
+                cb.addEventListener('change', savePrefs);
+            });
+
+            [selectPrioEta, selectPrioDist].forEach(sel => {
+                sel.addEventListener('change', savePrefs);
+            });
+        }
+
+        function togglePanel(id, visible) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            if (visible) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        }
+
         async function main() {
 
             // Start the smooth animation loop
             updateLoadingBar();
+            initOptions();
 
             // Initial text update based on language
             document.getElementById('loading-title').textContent = t('loadingTitle');
