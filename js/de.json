@@ -105,13 +105,76 @@
         "wrong": "Falsch!",
         "finalScoreQuiz": "Du hast {score} von {total} Fragen richtig beantwortet!",
         "questions": [
-            { "question": "Wer ist das Rentier mit der roten Nase?", "answers": ["Dasher", "Prancer", "Rudolph", "Vixen"], "correctAnswer": 2 },
-            { "question": "Was sind die beiden anderen beliebtesten Namen für den Weihnachtsmann?", "answers": ["Sankt Nikolaus & Kris Kringle", "Väterchen Frost & Kapitän Noel", "Sir Nicholas & Papa Elf", "Herr Claus & Der große Kerl"], "correctAnswer": 0 },
-            { "question": "Welche Dekoration wird traditionell auf die Spitze eines Weihnachtsbaums gesetzt?", "answers": ["Eine Gurke", "Eine Glocke", "Ein Engel oder ein Stern", "Eine Zuckerstange"], "correctAnswer": 2 },
-            { "question": "Was wird am 5. Tag in \"Die zwölf Weihnachtstage\" geschenkt?", "answers": ["Sechs Gänse, die legen", "Fünf goldene Ringe", "Vier rufende Vögel", "Ein Rebhuhn in einem Birnbaum"], "correctAnswer": 1 },
-            { "question": "Aus welchem Land stammt die Tradition des Weihnachtsbaums?", "answers": ["Deutschland", "England", "Norwegen", "Vereinigte Staaten"], "correctAnswer": 0 },
-            { "question": "Welches Essen wird traditionell für den Weihnachtsmann am Heiligabend bereitgestellt?", "answers": ["Pizza und Limo", "Kekse und Milch", "Karotten und Wasser", "Ein Sandwich"], "correctAnswer": 1 },
-            { "question": "Wie viele Rentiere ziehen den Schlitten des Weihnachtsmanns (einschließlich Rudolph)?", "answers": ["8", "10", "9", "12"], "correctAnswer": 2 }
+            {
+                "question": "Wer ist das Rentier mit der roten Nase?",
+                "answers": [
+                    "Dasher",
+                    "Prancer",
+                    "Rudolph",
+                    "Vixen"
+                ],
+                "correctAnswer": 2
+            },
+            {
+                "question": "Was sind die beiden anderen beliebtesten Namen für den Weihnachtsmann?",
+                "answers": [
+                    "Sankt Nikolaus & Kris Kringle",
+                    "Väterchen Frost & Kapitän Noel",
+                    "Sir Nicholas & Papa Elf",
+                    "Herr Claus & Der große Kerl"
+                ],
+                "correctAnswer": 0
+            },
+            {
+                "question": "Welche Dekoration wird traditionell auf die Spitze eines Weihnachtsbaums gesetzt?",
+                "answers": [
+                    "Eine Gurke",
+                    "Eine Glocke",
+                    "Ein Engel oder ein Stern",
+                    "Eine Zuckerstange"
+                ],
+                "correctAnswer": 2
+            },
+            {
+                "question": "Was wird am 5. Tag in \"Die zwölf Weihnachtstage\" geschenkt?",
+                "answers": [
+                    "Sechs Gänse, die legen",
+                    "Fünf goldene Ringe",
+                    "Vier rufende Vögel",
+                    "Ein Rebhuhn in einem Birnbaum"
+                ],
+                "correctAnswer": 1
+            },
+            {
+                "question": "Aus welchem Land stammt die Tradition des Weihnachtsbaums?",
+                "answers": [
+                    "Deutschland",
+                    "England",
+                    "Norwegen",
+                    "Vereinigte Staaten"
+                ],
+                "correctAnswer": 0
+            },
+            {
+                "question": "Welches Essen wird traditionell für den Weihnachtsmann am Heiligabend bereitgestellt?",
+                "answers": [
+                    "Pizza und Limo",
+                    "Kekse und Milch",
+                    "Karotten und Wasser",
+                    "Ein Sandwich"
+                ],
+                "correctAnswer": 1
+            },
+            {
+                "question": "Wie viele Rentiere ziehen den Schlitten des Weihnachtsmanns (einschließlich Rudolph)?",
+                "answers": [
+                    "8",
+                    "10",
+                    "9",
+                    "12"
+                ],
+                "correctAnswer": 2
+            }
         ]
     },
     "faqContent": "\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">Wann beginnt der Weihnachtsmann seine Reise?</summary><p class=\"mt-2 pl-4\">Der Weihnachtsmann beginnt seine magische Reise am 24. Dezember, sobald die letzte Zeitzone der Welt Heiligabend erreicht!</p></details>\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">Wie kann ich den Live-Tracker sehen?</summary><p class=\"mt-2 pl-4\">Der Live-Tracker wird verfügbar, sobald der Countdown auf der Hauptseite Null erreicht. Ein Button erscheint, der Sie direkt zur Karte führt.</p></details>\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">Was ist der Unterschied zwischen diesem, dem NORAD- und dem Google-Tracker?</summary><p class=\"mt-2 pl-4\">Während alle drei die Reise des Weihnachtsmanns feiern, hat jeder seinen eigenen einzigartigen Charme! <b>NORAD Tracks Santa</b> hat eine reiche Geschichte, die in einem echten militärischen Kommandozentrum verwurzelt ist. Der <b>Google Santa Tracker</b> ist bekannt für seine große Sammlung an bunten Spielen und Videos. Wir konzentrieren uns auf ein gemütliches, interaktives Dorferlebnis mit unseren eigenen einzigartigen Spielen und Nachrichten vom Nordpol.</p></details>\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">Ist dieser Tracker mit NORAD oder Google verbunden?</summary><p class=\"mt-2 pl-4\">Nein, dies ist ein unabhängiger Weihnachtsmann-Tracker, der von Weihnachts-Fans für alle zum Genießen erstellt wurde. Wir sind nicht mit NORAD, dem US-Militär oder Google verbunden, aber wir teilen ihre Liebe zum Weihnachtsgeist!</p></details>\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">Sind die Spiele und Aktivitäten kostenlos?</summary><p class=\"mt-2 pl-4\">Ja, absolut! Alles im Dorf des Weihnachtsmanns ist völlig kostenlos zu genießen. Es ist unser Geschenk an Sie!</p></details>\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">Sammeln Sie meine persönlichen Daten?</summary><p class=\"mt-2 pl-4\">Nein, wir sammeln keine persönlichen Informationen. Ihre Privatsphäre ist uns sehr wichtig. Für weitere Details lesen Sie bitte unsere Datenschutzrichtlinie.</p></details>\n                ",
@@ -164,60 +227,199 @@
         "Ihre Augen ändern ihre Farbe mit den Jahreszeiten: golden im Sommer, um das Sonnenlicht zu reflektieren, und blau im Winter, um im Dämmerlicht besser zu sehen."
     ],
     "dailyNews": {
-        "11-10": { "headline": "Das Dorf erwacht", "body": "Die erste Schneeflocke fiel heute und markiert den offiziellen Beginn der Saison! Die Elfen erwachen aus dem Winterschlaf und die Lichter der Werkstatt gehen wieder an. Es liegt eine besondere Magie in der Luft." },
-        "11-11": { "headline": "Rentier-Yoga", "body": "Um beweglich zu bleiben, haben die Rentiere einen Yoga-Kurs begonnen. Ihre Lieblingspose? Der 'Gruß an den Nordstern'. Er soll Wunder für ihre Flugflexibilität bewirken." },
-        "11-12": { "headline": "Eisskulpturen-Wettbewerb", "body": "Die Elfen veranstalteten ihren jährlichen Eisskulpturen-Wettbewerb. Der Elf Pip gewann mit einer perfekten Nachbildung von Santas Schlitten im Maßstab 1:100." },
-        "11-13": { "headline": "Funkel-Knappheit", "body": "Es gab einen kurzen Mangel an Sternenstaub, der Hauptzutat für den Geschenk-Glanz. Glücklicherweise löste eine schnelle Expedition zum Orionnebel das Problem." },
-        "11-14": { "headline": "Elfen-Filmabend", "body": "Heute Abend läuft im Dorf-Kino 'Kevin – Allein zu Haus: Die Rentier-Edition'. Ein zeitloser Klassiker, der immer für große Lacher sorgt." },
-        "11-15": { "headline": "Spielzeuginventur", "body": "Es ist Zeit für die Inventur! Die Oberelfen überprüfen die Spielzeugbestände aus dem letzten Jahr. Was werden dieses Jahr die gefragtesten Artikel sein? Die Wetten laufen!" },
-        "11-16": { "headline": "Geografiestunde für den Weihnachtsmann", "body": "Der Weihnachtsmann wiederholt die Weltkarten. Bei all den neuen Städten und Stadtteilen ist es entscheidend, kein einziges Haus zu übersehen!" },
-        "11-17": { "headline": "Süßigkeitenfabrik auf Hochtouren", "body": "Die Süßigkeitenfabrik hat ihre Produktion von Zuckerstangen verdreifacht. Der Geschmack dieses Jahres? Pfefferminze mit einem Hauch von Nordlicht." },
-        "11-18": { "headline": "Erfinder-Elf enthüllt 'Robo-Elf'", "body": "Gadget, der Erfinder-Elf, präsentierte seine neueste Kreation: einen Automaten, der beim Einpacken hilft. Er hatte ein paar anfängliche Pannen und verpackte versehentlich die Katze von Frau Claus." },
-        "11-19": { "headline": "Werkstatt-Frühjahrsputz", "body": "Heute ist der Tag des großen Aufräumens. Die Elfen stauben, polieren und räumen jede Ecke der Werkstatt auf, um sich auf den Endspurt vorzubereiten." },
-        "11-20": { "headline": "Frau Claus experimentiert mit neuen Keksen", "body": "Ein köstlicher Duft strömt aus der Küche von Frau Claus. Sie testet ein neues Rezept für Rentier-Energiekekse. Gerüchten zufolge enthalten sie eine geheime Zutat, die sie schneller fliegen lässt." },
-        "11-21": { "headline": "Auffrischungskurs für Post-Elfen", "body": "Die Post-Elfen nehmen an einem Kurs teil, wie sie das massive Aufkommen an Briefen bewältigen können. Die Priorität ist, sicherzustellen, dass jeder Wunsch gelesen wird." },
-        "11-22": { "headline": "Rentier Komet gewinnt das Geschwindigkeitsrennen", "body": "Im jährlichen Rentier-Geschwindigkeitsrennen hat Komet alle überholt und sich als der Schnellste der Gruppe erwiesen. Ihr Geheimnis? Eine Ernährung reich an magischen Flechten." },
-        "11-23": { "headline": "Nordpol-Mysterium: Wer hat den Kuchen gegessen?", "body": "Ein Blaubeerkuchen für die Elfenkantine ist auf mysteriöse Weise verschwunden. Der Verdacht fällt auf den Eisbären Vielfraß, der für seine Vorliebe für Süßigkeiten bekannt ist." },
-        "11-24": { "headline": "Weihnachtsmann probiert seinen neuen Anzug an", "body": "Die Elfenschneider haben den Anzug des Weihnachtsmanns für die große Nacht geliefert. Er ist röter und heller als je zuvor, mit leuchtenden Goldknöpfen." },
-        "11-25": { "headline": "Erster Schlittenflugtest", "body": "Der Weihnachtsmann hat den ersten Testflug der Saison mit seinem Schlitten durchgeführt. Nur eine kurze Runde über dem Dorf, aber die Aufregung ist schon riesig. Der Schlitten scheint schneller als je zuvor!" },
-        "11-26": { "headline": "Elfenorchester stimmt die Instrumente", "body": "Das Nordpol-Symphonieorchester stimmt seine Instrumente für das große Heiligabendkonzert. Der Klang der Eisharfen ist einfach bezaubernd." },
-        "11-27": { "headline": "Tag der heißen Schokolade", "body": "Um die Stimmung hochzuhalten, wurde heute der Tag der heißen Schokolade ausgerufen. Jeder Elf erhielt eine dampfende Tasse mit Schlagsahne und bunten Streuseln." },
-        "11-28": { "headline": "Schlittenlichter-Check", "body": "Die Mechaniker-Elfen überprüfen das Beleuchtungssystem des Schlittens, einschließlich Rudolphs starkem Scheinwerfer. Die Sicht wird perfekt sein, selbst im dichtesten Nebel." },
-        "11-29": { "headline": "Sprachstunde für den Weihnachtsmann", "body": "Der Weihnachtsmann frischt auf, wie man 'Frohe Weihnachten' in jeder Sprache der Welt sagt. Er möchte sicherstellen, dass er in jedem Haus den richtigen Gruß hinterlässt." },
-        "11-30": { "headline": "Der Elfenchor beginnt mit den Proben", "body": "Der berühmte Elfenchor hat mit den Proben für Heiligabend begonnen. Ihre kristallklaren Stimmen hallen durch das ganze Dorf und verbreiten Freude und Fröhlichkeit. Dieses Jahr werden sie ein neues Medley aus Weihnachtsliedern aufführen." },
-        "12-1": { "headline": "Die Werkstatt ist in vollem Gange!", "body": "Nur noch 24 Tage! Die Werkstatt des Weihnachtsmanns läuft auf Hochtouren. Die Elfen bauen Spielzeug, verpacken Geschenke und singen Weihnachtslieder. Die Luft duftet nach Lebkuchen und Magie." },
-        "12-2": { "headline": "Anti-Turbulenz-Training für Rentiere", "body": "Die Rentiere üben in einem Flugsimulator, um die extremsten Turbulenzen zu bewältigen. Dieses Jahr sind sie auf alles vorbereitet, sogar auf eine Nahbegegnung mit einem Jet." },
-        "12-3": { "headline": "Künstliche Schneemaschine wieder frei", "body": "Die Maschine, die Schnee für die Skipisten der Elfen produziert, hatte einen kleinen Stau, aber jetzt funktioniert sie wieder. Die Elfen können ihre Pausen wieder im Schnee genießen." },
-        "12-4": { "headline": "Das riesige Weihnachtspuzzle", "body": "Im Gemeinschaftsraum arbeiten die Elfen zusammen, um ein 10.000-Teile-Puzzle des Dorfes zu vervollständigen. Es fehlt nur noch ein Teil: Rudolphs Nase." },
-        "12-5": { "headline": "Die Spielzeugentwürfe werden fertiggestellt", "body": "Die Ingenieur-Elfen geben den diesjährigen Spielzeugentwürfen den letzten Schliff. Es gibt ein Rennauto, das mit Schokolade fährt, und eine Puppe, die in 50 verschiedenen Sprachen singt!" },
-        "12-6": { "headline": "Frau Claus schmückt das Haus", "body": "Frau Claus hat begonnen, das Haus des Weihnachtsmanns zu schmücken. Girlanden, Mistelzweige und funkelnde Lichter machen jeden Raum zu einem Meisterwerk des Weihnachtsgeistes." },
-        "12-7": { "headline": "Schneeballschlacht-Turnier", "body": "Das jährliche Schneeballschlacht-Turnier fand heute statt. Das Team 'Schneeflocken' besiegte die 'Eiszapfen' in einem spannenden und sehr nassen Finale." },
-        "12-8": { "headline": "Dorf-Weihnachtsbaumbeleuchtung", "body": "Heute Abend wurde mit einer großen Zeremonie der riesige Weihnachtsbaum auf dem Dorfplatz beleuchtet. Seine Lichter sind meilenweit zu sehen." },
-        "12-9": { "headline": "Postamt mit Briefen überflutet", "body": "Das Postamt hat eine Rekordwelle von Briefen erhalten. Die Elfen arbeiten in zusätzlichen Schichten, um sie alle nach Stadt und Land zu sortieren." },
-        "12-10": { "headline": "Qualitätskontrolle der Bänder", "body": "Ein ganzes Team von Elfen widmet sich der Qualitätskontrolle der Bänder. Jede Rolle wird geprüft, um sicherzustellen, dass die Farben leuchten und der Glanz perfekt ist. Perfektion ist ein Muss!" },
-        "12-11": { "headline": "Kurs zum leisen Schornstein-Abstieg", "body": "Der Weihnachtsmann gibt einen speziellen Kurs für Lehrlings-Elfen, wie man lautlos durch Schornsteine gleitet. Das Geheimnis? Eine Prise Magie und viel Übung." },
-        "12-12": { "headline": "Die Nacht der Sternschnuppen", "body": "Heute Nacht wurde der Himmel über dem Nordpol von einem Meteoritenschauer erleuchtet. Die Elfen wünschten sich ein friedliches und frohes Weihnachtsfest für alle." },
-        "12-13": { "headline": "Lebkuchen-Tag", "body": "Heute ist der Tag des Lebkuchens. Im ganzen Dorf werden Lebkuchenhäuser gebaut, die mit Süßigkeiten und buntem Zuckerguss verziert sind." },
-        "12-14": { "headline": "Abschließende Schlitteninspektion", "body": "Die Ingenieur-Elfen haben die abschließende Inspektion des Schlittens abgeschlossen. Die Kufen wurden poliert, die Zügel verstärkt und der magische Motor ist auf voller Leistung." },
-        "12-15": { "headline": "Rentiere trainieren mit dem Schlitten", "body": "Das Training der Rentiere ist in vollem Gange. Sie ziehen jetzt den mit riesigen Säcken Schnee beladenen Schlitten, um das Gewicht der Geschenke zu simulieren. Rudolph führt das Team bei akrobatischen Flügen über den Nordpol an." },
-        "12-16": { "headline": "Das große Buch der Namen wird überprüft", "body": "Der Weihnachtsmann blättert das große Buch der Namen für eine letzte Überprüfung durch. Er will sichergehen, dass er niemanden vergisst." },
-        "12-17": { "headline": "Generalprobe für das Beladen des Schlittens", "body": "Die Elfen führen eine Generalprobe für das Beladen des Schlittens in kürzester Zeit durch. Es ist eine perfekte Choreografie, die bis ins kleinste Detail geplant ist." },
-        "12-18": { "headline": "Die Geschenkverpackungsmaschine geht kaputt!", "body": "Panik in der Werkstatt! Die Verpack-O-Matik 5000 hat angefangen, Konfetti zu spucken, anstatt Geschenke zu verpacken. Oberelf Bric wurde zuletzt mit einem Schraubenzieher und einem sehr besorgten Gesichtsausdruck gesehen." },
-        "12-19": { "headline": "Die globale Wettervorhersage", "body": "Die Meteorologen-Elfen bereiten die globale Wettervorhersage für Heiligabend vor. Der Weihnachtsmann wird genau wissen, welche Stürme er meiden und wo er günstige Winde finden kann." },
-        "12-20": { "headline": "Die Liste der Braven ist so lang!", "body": "Der Weihnachtsmann aktualisiert seine berühmte Liste, und dieses Jahr ist sie länger als je zuvor! Es scheint, dass Kinder auf der ganzen Welt besonders brav waren. Die Elfen arbeiten Überstunden, um niemanden zu enttäuschen." },
-        "12-21": { "headline": "Santas Motivationsrede", "body": "Der Weihnachtsmann hielt eine Rede vor allen Elfen und Rentieren und dankte ihnen für ihre harte Arbeit. Die Aufregung und der Teamgeist sind auf ihrem Höhepunkt." },
-        "12-22": { "headline": "Puderzuckersturm", "body": "Ein bizarrer Sturm hat das Dorf heimgesucht: Statt Schnee fiel Puderzucker! Frau Claus vermutet, dass ein ungeschickter Elf das magische Zuckersilo offen gelassen hat. Jetzt sieht das ganze Dorf köstlich aus." },
-        "12-23": { "headline": "Die Nacht vor der Nacht", "body": "Im ganzen Dorf herrscht eine Atmosphäre ruhiger Aufregung. Die Rentiere ruhen sich aus, die Elfen machen ihre letzten Kontrollen und der Weihnachtsmann studiert die Weltkarte. Alles muss perfekt sein." },
-        "12-24": { "headline": "Alles ist bereit!", "body": "Der Moment ist fast gekommen. Das letzte Geschenk wurde verpackt. Der Schlitten ist beladen und die Rentiere scharren mit den Hufen, bereit zum Aufbruch. Der Weihnachtsmann überprüft seine Liste ein letztes Mal. Das Warten hat ein Ende!" },
-        "12-25": { "headline": "Mission erfüllt!", "body": "Im ersten Morgenlicht landete der Schlitten sanft am Nordpol. Mission erfüllt! Jedes Geschenk wurde zugestellt. Der Weihnachtsmann, müde aber glücklich, genießt eine Tasse heiße Schokolade. Es ist Zeit für eine lange und wohlverdiente Ruhe." },
-        "default": { "headline": "Alles ruhig am Nordpol", "body": "Im Moment ist der Nordpol eine Oase des Friedens. Der Weihnachtsmann widmet sich seinen Hobbys, während die Elfen ihren Urlaub genießen. Es ist eine wohlverdiente Pause, bevor alles wieder von vorne beginnt." }
+        "11-10": {
+            "headline": "Das Dorf erwacht",
+            "body": "Die erste Schneeflocke fiel heute und markiert den offiziellen Beginn der Saison! Die Elfen erwachen aus dem Winterschlaf und die Lichter der Werkstatt gehen wieder an. Es liegt eine besondere Magie in der Luft."
+        },
+        "11-11": {
+            "headline": "Rentier-Yoga",
+            "body": "Um beweglich zu bleiben, haben die Rentiere einen Yoga-Kurs begonnen. Ihre Lieblingspose? Der 'Gruß an den Nordstern'. Er soll Wunder für ihre Flugflexibilität bewirken."
+        },
+        "11-12": {
+            "headline": "Eisskulpturen-Wettbewerb",
+            "body": "Die Elfen veranstalteten ihren jährlichen Eisskulpturen-Wettbewerb. Der Elf Pip gewann mit einer perfekten Nachbildung von Santas Schlitten im Maßstab 1:100."
+        },
+        "11-13": {
+            "headline": "Funkel-Knappheit",
+            "body": "Es gab einen kurzen Mangel an Sternenstaub, der Hauptzutat für den Geschenk-Glanz. Glücklicherweise löste eine schnelle Expedition zum Orionnebel das Problem."
+        },
+        "11-14": {
+            "headline": "Elfen-Filmabend",
+            "body": "Heute Abend läuft im Dorf-Kino 'Kevin – Allein zu Haus: Die Rentier-Edition'. Ein zeitloser Klassiker, der immer für große Lacher sorgt."
+        },
+        "11-15": {
+            "headline": "Spielzeuginventur",
+            "body": "Es ist Zeit für die Inventur! Die Oberelfen überprüfen die Spielzeugbestände aus dem letzten Jahr. Was werden dieses Jahr die gefragtesten Artikel sein? Die Wetten laufen!"
+        },
+        "11-16": {
+            "headline": "Geografiestunde für den Weihnachtsmann",
+            "body": "Der Weihnachtsmann wiederholt die Weltkarten. Bei all den neuen Städten und Stadtteilen ist es entscheidend, kein einziges Haus zu übersehen!"
+        },
+        "11-17": {
+            "headline": "Süßigkeitenfabrik auf Hochtouren",
+            "body": "Die Süßigkeitenfabrik hat ihre Produktion von Zuckerstangen verdreifacht. Der Geschmack dieses Jahres? Pfefferminze mit einem Hauch von Nordlicht."
+        },
+        "11-18": {
+            "headline": "Erfinder-Elf enthüllt 'Robo-Elf'",
+            "body": "Gadget, der Erfinder-Elf, präsentierte seine neueste Kreation: einen Automaten, der beim Einpacken hilft. Er hatte ein paar anfängliche Pannen und verpackte versehentlich die Katze von Frau Claus."
+        },
+        "11-19": {
+            "headline": "Werkstatt-Frühjahrsputz",
+            "body": "Heute ist der Tag des großen Aufräumens. Die Elfen stauben, polieren und räumen jede Ecke der Werkstatt auf, um sich auf den Endspurt vorzubereiten."
+        },
+        "11-20": {
+            "headline": "Frau Claus experimentiert mit neuen Keksen",
+            "body": "Ein köstlicher Duft strömt aus der Küche von Frau Claus. Sie testet ein neues Rezept für Rentier-Energiekekse. Gerüchten zufolge enthalten sie eine geheime Zutat, die sie schneller fliegen lässt."
+        },
+        "11-21": {
+            "headline": "Auffrischungskurs für Post-Elfen",
+            "body": "Die Post-Elfen nehmen an einem Kurs teil, wie sie das massive Aufkommen an Briefen bewältigen können. Die Priorität ist, sicherzustellen, dass jeder Wunsch gelesen wird."
+        },
+        "11-22": {
+            "headline": "Rentier Komet gewinnt das Geschwindigkeitsrennen",
+            "body": "Im jährlichen Rentier-Geschwindigkeitsrennen hat Komet alle überholt und sich als der Schnellste der Gruppe erwiesen. Ihr Geheimnis? Eine Ernährung reich an magischen Flechten."
+        },
+        "11-23": {
+            "headline": "Nordpol-Mysterium: Wer hat den Kuchen gegessen?",
+            "body": "Ein Blaubeerkuchen für die Elfenkantine ist auf mysteriöse Weise verschwunden. Der Verdacht fällt auf den Eisbären Vielfraß, der für seine Vorliebe für Süßigkeiten bekannt ist."
+        },
+        "11-24": {
+            "headline": "Weihnachtsmann probiert seinen neuen Anzug an",
+            "body": "Die Elfenschneider haben den Anzug des Weihnachtsmanns für die große Nacht geliefert. Er ist röter und heller als je zuvor, mit leuchtenden Goldknöpfen."
+        },
+        "11-25": {
+            "headline": "Erster Schlittenflugtest",
+            "body": "Der Weihnachtsmann hat den ersten Testflug der Saison mit seinem Schlitten durchgeführt. Nur eine kurze Runde über dem Dorf, aber die Aufregung ist schon riesig. Der Schlitten scheint schneller als je zuvor!"
+        },
+        "11-26": {
+            "headline": "Elfenorchester stimmt die Instrumente",
+            "body": "Das Nordpol-Symphonieorchester stimmt seine Instrumente für das große Heiligabendkonzert. Der Klang der Eisharfen ist einfach bezaubernd."
+        },
+        "11-27": {
+            "headline": "Tag der heißen Schokolade",
+            "body": "Um die Stimmung hochzuhalten, wurde heute der Tag der heißen Schokolade ausgerufen. Jeder Elf erhielt eine dampfende Tasse mit Schlagsahne und bunten Streuseln."
+        },
+        "11-28": {
+            "headline": "Schlittenlichter-Check",
+            "body": "Die Mechaniker-Elfen überprüfen das Beleuchtungssystem des Schlittens, einschließlich Rudolphs starkem Scheinwerfer. Die Sicht wird perfekt sein, selbst im dichtesten Nebel."
+        },
+        "11-29": {
+            "headline": "Sprachstunde für den Weihnachtsmann",
+            "body": "Der Weihnachtsmann frischt auf, wie man 'Frohe Weihnachten' in jeder Sprache der Welt sagt. Er möchte sicherstellen, dass er in jedem Haus den richtigen Gruß hinterlässt."
+        },
+        "11-30": {
+            "headline": "Der Elfenchor beginnt mit den Proben",
+            "body": "Der berühmte Elfenchor hat mit den Proben für Heiligabend begonnen. Ihre kristallklaren Stimmen hallen durch das ganze Dorf und verbreiten Freude und Fröhlichkeit. Dieses Jahr werden sie ein neues Medley aus Weihnachtsliedern aufführen."
+        },
+        "12-1": {
+            "headline": "Die Werkstatt ist in vollem Gange!",
+            "body": "Nur noch 24 Tage! Die Werkstatt des Weihnachtsmanns läuft auf Hochtouren. Die Elfen bauen Spielzeug, verpacken Geschenke und singen Weihnachtslieder. Die Luft duftet nach Lebkuchen und Magie."
+        },
+        "12-2": {
+            "headline": "Anti-Turbulenz-Training für Rentiere",
+            "body": "Die Rentiere üben in einem Flugsimulator, um die extremsten Turbulenzen zu bewältigen. Dieses Jahr sind sie auf alles vorbereitet, sogar auf eine Nahbegegnung mit einem Jet."
+        },
+        "12-3": {
+            "headline": "Künstliche Schneemaschine wieder frei",
+            "body": "Die Maschine, die Schnee für die Skipisten der Elfen produziert, hatte einen kleinen Stau, aber jetzt funktioniert sie wieder. Die Elfen können ihre Pausen wieder im Schnee genießen."
+        },
+        "12-4": {
+            "headline": "Das riesige Weihnachtspuzzle",
+            "body": "Im Gemeinschaftsraum arbeiten die Elfen zusammen, um ein 10.000-Teile-Puzzle des Dorfes zu vervollständigen. Es fehlt nur noch ein Teil: Rudolphs Nase."
+        },
+        "12-5": {
+            "headline": "Die Spielzeugentwürfe werden fertiggestellt",
+            "body": "Die Ingenieur-Elfen geben den diesjährigen Spielzeugentwürfen den letzten Schliff. Es gibt ein Rennauto, das mit Schokolade fährt, und eine Puppe, die in 50 verschiedenen Sprachen singt!"
+        },
+        "12-6": {
+            "headline": "Frau Claus schmückt das Haus",
+            "body": "Frau Claus hat begonnen, das Haus des Weihnachtsmanns zu schmücken. Girlanden, Mistelzweige und funkelnde Lichter machen jeden Raum zu einem Meisterwerk des Weihnachtsgeistes."
+        },
+        "12-7": {
+            "headline": "Schneeballschlacht-Turnier",
+            "body": "Das jährliche Schneeballschlacht-Turnier fand heute statt. Das Team 'Schneeflocken' besiegte die 'Eiszapfen' in einem spannenden und sehr nassen Finale."
+        },
+        "12-8": {
+            "headline": "Dorf-Weihnachtsbaumbeleuchtung",
+            "body": "Heute Abend wurde mit einer großen Zeremonie der riesige Weihnachtsbaum auf dem Dorfplatz beleuchtet. Seine Lichter sind meilenweit zu sehen."
+        },
+        "12-9": {
+            "headline": "Postamt mit Briefen überflutet",
+            "body": "Das Postamt hat eine Rekordwelle von Briefen erhalten. Die Elfen arbeiten in zusätzlichen Schichten, um sie alle nach Stadt und Land zu sortieren."
+        },
+        "12-10": {
+            "headline": "Qualitätskontrolle der Bänder",
+            "body": "Ein ganzes Team von Elfen widmet sich der Qualitätskontrolle der Bänder. Jede Rolle wird geprüft, um sicherzustellen, dass die Farben leuchten und der Glanz perfekt ist. Perfektion ist ein Muss!"
+        },
+        "12-11": {
+            "headline": "Kurs zum leisen Schornstein-Abstieg",
+            "body": "Der Weihnachtsmann gibt einen speziellen Kurs für Lehrlings-Elfen, wie man lautlos durch Schornsteine gleitet. Das Geheimnis? Eine Prise Magie und viel Übung."
+        },
+        "12-12": {
+            "headline": "Die Nacht der Sternschnuppen",
+            "body": "Heute Nacht wurde der Himmel über dem Nordpol von einem Meteoritenschauer erleuchtet. Die Elfen wünschten sich ein friedliches und frohes Weihnachtsfest für alle."
+        },
+        "12-13": {
+            "headline": "Lebkuchen-Tag",
+            "body": "Heute ist der Tag des Lebkuchens. Im ganzen Dorf werden Lebkuchenhäuser gebaut, die mit Süßigkeiten und buntem Zuckerguss verziert sind."
+        },
+        "12-14": {
+            "headline": "Abschließende Schlitteninspektion",
+            "body": "Die Ingenieur-Elfen haben die abschließende Inspektion des Schlittens abgeschlossen. Die Kufen wurden poliert, die Zügel verstärkt und der magische Motor ist auf voller Leistung."
+        },
+        "12-15": {
+            "headline": "Rentiere trainieren mit dem Schlitten",
+            "body": "Das Training der Rentiere ist in vollem Gange. Sie ziehen jetzt den mit riesigen Säcken Schnee beladenen Schlitten, um das Gewicht der Geschenke zu simulieren. Rudolph führt das Team bei akrobatischen Flügen über den Nordpol an."
+        },
+        "12-16": {
+            "headline": "Das große Buch der Namen wird überprüft",
+            "body": "Der Weihnachtsmann blättert das große Buch der Namen für eine letzte Überprüfung durch. Er will sichergehen, dass er niemanden vergisst."
+        },
+        "12-17": {
+            "headline": "Generalprobe für das Beladen des Schlittens",
+            "body": "Die Elfen führen eine Generalprobe für das Beladen des Schlittens in kürzester Zeit durch. Es ist eine perfekte Choreografie, die bis ins kleinste Detail geplant ist."
+        },
+        "12-18": {
+            "headline": "Die Geschenkverpackungsmaschine geht kaputt!",
+            "body": "Panik in der Werkstatt! Die Verpack-O-Matik 5000 hat angefangen, Konfetti zu spucken, anstatt Geschenke zu verpacken. Oberelf Bric wurde zuletzt mit einem Schraubenzieher und einem sehr besorgten Gesichtsausdruck gesehen."
+        },
+        "12-19": {
+            "headline": "Die globale Wettervorhersage",
+            "body": "Die Meteorologen-Elfen bereiten die globale Wettervorhersage für Heiligabend vor. Der Weihnachtsmann wird genau wissen, welche Stürme er meiden und wo er günstige Winde finden kann."
+        },
+        "12-20": {
+            "headline": "Die Liste der Braven ist so lang!",
+            "body": "Der Weihnachtsmann aktualisiert seine berühmte Liste, und dieses Jahr ist sie länger als je zuvor! Es scheint, dass Kinder auf der ganzen Welt besonders brav waren. Die Elfen arbeiten Überstunden, um niemanden zu enttäuschen."
+        },
+        "12-21": {
+            "headline": "Santas Motivationsrede",
+            "body": "Der Weihnachtsmann hielt eine Rede vor allen Elfen und Rentieren und dankte ihnen für ihre harte Arbeit. Die Aufregung und der Teamgeist sind auf ihrem Höhepunkt."
+        },
+        "12-22": {
+            "headline": "Puderzuckersturm",
+            "body": "Ein bizarrer Sturm hat das Dorf heimgesucht: Statt Schnee fiel Puderzucker! Frau Claus vermutet, dass ein ungeschickter Elf das magische Zuckersilo offen gelassen hat. Jetzt sieht das ganze Dorf köstlich aus."
+        },
+        "12-23": {
+            "headline": "Die Nacht vor der Nacht",
+            "body": "Im ganzen Dorf herrscht eine Atmosphäre ruhiger Aufregung. Die Rentiere ruhen sich aus, die Elfen machen ihre letzten Kontrollen und der Weihnachtsmann studiert die Weltkarte. Alles muss perfekt sein."
+        },
+        "12-24": {
+            "headline": "Alles ist bereit!",
+            "body": "Der Moment ist fast gekommen. Das letzte Geschenk wurde verpackt. Der Schlitten ist beladen und die Rentiere scharren mit den Hufen, bereit zum Aufbruch. Der Weihnachtsmann überprüft seine Liste ein letztes Mal. Das Warten hat ein Ende!"
+        },
+        "12-25": {
+            "headline": "Mission erfüllt!",
+            "body": "Im ersten Morgenlicht landete der Schlitten sanft am Nordpol. Mission erfüllt! Jedes Geschenk wurde zugestellt. Der Weihnachtsmann, müde aber glücklich, genießt eine Tasse heiße Schokolade. Es ist Zeit für eine lange und wohlverdiente Ruhe."
+        },
+        "default": {
+            "headline": "Alles ruhig am Nordpol",
+            "body": "Im Moment ist der Nordpol eine Oase des Friedens. Der Weihnachtsmann widmet sich seinen Hobbys, während die Elfen ihren Urlaub genießen. Es ist eine wohlverdiente Pause, bevor alles wieder von vorne beginnt."
+        }
     },
     "notFoundTitle": "Seite nicht gefunden!",
     "notFoundOops": "🎅 Hoppla! Diese Seite scheint im Schnee verloren gegangen zu sein. 🎄",
     "notFoundMessage": "Keine Sorge, das passiert selbst den besten Elfen.",
     "notFoundButton": "Zurück zum Dorf",
-    "visitSite": "Besuche die Seite",
-    "trackersComparisonLabel": "Tracker-Vergleich",
     "trackerComparison": {
         "title": "Weihnachtsmann-Tracker Vergleich",
         "time": "Zeiten (PT / T)",
@@ -295,5 +497,7 @@
                 "url": "https://speechless-parrot.github.io/santas-journey-tracking"
             }
         }
-    }
+    },
+    "statistics": "Statistiken",
+    "priorities": "Prioritäten"
 }
