@@ -234,7 +234,7 @@
             border-radius: 15px;
             padding: 20px;
             width: 90%;
-            max-width: 400px;
+            max-width: 600px;
             color: white;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
         }
@@ -399,56 +399,35 @@
                 <button id="close-options" class="close-button">&times;</button>
             </div>
             <div class="options-body">
-                <h3 id="visible-stats-title" style="margin-bottom: 15px; color: #f0e68c; font-family: 'Merriweather', serif;">Statistiche Visibili</h3>
+                <h3 id="visible-stats-title" style="margin-bottom: 15px; color: #f0e68c; font-family: 'Merriweather', serif;">Statistiche</h3>
                 <div class="options-list">
                     <div class="option-item">
                         <span id="opt-traveling-label">In Viaggio Verso</span>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="check-traveling" checked>
-                            <span class="slider"></span>
-                        </label>
+                        <span id="menu-val-traveling" class="text-right text-yellow-200 font-bold" style="max-width: 60%; text-align: right;">--</span>
                     </div>
                     <div class="option-item">
                         <span id="opt-stop-label">Fermata Attuale</span>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="check-stop" checked>
-                            <span class="slider"></span>
-                        </label>
+                        <span id="menu-val-stop" class="text-right text-yellow-200 font-bold" style="max-width: 60%; text-align: right;">--</span>
                     </div>
                     <div class="option-item">
                         <span id="opt-eta-label">Arrivo Stimato</span>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="check-eta" checked>
-                            <span class="slider"></span>
-                        </label>
+                        <span id="menu-val-eta" class="text-right text-yellow-200 font-bold" style="max-width: 60%; text-align: right;">--</span>
                     </div>
                     <div class="option-item">
                         <span id="opt-status-label">Stato</span>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="check-status" checked>
-                            <span class="slider"></span>
-                        </label>
+                        <span id="menu-val-status" class="text-right text-yellow-200 font-bold" style="max-width: 60%; text-align: right;">--</span>
                     </div>
                     <div class="option-item">
                         <span id="opt-dist-total-label">Distanza Percorsa</span>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="check-dist-total" checked>
-                            <span class="slider"></span>
-                        </label>
+                        <span id="menu-val-dist-total" class="text-right text-yellow-200 font-bold" style="max-width: 60%; text-align: right;">--</span>
                     </div>
                     <div class="option-item">
                         <span id="opt-dist-user-label">Distanza da Te</span>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="check-dist-user" checked>
-                            <span class="slider"></span>
-                        </label>
+                        <span id="menu-val-dist-user" class="text-right text-yellow-200 font-bold" style="max-width: 60%; text-align: right;">--</span>
                     </div>
                     <div class="option-item">
                         <span id="opt-presents-label">Regali</span>
-                        <label class="toggle-switch">
-                            <input type="checkbox" id="check-presents" checked>
-                            <span class="slider"></span>
-                        </label>
+                        <span id="menu-val-presents" class="text-right text-yellow-200 font-bold" style="max-width: 60%; text-align: right;">--</span>
                     </div>
 
                     <div class="options-divider"></div>
@@ -1122,13 +1101,13 @@
         const optionsModal = document.getElementById('options-modal');
         const closeOptionsBtn = document.getElementById('close-options');
 
-        const checkTraveling = document.getElementById('check-traveling');
-        const checkStop = document.getElementById('check-stop');
-        const checkEta = document.getElementById('check-eta');
-        const checkStatus = document.getElementById('check-status');
-        const checkDistTotal = document.getElementById('check-dist-total');
-        const checkDistUser = document.getElementById('check-dist-user');
-        const checkPresents = document.getElementById('check-presents');
+        const menuValTraveling = document.getElementById('menu-val-traveling');
+        const menuValStop = document.getElementById('menu-val-stop');
+        const menuValEta = document.getElementById('menu-val-eta');
+        const menuValStatus = document.getElementById('menu-val-status');
+        const menuValDistTotal = document.getElementById('menu-val-dist-total');
+        const menuValDistUser = document.getElementById('menu-val-dist-user');
+        const menuValPresents = document.getElementById('menu-val-presents');
 
         const selectPrioEta = document.getElementById('select-prio-eta');
         const selectPrioDist = document.getElementById('select-prio-dist');
@@ -1174,6 +1153,8 @@
                 "mode3dLocked": "3D Mode unlocks when Santa departs!",
                 "loadingTitle": "Synchronizing with North Pole...",
             "options": "Options",
+            "statistics": "Statistics",
+            "priorities": "Priorities",
             "visibleStats": "Visible Statistics",
             "optTraveling": "Traveling To",
             "optStop": "Current Stop",
@@ -1235,6 +1216,8 @@
                 "mode3dLocked": "La modalità 3D si sbloccherà alla partenza di Babbo Natale!",
                 "loadingTitle": "Sincronizzazione con il Polo Nord...",
             "options": "Opzioni",
+            "statistics": "Statistiche",
+            "priorities": "Priorità",
             "visibleStats": "Statistiche Visibili",
             "optTraveling": "In Viaggio Verso",
             "optStop": "Fermata Attuale",
@@ -1296,6 +1279,8 @@
                 "mode3dLocked": "¡El modo 3D se desbloqueará cuando Santa parta!",
                 "loadingTitle": "Sincronizando con el Polo Norte...",
             "options": "Opciones",
+            "statistics": "Estadísticas",
+            "priorities": "Prioridades",
             "visibleStats": "Estadísticas Visibles",
             "optTraveling": "Viajando A",
             "optStop": "Parada Actual",
@@ -1357,6 +1342,8 @@
                 "mode3dLocked": "Le mode 3D se débloquera au départ du Père Noël !",
                 "loadingTitle": "Synchronisation avec le Pôle Nord...",
             "options": "Options",
+            "statistics": "Statistiques",
+            "priorities": "Priorités",
             "visibleStats": "Statistiques Visibles",
             "optTraveling": "En Route Vers",
             "optStop": "Arrêt Actuel",
@@ -1418,6 +1405,8 @@
                 "mode3dLocked": "Der 3D-Modus wird freigeschaltet, wenn der Weihnachtsmann abfliegt!",
                 "loadingTitle": "Synchronisiere mit dem Nordpol...",
             "options": "Optionen",
+            "statistics": "Statistiken",
+            "priorities": "Prioritäten",
             "visibleStats": "Sichtbare Statistiken",
             "optTraveling": "Reist Nach",
             "optStop": "Aktueller Halt",
@@ -1479,6 +1468,8 @@
                 "mode3dLocked": "3D 模式将在圣诞老人出发时解锁！",
                 "loadingTitle": "正在与北极同步...",
             "options": "选项",
+            "statistics": "统计数据",
+            "priorities": "优先级",
             "visibleStats": "可见统计数据",
             "optTraveling": "前往",
             "optStop": "当前站点",
@@ -2918,7 +2909,7 @@
 
             // Options Translations
             document.getElementById('options-title').textContent = t('options');
-            document.getElementById('visible-stats-title').textContent = t('visibleStats');
+            document.getElementById('visible-stats-title').textContent = t('statistics');
             document.getElementById('opt-traveling-label').textContent = t('optTraveling');
             document.getElementById('opt-stop-label').textContent = t('optStop');
             document.getElementById('opt-eta-label').textContent = t('optEta');
@@ -2928,16 +2919,7 @@
             document.getElementById('opt-presents-label').textContent = t('optPresents');
 
             // Priority Translations
-            document.getElementById('options-priorities-title').textContent = t('options'); // Re-using Options? No, specific word "Priorities"?
-            // Actually I don't have a generic "Priorities" key, I'll use "Options" or hardcode "Priorities" if needed,
-            // but I added specific labels for the selects.
-            // Let's use the Labels.
-            document.getElementById('options-priorities-title').textContent = t('visibleStats'); // Or just leave it as "Priorities" hardcoded or add a key?
-            // I'll leave the hardcoded "Priorità" in HTML for now or add a key if strict.
-            // Wait, I didn't add a key for the section title in my plan.
-            // The HTML has "Priorità" hardcoded. I should probably update it dynamically.
-            // Let's use "visibleStats" for now or just skip it if it looks bad.
-            // Actually, I added keys for labels: optPrioEta, optPrioDist.
+            document.getElementById('options-priorities-title').textContent = t('priorities');
             document.getElementById('opt-prio-eta-label').textContent = t('optPrioEta');
             document.getElementById('opt-prio-dist-label').textContent = t('optPrioDist');
 
@@ -3055,6 +3037,14 @@
                 userEtaMinutes = -1;
             }
 
+            // --- Update Menu Values ---
+            if (menuValEta) {
+                menuValEta.textContent = (userLoc && userEtaMinutes >= 0) ? formatEtaMessage(userEtaMinutes) : "--";
+            }
+            if (menuValStatus) {
+                menuValStatus.textContent = currentStatusText || t('offline');
+            }
+
             // --- 2. Determine what to show in the panel (ETA or Status) ---
 
             const isPreFlight = (now < threeDUnlockTime);
@@ -3062,9 +3052,9 @@
             // Availability Checks
             const hasEta = (userLoc && userEtaMinutes >= 0);
 
-            // Visibility Preferences
-            const enableEta = checkEta.checked;
-            const enableStatus = checkStatus.checked && !isPreFlight; // Status in this panel only if not preflight
+            // Visibility Preferences (Implied True now)
+            const enableEta = true;
+            const enableStatus = !isPreFlight; // Status in this panel only if not preflight
 
             // Priority
             const priority = selectPrioEta.value; // 'eta' or 'status'
@@ -3223,34 +3213,27 @@
 
                 // Destination Panel Logic
                 const destinationPanel = document.getElementById('destination-panel');
+                destinationPanel.classList.remove('hidden');
+                destinationTitleElement.textContent = destTitleText;
+                currentDestinationElement.textContent = destNameText;
+                countdownElement.textContent = countdownText;
+
+                // Update Menu Values for Traveling/Stop
                 if (destTitleText === t('travelingTo')) {
-                    if (checkTraveling.checked) {
-                        destinationPanel.classList.remove('hidden');
-                        destinationTitleElement.textContent = destTitleText;
-                        currentDestinationElement.textContent = destNameText;
-                        countdownElement.textContent = countdownText;
-                    } else {
-                        destinationPanel.classList.add('hidden');
-                    }
-                } else { // Current Stop / Last Stop
-                    if (checkStop.checked) {
-                        destinationPanel.classList.remove('hidden');
-                        destinationTitleElement.textContent = destTitleText;
-                        currentDestinationElement.textContent = destNameText;
-                        countdownElement.textContent = countdownText;
-                    } else {
-                        destinationPanel.classList.add('hidden');
-                    }
+                    if (menuValTraveling) menuValTraveling.textContent = destNameText;
+                    if (menuValStop) menuValStop.textContent = "--";
+                } else {
+                    if (menuValTraveling) menuValTraveling.textContent = "--";
+                    if (menuValStop) menuValStop.textContent = destNameText;
                 }
 
                 // Presents Panel Logic
                 const presentsPanel = document.getElementById('presents-panel');
-                if (checkPresents.checked) {
-                    presentsPanel.classList.remove('hidden');
-                    presentsDeliveredElement.textContent = Math.floor(presentsToShow).toLocaleString(lang);
-                } else {
-                    presentsPanel.classList.add('hidden');
-                }
+                presentsPanel.classList.remove('hidden');
+                presentsDeliveredElement.textContent = Math.floor(presentsToShow).toLocaleString(lang);
+
+                // Update Menu Value for Presents
+                if (menuValPresents) menuValPresents.textContent = Math.floor(presentsToShow).toLocaleString(lang);
 
                 // Bottom-Right Panel Logic (Distance or Pre-Flight Status)
                 const statusPanel = document.getElementById('status-panel');
@@ -3259,22 +3242,19 @@
                 const isPreFlight = (now < threeDUnlockTime);
 
                 if (isPreFlight) {
-                    // Pre-flight: Show Status Text if enabled
-                    if (checkStatus.checked) {
-                        statusPanel.classList.remove('hidden');
-                        statusTitleElement.textContent = t('currentStatus');
-                        santaStatusDisplayElement.textContent = currentStatus;
-                        santaStatusDisplayElement.style.fontSize = "0.9em";
-                    } else {
-                        statusPanel.classList.add('hidden');
-                    }
+                    // Pre-flight: Show Status Text if enabled (Implicit True)
+                    statusPanel.classList.remove('hidden');
+                    statusTitleElement.textContent = t('currentStatus');
+                    santaStatusDisplayElement.textContent = currentStatus;
+                    santaStatusDisplayElement.style.fontSize = "0.9em";
                 } else {
                     // In-flight: Show Distance
                     const isTraveling = (destTitleText === t('travelingTo'));
 
                     const canShowUserDist = (isTraveling && userLocation && userEtaMinutes >= 0 && currentLat !== undefined && currentLng !== undefined);
-                    const enableUserDist = checkDistUser.checked;
-                    const enableTotalDist = checkDistTotal.checked;
+                    // Implied enabled
+                    const enableUserDist = true;
+                    const enableTotalDist = true;
                     const priority = selectPrioDist.value; // 'user' or 'total'
 
                     let showMode = null; // 'user' or 'total'
@@ -3295,18 +3275,32 @@
                         }
                     }
 
+                    // Always calculate both for Menu
+                    let userDistVal = "--";
+                    let totalDistVal = "--";
+
+                    if (canShowUserDist) {
+                        const santaLocation = { lat: currentLat, lng: currentLng };
+                        const distance = haversineDistance(userLocation, santaLocation);
+                        userDistVal = t('distanceFormat').replace('{dist}', Math.round(distance).toLocaleString(lang));
+                    }
+
+                    const totalDist = calculateTotalDistanceTraveled(now, dest, currentIndex);
+                    totalDistVal = t('distanceFormat').replace('{dist}', Math.round(totalDist).toLocaleString(lang));
+
+                    // Update Menu Values
+                    if (menuValDistUser) menuValDistUser.textContent = userDistVal;
+                    if (menuValDistTotal) menuValDistTotal.textContent = totalDistVal;
+
                     if (showMode === 'user') {
                         statusPanel.classList.remove('hidden');
                         statusTitleElement.textContent = t('distanceFromYou');
-                        const santaLocation = { lat: currentLat, lng: currentLng };
-                        const distance = haversineDistance(userLocation, santaLocation);
-                        santaStatusDisplayElement.textContent = t('distanceFormat').replace('{dist}', Math.round(distance).toLocaleString(lang));
+                        santaStatusDisplayElement.textContent = userDistVal;
                         santaStatusDisplayElement.style.fontSize = "";
                     } else if (showMode === 'total') {
                         statusPanel.classList.remove('hidden');
                         statusTitleElement.textContent = t('distanceTraveled');
-                        const totalDist = calculateTotalDistanceTraveled(now, dest, currentIndex);
-                        santaStatusDisplayElement.textContent = t('distanceFormat').replace('{dist}', Math.round(totalDist).toLocaleString(lang));
+                        santaStatusDisplayElement.textContent = totalDistVal;
                         santaStatusDisplayElement.style.fontSize = "";
                     } else {
                         statusPanel.classList.add('hidden');
@@ -3407,15 +3401,6 @@
             // Load preferences
             const prefs = JSON.parse(localStorage.getItem('santaTrackerPrefs') || '{}');
 
-            // Set checkboxes based on prefs (default true)
-            checkTraveling.checked = prefs.optTraveling !== false;
-            checkStop.checked = prefs.optStop !== false;
-            checkEta.checked = prefs.optEta !== false;
-            checkStatus.checked = prefs.optStatus !== false;
-            checkDistTotal.checked = prefs.optDistTotal !== false;
-            checkDistUser.checked = prefs.optDistUser !== false;
-            checkPresents.checked = prefs.optPresents !== false;
-
             // Set priorities (default: eta, user)
             selectPrioEta.value = prefs.prioEta || 'eta';
             selectPrioDist.value = prefs.prioDist || 'user';
@@ -3437,22 +3422,11 @@
 
             const savePrefs = () => {
                 const newPrefs = {
-                    optTraveling: checkTraveling.checked,
-                    optStop: checkStop.checked,
-                    optEta: checkEta.checked,
-                    optStatus: checkStatus.checked,
-                    optDistTotal: checkDistTotal.checked,
-                    optDistUser: checkDistUser.checked,
-                    optPresents: checkPresents.checked,
                     prioEta: selectPrioEta.value,
                     prioDist: selectPrioDist.value
                 };
                 localStorage.setItem('santaTrackerPrefs', JSON.stringify(newPrefs));
             };
-
-            [checkTraveling, checkStop, checkEta, checkStatus, checkDistTotal, checkDistUser, checkPresents].forEach(cb => {
-                cb.addEventListener('change', savePrefs);
-            });
 
             [selectPrioEta, selectPrioDist].forEach(sel => {
                 sel.addEventListener('change', savePrefs);

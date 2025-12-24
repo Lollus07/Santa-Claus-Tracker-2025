@@ -105,13 +105,76 @@
         "wrong": "Wrong!",
         "finalScoreQuiz": "You answered {score} out of {total} correctly!",
         "questions": [
-            { "question": "Who is the red-nosed reindeer?", "answers": ["Dasher", "Prancer", "Rudolph", "Vixen"], "correctAnswer": 2 },
-            { "question": "What are the two other most popular names for Santa Claus?", "answers": ["Saint Nick & Kris Kringle", "Father Christmas & Captain Noel", "Sir Nicholas & Papa Elf", "Mr. Claus & The Big Guy"], "correctAnswer": 0 },
-            { "question": "What decoration is traditionally placed on top of a Christmas tree?", "answers": ["A pickle", "A bell", "An angel or a star", "A candy cane"], "correctAnswer": 2 },
-            { "question": "In \"The Twelve Days of Christmas\", what is given on the 5th day?", "answers": ["Six geese a-laying", "Five golden rings", "Four calling birds", "A partridge in a pear tree"], "correctAnswer": 1 },
-            { "question": "What country did the tradition of Christmas trees come from?", "answers": ["Germany", "England", "Norway", "United States"], "correctAnswer": 0 },
-            { "question": "What food is traditionally left out for Santa on Christmas Eve?", "answers": ["Pizza and Soda", "Cookies and Milk", "Carrots and Water", "A Sandwich"], "correctAnswer": 1 },
-            { "question": "How many reindeer pull Santa's sleigh (including Rudolph)?", "answers": ["8", "10", "9", "12"], "correctAnswer": 2 }
+            {
+                "question": "Who is the red-nosed reindeer?",
+                "answers": [
+                    "Dasher",
+                    "Prancer",
+                    "Rudolph",
+                    "Vixen"
+                ],
+                "correctAnswer": 2
+            },
+            {
+                "question": "What are the two other most popular names for Santa Claus?",
+                "answers": [
+                    "Saint Nick & Kris Kringle",
+                    "Father Christmas & Captain Noel",
+                    "Sir Nicholas & Papa Elf",
+                    "Mr. Claus & The Big Guy"
+                ],
+                "correctAnswer": 0
+            },
+            {
+                "question": "What decoration is traditionally placed on top of a Christmas tree?",
+                "answers": [
+                    "A pickle",
+                    "A bell",
+                    "An angel or a star",
+                    "A candy cane"
+                ],
+                "correctAnswer": 2
+            },
+            {
+                "question": "In \"The Twelve Days of Christmas\", what is given on the 5th day?",
+                "answers": [
+                    "Six geese a-laying",
+                    "Five golden rings",
+                    "Four calling birds",
+                    "A partridge in a pear tree"
+                ],
+                "correctAnswer": 1
+            },
+            {
+                "question": "What country did the tradition of Christmas trees come from?",
+                "answers": [
+                    "Germany",
+                    "England",
+                    "Norway",
+                    "United States"
+                ],
+                "correctAnswer": 0
+            },
+            {
+                "question": "What food is traditionally left out for Santa on Christmas Eve?",
+                "answers": [
+                    "Pizza and Soda",
+                    "Cookies and Milk",
+                    "Carrots and Water",
+                    "A Sandwich"
+                ],
+                "correctAnswer": 1
+            },
+            {
+                "question": "How many reindeer pull Santa's sleigh (including Rudolph)?",
+                "answers": [
+                    "8",
+                    "10",
+                    "9",
+                    "12"
+                ],
+                "correctAnswer": 2
+            }
         ]
     },
     "faqContent": "\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">When does Santa start his journey?</summary><p class=\"mt-2 pl-4\">Santa begins his magical journey on December 24th, as soon as the last time zone on Earth enters Christmas Eve!</p></details>\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">How can I see the live tracker?</summary><p class=\"mt-2 pl-4\">The live tracker becomes available as soon as the countdown on the main page reaches zero. A button will appear to take you directly to the map.</p></details>\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">What's the difference between this, NORAD's, and Google's tracker?</summary><p class=\"mt-2 pl-4\">While all three celebrate Santa's journey, we each have our own unique charm! <b>NORAD Tracks Santa</b> has a rich history rooted in a real-life military command center. <b>Google's Santa Tracker</b> is known for its large collection of colorful games and videos. We focus on a cozy, interactive village experience with our own set of unique games and news from the North Pole.</p></details>\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">Is this tracker affiliated with NORAD or Google?</summary><p class=\"mt-2 pl-4\">No, this is an independent Santa tracker created by fans of Christmas for everyone to enjoy. We are not affiliated with NORAD, the US military, or Google, but we share their love for the holiday spirit!</p></details>\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">Are the games and activities free?</summary><p class=\"mt-2 pl-4\">Yes, absolutely! Everything in Santa's Village is completely free to enjoy. It's our gift to you!</p></details>\n                    <details class=\"mb-2 bg-gray-100 p-2 rounded-lg\"><summary class=\"font-bold cursor-pointer\">Do you collect any of my personal data?</summary><p class=\"mt-2 pl-4\">No, we do not collect any personal information. Your privacy is very important to us. For more details, please read our Privacy Policy.</p></details>\n                ",
@@ -163,53 +226,194 @@
         "Their eyes change color with the seasons: golden in the summer to reflect sunlight and blue in the winter to see better in the dim light."
     ],
     "dailyNews": {
-        "11-10": { "headline": "The Village Awakens", "body": "The first snowflake fell today, marking the official start of the season! The elves are coming out of hibernation, and the workshop lights are flickering back on. There's a special magic in the air." },
-        "11-11": { "headline": "Reindeer Yoga", "body": "To stay limber, the reindeer have started a yoga class. Their favorite pose? The 'North Star Salute.' It's said to do wonders for their flying flexibility." },
-        "11-12": { "headline": "Ice Sculpture Contest", "body": "The elves held their annual ice sculpture contest. Pip the elf won with a perfect, 1:100 scale replica of Santa's sleigh." },
-        "11-13": { "headline": "Sparkle Shortage", "body": "There was a brief shortage of stardust, the main ingredient for gift sparkle. Luckily, a quick expedition to the Orion Nebula resolved the issue." },
-        "11-14": { "headline": "Elf Movie Night", "body": "Tonight's feature at the village cinema is 'Home Alone: The Reindeer Edition.' It's a timeless classic that always gets big laughs." },
-        "11-15": { "headline": "Toy Inventory", "body": "It's inventory time! The head elves are checking the toy stocks left over from last year. What will be the most requested items this year? The bets are on!" },
-        "11-16": { "headline": "Geography Lesson for Santa", "body": "Santa is reviewing the world maps. With all the new cities and neighborhoods, it's crucial not to miss a single house!" },
-        "11-17": { "headline": "Candy Factory at Full Throttle", "body": "The candy factory has tripled its production of candy canes. This year's flavor? Peppermint with a hint of aurora borealis." },
-        "11-18": { "headline": "Inventor Elf Unveils 'Robo-Elf'", "body": "Gadget, the inventor elf, presented his latest creation: an automaton that helps with wrapping. It had a few initial glitches, accidentally wrapping Mrs. Claus's cat." },
-        "11-19": { "headline": "Workshop Spring Cleaning", "body": "Today is the day for a big clean-up. The elves are dusting, polishing, and tidying every corner of the workshop to prepare for the final rush." },
-        "11-20": { "headline": "Mrs. Claus Experiments with New Cookies", "body": "A delicious aroma is wafting from Mrs. Claus's kitchen. She's testing a new recipe for reindeer energy cookies. Rumor has it they contain a secret ingredient that makes them fly faster." },
-        "11-21": { "headline": "Refresher Course for Mail Elves", "body": "The post office elves are taking a course on how to handle the massive volume of incoming letters. The priority is to ensure every wish is read." },
-        "11-22": { "headline": "Comet the Reindeer Wins the Speed Race", "body": "In the annual reindeer speed race, Comet outpaced everyone, proving to be the fastest of the group. Her secret? A diet rich in magical lichens." },
-        "11-23": { "headline": "North Pole Mystery: Who Ate the Pie?", "body": "A blueberry pie intended for the elf cafeteria has mysteriously disappeared. Suspicions fall on Glutton the polar bear, known for his sweet tooth." },
-        "11-24": { "headline": "Santa Tries On His New Suit", "body": "The elf tailors have delivered Santa's suit for the big night. It's redder and brighter than ever, with shining gold buttons." },
-        "11-25": { "headline": "First Sleigh Flight Test", "body": "Santa conducted the first test flight of the season with his sleigh. Just a short spin over the village, but the excitement is already soaring. The sleigh seems faster than ever!" },
-        "11-26": { "headline": "Elf Orchestra Tunes Up", "body": "The North Pole symphony orchestra is tuning its instruments for the big Christmas Eve concert. The sound of the ice harps is simply enchanting." },
-        "11-27": { "headline": "Hot Chocolate Day", "body": "To keep spirits high, today was declared Hot Chocolate Day. Every elf received a steaming mug with whipped cream and colorful sprinkles." },
-        "11-28": { "headline": "Sleigh Lights Check", "body": "The mechanic elves are checking the sleigh's lighting system, including Rudolph's powerful headlight. Visibility will be perfect, even in the thickest fog." },
-        "11-29": { "headline": "Language Lesson for Santa", "body": "Santa is brushing up on how to say 'Merry Christmas' in every language in the world. He wants to make sure he leaves the right greeting in every home." },
-        "11-30": { "headline": "Elf Choir Rehearsals Begin", "body": "The famous elf choir has started rehearsals for Christmas Eve. Their crystal-clear voices are echoing throughout the village, bringing joy and cheer. This year, they will perform a new medley of Christmas carols." },
-        "12-1": { "headline": "Workshop in Full Swing!", "body": "Only 24 days to go! Santa's workshop is operating at full capacity. The elves are building toys, wrapping gifts, and singing Christmas carols. The air smells of gingerbread and magic." },
-        "12-2": { "headline": "Anti-Turbulence Training for Reindeer", "body": "The reindeer are practicing in a flight simulator to handle the most extreme turbulence. This year they are ready for anything, even a close encounter with a jet." },
-        "12-3": { "headline": "Artificial Snow Machine Unclogged", "body": "The machine that produces snow for the elves' ski slopes had a small jam, but it's now working again. The elves can go back to enjoying their breaks on the snow." },
-        "12-4": { "headline": "The Giant Christmas Puzzle", "body": "In the common room, the elves are working together to complete a 10,000-piece puzzle of the village. Only one piece is missing: Rudolph's nose." },
-        "12-5": { "headline": "Toy Designs Are Finalized", "body": "The engineer elves are putting the final touches on this year's toy designs. There's a race car that runs on chocolate and a doll that sings in 50 different languages!" },
-        "12-6": { "headline": "Mrs. Claus Decorates the House", "body": "Mrs. Claus has started decorating Santa's house. Garlands, mistletoe, and sparkling lights make every room a masterpiece of Christmas spirit." },
-        "12-7": { "headline": "Snowball Fight Tournament", "body": "The annual snowball fight tournament was held today. The 'Snowflakes' team beat the 'Icicles' in a thrilling and very wet final." },
-        "12-8": { "headline": "Village Christmas Tree Lighting", "body": "This evening, with a grand ceremony, the enormous Christmas tree in the center of the village square was lit. Its lights are visible for miles." },
-        "12-9": { "headline": "Post Office Swamped with Letters", "body": "The post office has received a record wave of letters. The elves are working extra shifts to sort them all by city and country." },
-        "12-10": { "headline": "Ribbon Quality Control", "body": "An entire team of elves is dedicated to ribbon quality control. Every roll is inspected to ensure the colors are bright and the sparkle is perfect. Perfection is a must!" },
-        "12-11": { "headline": "Silent Chimney Descent Class", "body": "Santa is teaching a special class for apprentice elves on how to slide down chimneys without making a sound. The secret? A pinch of magic and a lot of practice." },
-        "12-12": { "headline": "The Night of Shooting Stars", "body": "Tonight, the sky above the North Pole was illuminated by a meteor shower. The elves made wishes for a peaceful and happy Christmas for all." },
-        "12-13": { "headline": "Gingerbread Day", "body": "Today is dedicated to gingerbread. Throughout the village, gingerbread houses are being built, decorated with candies and colorful icing." },
-        "12-14": { "headline": "Final Sleigh Inspection", "body": "The engineer elves have completed the final inspection of the sleigh. The runners have been polished, the reins reinforced, and the magic engine is at full power." },
-        "12-15": { "headline": "Reindeer Train with the Sleigh", "body": "The reindeer's training is in full swing. They are now pulling the sleigh loaded with huge sacks of snow to simulate the weight of the gifts. Rudolph leads the team in acrobatic flights over the North Pole." },
-        "12-16": { "headline": "The Great Book of Names is Checked", "body": "Santa is leafing through the Great Book of Names for one last check. He wants to be sure he doesn't forget anyone." },
-        "12-17": { "headline": "Sleigh Loading Dress Rehearsal", "body": "The elves are conducting a dress rehearsal for loading the sleigh in the shortest possible time. It's a perfect choreography, planned down to the smallest detail." },
-        "12-18": { "headline": "The Gift-Wrapping Machine Breaks Down!", "body": "Panic in the workshop! The Wrap-O-Matic 5000 started shooting out confetti instead of wrapping gifts. Head elf, Bric, was last seen with a screwdriver and a very worried expression." },
-        "12-19": { "headline": "The Global Weather Forecast", "body": "The meteorologist elves are preparing the global weather forecast for Christmas Eve. Santa will know exactly which storms to avoid and where to find favorable winds." },
-        "12-20": { "headline": "The Nice List is So Long!", "body": "Santa is updating his famous list, and this year it's longer than ever! It seems children all over the world have been especially good. The elves are working overtime to not disappoint anyone." },
-        "12-21": { "headline": "Santa's Pep Talk", "body": "Santa gave a speech to all the elves and reindeer, thanking them for their hard work. The excitement and team spirit are at their peak." },
-        "12-22": { "headline": "Powdered Sugar Storm", "body": "A bizarre storm has hit the village: instead of snow, powdered sugar fell! Mrs. Claus suspects a clumsy elf left the magic sugar silo open. Now the whole village looks delicious." },
-        "12-23": { "headline": "The Night Before the Night", "body": "There's an atmosphere of calm excitement throughout the village. The reindeer are resting, the elves are doing their final checks, and Santa is studying the world map. Everything must be perfect." },
-        "12-24": { "headline": "Everything is Ready!", "body": "The moment has almost arrived. The last gift has been wrapped. The sleigh is loaded and the reindeer are pawing the ground, ready to go. Santa is checking his list one last time. The wait is over!" },
-        "12-25": { "headline": "Mission Accomplished!", "body": "At first light, the sleigh landed softly at the North Pole. Mission accomplished! Every gift has been delivered. Santa, tired but happy, is enjoying a cup of hot chocolate. It's time for a long and well-deserved rest." },
-        "default": { "headline": "All Quiet at the North Pole", "body": "Right now, the North Pole is an oasis of peace. Santa is dedicated to his hobbies, while the elves enjoy their vacation. It's a well-deserved rest before it all starts again." }
+        "11-10": {
+            "headline": "The Village Awakens",
+            "body": "The first snowflake fell today, marking the official start of the season! The elves are coming out of hibernation, and the workshop lights are flickering back on. There's a special magic in the air."
+        },
+        "11-11": {
+            "headline": "Reindeer Yoga",
+            "body": "To stay limber, the reindeer have started a yoga class. Their favorite pose? The 'North Star Salute.' It's said to do wonders for their flying flexibility."
+        },
+        "11-12": {
+            "headline": "Ice Sculpture Contest",
+            "body": "The elves held their annual ice sculpture contest. Pip the elf won with a perfect, 1:100 scale replica of Santa's sleigh."
+        },
+        "11-13": {
+            "headline": "Sparkle Shortage",
+            "body": "There was a brief shortage of stardust, the main ingredient for gift sparkle. Luckily, a quick expedition to the Orion Nebula resolved the issue."
+        },
+        "11-14": {
+            "headline": "Elf Movie Night",
+            "body": "Tonight's feature at the village cinema is 'Home Alone: The Reindeer Edition.' It's a timeless classic that always gets big laughs."
+        },
+        "11-15": {
+            "headline": "Toy Inventory",
+            "body": "It's inventory time! The head elves are checking the toy stocks left over from last year. What will be the most requested items this year? The bets are on!"
+        },
+        "11-16": {
+            "headline": "Geography Lesson for Santa",
+            "body": "Santa is reviewing the world maps. With all the new cities and neighborhoods, it's crucial not to miss a single house!"
+        },
+        "11-17": {
+            "headline": "Candy Factory at Full Throttle",
+            "body": "The candy factory has tripled its production of candy canes. This year's flavor? Peppermint with a hint of aurora borealis."
+        },
+        "11-18": {
+            "headline": "Inventor Elf Unveils 'Robo-Elf'",
+            "body": "Gadget, the inventor elf, presented his latest creation: an automaton that helps with wrapping. It had a few initial glitches, accidentally wrapping Mrs. Claus's cat."
+        },
+        "11-19": {
+            "headline": "Workshop Spring Cleaning",
+            "body": "Today is the day for a big clean-up. The elves are dusting, polishing, and tidying every corner of the workshop to prepare for the final rush."
+        },
+        "11-20": {
+            "headline": "Mrs. Claus Experiments with New Cookies",
+            "body": "A delicious aroma is wafting from Mrs. Claus's kitchen. She's testing a new recipe for reindeer energy cookies. Rumor has it they contain a secret ingredient that makes them fly faster."
+        },
+        "11-21": {
+            "headline": "Refresher Course for Mail Elves",
+            "body": "The post office elves are taking a course on how to handle the massive volume of incoming letters. The priority is to ensure every wish is read."
+        },
+        "11-22": {
+            "headline": "Comet the Reindeer Wins the Speed Race",
+            "body": "In the annual reindeer speed race, Comet outpaced everyone, proving to be the fastest of the group. Her secret? A diet rich in magical lichens."
+        },
+        "11-23": {
+            "headline": "North Pole Mystery: Who Ate the Pie?",
+            "body": "A blueberry pie intended for the elf cafeteria has mysteriously disappeared. Suspicions fall on Glutton the polar bear, known for his sweet tooth."
+        },
+        "11-24": {
+            "headline": "Santa Tries On His New Suit",
+            "body": "The elf tailors have delivered Santa's suit for the big night. It's redder and brighter than ever, with shining gold buttons."
+        },
+        "11-25": {
+            "headline": "First Sleigh Flight Test",
+            "body": "Santa conducted the first test flight of the season with his sleigh. Just a short spin over the village, but the excitement is already soaring. The sleigh seems faster than ever!"
+        },
+        "11-26": {
+            "headline": "Elf Orchestra Tunes Up",
+            "body": "The North Pole symphony orchestra is tuning its instruments for the big Christmas Eve concert. The sound of the ice harps is simply enchanting."
+        },
+        "11-27": {
+            "headline": "Hot Chocolate Day",
+            "body": "To keep spirits high, today was declared Hot Chocolate Day. Every elf received a steaming mug with whipped cream and colorful sprinkles."
+        },
+        "11-28": {
+            "headline": "Sleigh Lights Check",
+            "body": "The mechanic elves are checking the sleigh's lighting system, including Rudolph's powerful headlight. Visibility will be perfect, even in the thickest fog."
+        },
+        "11-29": {
+            "headline": "Language Lesson for Santa",
+            "body": "Santa is brushing up on how to say 'Merry Christmas' in every language in the world. He wants to make sure he leaves the right greeting in every home."
+        },
+        "11-30": {
+            "headline": "Elf Choir Rehearsals Begin",
+            "body": "The famous elf choir has started rehearsals for Christmas Eve. Their crystal-clear voices are echoing throughout the village, bringing joy and cheer. This year, they will perform a new medley of Christmas carols."
+        },
+        "12-1": {
+            "headline": "Workshop in Full Swing!",
+            "body": "Only 24 days to go! Santa's workshop is operating at full capacity. The elves are building toys, wrapping gifts, and singing Christmas carols. The air smells of gingerbread and magic."
+        },
+        "12-2": {
+            "headline": "Anti-Turbulence Training for Reindeer",
+            "body": "The reindeer are practicing in a flight simulator to handle the most extreme turbulence. This year they are ready for anything, even a close encounter with a jet."
+        },
+        "12-3": {
+            "headline": "Artificial Snow Machine Unclogged",
+            "body": "The machine that produces snow for the elves' ski slopes had a small jam, but it's now working again. The elves can go back to enjoying their breaks on the snow."
+        },
+        "12-4": {
+            "headline": "The Giant Christmas Puzzle",
+            "body": "In the common room, the elves are working together to complete a 10,000-piece puzzle of the village. Only one piece is missing: Rudolph's nose."
+        },
+        "12-5": {
+            "headline": "Toy Designs Are Finalized",
+            "body": "The engineer elves are putting the final touches on this year's toy designs. There's a race car that runs on chocolate and a doll that sings in 50 different languages!"
+        },
+        "12-6": {
+            "headline": "Mrs. Claus Decorates the House",
+            "body": "Mrs. Claus has started decorating Santa's house. Garlands, mistletoe, and sparkling lights make every room a masterpiece of Christmas spirit."
+        },
+        "12-7": {
+            "headline": "Snowball Fight Tournament",
+            "body": "The annual snowball fight tournament was held today. The 'Snowflakes' team beat the 'Icicles' in a thrilling and very wet final."
+        },
+        "12-8": {
+            "headline": "Village Christmas Tree Lighting",
+            "body": "This evening, with a grand ceremony, the enormous Christmas tree in the center of the village square was lit. Its lights are visible for miles."
+        },
+        "12-9": {
+            "headline": "Post Office Swamped with Letters",
+            "body": "The post office has received a record wave of letters. The elves are working extra shifts to sort them all by city and country."
+        },
+        "12-10": {
+            "headline": "Ribbon Quality Control",
+            "body": "An entire team of elves is dedicated to ribbon quality control. Every roll is inspected to ensure the colors are bright and the sparkle is perfect. Perfection is a must!"
+        },
+        "12-11": {
+            "headline": "Silent Chimney Descent Class",
+            "body": "Santa is teaching a special class for apprentice elves on how to slide down chimneys without making a sound. The secret? A pinch of magic and a lot of practice."
+        },
+        "12-12": {
+            "headline": "The Night of Shooting Stars",
+            "body": "Tonight, the sky above the North Pole was illuminated by a meteor shower. The elves made wishes for a peaceful and happy Christmas for all."
+        },
+        "12-13": {
+            "headline": "Gingerbread Day",
+            "body": "Today is dedicated to gingerbread. Throughout the village, gingerbread houses are being built, decorated with candies and colorful icing."
+        },
+        "12-14": {
+            "headline": "Final Sleigh Inspection",
+            "body": "The engineer elves have completed the final inspection of the sleigh. The runners have been polished, the reins reinforced, and the magic engine is at full power."
+        },
+        "12-15": {
+            "headline": "Reindeer Train with the Sleigh",
+            "body": "The reindeer's training is in full swing. They are now pulling the sleigh loaded with huge sacks of snow to simulate the weight of the gifts. Rudolph leads the team in acrobatic flights over the North Pole."
+        },
+        "12-16": {
+            "headline": "The Great Book of Names is Checked",
+            "body": "Santa is leafing through the Great Book of Names for one last check. He wants to be sure he doesn't forget anyone."
+        },
+        "12-17": {
+            "headline": "Sleigh Loading Dress Rehearsal",
+            "body": "The elves are conducting a dress rehearsal for loading the sleigh in the shortest possible time. It's a perfect choreography, planned down to the smallest detail."
+        },
+        "12-18": {
+            "headline": "The Gift-Wrapping Machine Breaks Down!",
+            "body": "Panic in the workshop! The Wrap-O-Matic 5000 started shooting out confetti instead of wrapping gifts. Head elf, Bric, was last seen with a screwdriver and a very worried expression."
+        },
+        "12-19": {
+            "headline": "The Global Weather Forecast",
+            "body": "The meteorologist elves are preparing the global weather forecast for Christmas Eve. Santa will know exactly which storms to avoid and where to find favorable winds."
+        },
+        "12-20": {
+            "headline": "The Nice List is So Long!",
+            "body": "Santa is updating his famous list, and this year it's longer than ever! It seems children all over the world have been especially good. The elves are working overtime to not disappoint anyone."
+        },
+        "12-21": {
+            "headline": "Santa's Pep Talk",
+            "body": "Santa gave a speech to all the elves and reindeer, thanking them for their hard work. The excitement and team spirit are at their peak."
+        },
+        "12-22": {
+            "headline": "Powdered Sugar Storm",
+            "body": "A bizarre storm has hit the village: instead of snow, powdered sugar fell! Mrs. Claus suspects a clumsy elf left the magic sugar silo open. Now the whole village looks delicious."
+        },
+        "12-23": {
+            "headline": "The Night Before the Night",
+            "body": "There's an atmosphere of calm excitement throughout the village. The reindeer are resting, the elves are doing their final checks, and Santa is studying the world map. Everything must be perfect."
+        },
+        "12-24": {
+            "headline": "Everything is Ready!",
+            "body": "The moment has almost arrived. The last gift has been wrapped. The sleigh is loaded and the reindeer are pawing the ground, ready to go. Santa is checking his list one last time. The wait is over!"
+        },
+        "12-25": {
+            "headline": "Mission Accomplished!",
+            "body": "At first light, the sleigh landed softly at the North Pole. Mission accomplished! Every gift has been delivered. Santa, tired but happy, is enjoying a cup of hot chocolate. It's time for a long and well-deserved rest."
+        },
+        "default": {
+            "headline": "All Quiet at the North Pole",
+            "body": "Right now, the North Pole is an oasis of peace. Santa is dedicated to his hobbies, while the elves enjoy their vacation. It's a well-deserved rest before it all starts again."
+        }
     },
     "notFoundTitle": "Page Not Found!",
     "notFoundOops": "🎅 Oops! It looks like this page got lost in the snow. 🎄",
@@ -294,5 +498,7 @@
                 "url": "https://speechless-parrot.github.io/santas-journey-tracking"
             }
         }
-    }
+    },
+    "statistics": "Statistics",
+    "priorities": "Priorities"
 }
