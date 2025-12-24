@@ -234,7 +234,7 @@
             border-radius: 15px;
             padding: 20px;
             width: 90%;
-            max-width: 400px;
+            max-width: 600px;
             color: white;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
         }
@@ -1157,7 +1157,7 @@
             "priorities": "Priorities",
             "visibleStats": "Visible Statistics",
             "optTraveling": "Traveling To",
-            "optStop": "Current / Last Stop",
+            "optStop": "Current Stop",
             "optEta": "Estimated Arrival",
             "optStatus": "Status",
             "optDistTotal": "Distance Traveled",
@@ -1220,7 +1220,7 @@
             "priorities": "Priorità",
             "visibleStats": "Statistiche Visibili",
             "optTraveling": "In Viaggio Verso",
-            "optStop": "Fermata Attuale / Ultima",
+            "optStop": "Fermata Attuale",
             "optEta": "Arrivo Stimato",
             "optStatus": "Stato",
             "optDistTotal": "Distanza Percorsa",
@@ -1283,7 +1283,7 @@
             "priorities": "Prioridades",
             "visibleStats": "Estadísticas Visibles",
             "optTraveling": "Viajando A",
-            "optStop": "Parada Actual / Última",
+            "optStop": "Parada Actual",
             "optEta": "Llegada Estimada",
             "optStatus": "Estado",
             "optDistTotal": "Distancia Recorrida",
@@ -1346,7 +1346,7 @@
             "priorities": "Priorités",
             "visibleStats": "Statistiques Visibles",
             "optTraveling": "En Route Vers",
-            "optStop": "Arrêt Actuel / Dernier",
+            "optStop": "Arrêt Actuel",
             "optEta": "Arrivée Estimée",
             "optStatus": "Statut",
             "optDistTotal": "Distance Parcourue",
@@ -1409,7 +1409,7 @@
             "priorities": "Prioritäten",
             "visibleStats": "Sichtbare Statistiken",
             "optTraveling": "Reist Nach",
-            "optStop": "Aktueller / Letzter Halt",
+            "optStop": "Aktueller Halt",
             "optEta": "Geschätzte Ankunft",
             "optStatus": "Status",
             "optDistTotal": "Zurückgelegte Strecke",
@@ -1472,7 +1472,7 @@
             "priorities": "优先级",
             "visibleStats": "可见统计数据",
             "optTraveling": "前往",
-            "optStop": "当前 / 最后一站",
+            "optStop": "当前站点",
             "optEta": "预计到达",
             "optStatus": "状态",
             "optDistTotal": "已行驶距离",
@@ -3221,7 +3221,7 @@
                 // Update Menu Values for Traveling/Stop
                 if (destTitleText === t('travelingTo')) {
                     if (menuValTraveling) menuValTraveling.textContent = destNameText;
-                    if (menuValStop) menuValStop.textContent = `${current.city}, ${current.region}`;
+                    if (menuValStop) menuValStop.textContent = "--";
                 } else {
                     if (menuValTraveling) menuValTraveling.textContent = "--";
                     if (menuValStop) menuValStop.textContent = destNameText;
