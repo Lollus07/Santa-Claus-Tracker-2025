@@ -1157,7 +1157,7 @@
             "priorities": "Priorities",
             "visibleStats": "Visible Statistics",
             "optTraveling": "Traveling To",
-            "optStop": "Current Stop",
+            "optStop": "Current / Last Stop",
             "optEta": "Estimated Arrival",
             "optStatus": "Status",
             "optDistTotal": "Distance Traveled",
@@ -1220,7 +1220,7 @@
             "priorities": "Priorità",
             "visibleStats": "Statistiche Visibili",
             "optTraveling": "In Viaggio Verso",
-            "optStop": "Fermata Attuale",
+            "optStop": "Fermata Attuale / Ultima",
             "optEta": "Arrivo Stimato",
             "optStatus": "Stato",
             "optDistTotal": "Distanza Percorsa",
@@ -1283,7 +1283,7 @@
             "priorities": "Prioridades",
             "visibleStats": "Estadísticas Visibles",
             "optTraveling": "Viajando A",
-            "optStop": "Parada Actual",
+            "optStop": "Parada Actual / Última",
             "optEta": "Llegada Estimada",
             "optStatus": "Estado",
             "optDistTotal": "Distancia Recorrida",
@@ -1346,7 +1346,7 @@
             "priorities": "Priorités",
             "visibleStats": "Statistiques Visibles",
             "optTraveling": "En Route Vers",
-            "optStop": "Arrêt Actuel",
+            "optStop": "Arrêt Actuel / Dernier",
             "optEta": "Arrivée Estimée",
             "optStatus": "Statut",
             "optDistTotal": "Distance Parcourue",
@@ -1409,7 +1409,7 @@
             "priorities": "Prioritäten",
             "visibleStats": "Sichtbare Statistiken",
             "optTraveling": "Reist Nach",
-            "optStop": "Aktueller Halt",
+            "optStop": "Aktueller / Letzter Halt",
             "optEta": "Geschätzte Ankunft",
             "optStatus": "Status",
             "optDistTotal": "Zurückgelegte Strecke",
@@ -1472,7 +1472,7 @@
             "priorities": "优先级",
             "visibleStats": "可见统计数据",
             "optTraveling": "前往",
-            "optStop": "当前站点",
+            "optStop": "当前 / 最后一站",
             "optEta": "预计到达",
             "optStatus": "状态",
             "optDistTotal": "已行驶距离",
@@ -3221,7 +3221,7 @@
                 // Update Menu Values for Traveling/Stop
                 if (destTitleText === t('travelingTo')) {
                     if (menuValTraveling) menuValTraveling.textContent = destNameText;
-                    if (menuValStop) menuValStop.textContent = "--";
+                    if (menuValStop) menuValStop.textContent = `${current.city}, ${current.region}`;
                 } else {
                     if (menuValTraveling) menuValTraveling.textContent = "--";
                     if (menuValStop) menuValStop.textContent = destNameText;
