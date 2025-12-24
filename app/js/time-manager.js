@@ -77,9 +77,9 @@ const TimeManager = {
 
             const dateHeader = response.headers.get('Date');
             if (dateHeader) {
-                const serverTime = new Date(dateHeader).getTime();
+                const serverTime = new Date(dateHeader).getTime() + 15000; // Add 15 seconds to compensate for cache delay
                 if (!isNaN(serverTime)) {
-                    console.log("Synced via Server Header");
+                    console.log("Synced via Server Header (+15s adjustment)");
                     return serverTime;
                 }
             }
