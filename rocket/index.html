@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <!-- Viewport meta tag ottimizzato per un'esperienza a schermo intero e non scalabile dall'utente. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>Avventura dell'Elfo sul Razzo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <!-- Carica il file delle traduzioni PRIMA dello script del gioco -->
+    <script src="translations.js"></script>
+    <style>
+        /* Stile di base per il corpo della pagina, nasconde lo scroll e imposta il font a tema natalizio. */
+        body {
+            font-family: 'Mountains of Christmas', cursive;
+            overflow: hidden;
+            background: #000;
+            margin: 0;
+            padding: 0;
+        }
+        /* Contenitore principale del gioco che occupa l'intera viewport e centra il canvas. */
+        .game-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        /* Il canvas viene posizionato per riempire il contenitore, causando uno stretch se le proporzioni non sono 16:9 */
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            touch-action: none;
+        }
+        /* Livello UI posizionato sopra il canvas. */
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 4px #000000;
+            pointer-events: none; /* Permette ai click di "passare attraverso" e raggiungere il canvas. */
+        }
+        /* Stile comune per le schermate di overlay (start, game over, vittoria). */
+        #start-screen, #game-over-screen, #win-screen {
+            background-color: rgba(0, 20, 50, 0.85);
+            padding: 2rem 4rem;
+            border-radius: 2rem;
+            text-align: center;
+            border: 4px solid #fff;
+            box-shadow: 0 0 30px rgba(173, 216, 230, 0.7);
+            pointer-events: all; /* Riabilita gli eventi per gli elementi interattivi all'interno. */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        /* Animazione di dissolvenza in entrata. */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        /* Stili per i titoli principali. */
+        h1 {
+            font-size: 3rem;
+            letter-spacing: 2px;
+        }
+        p, button {
+            font-size: 1.5rem;
+        }
+        /* Stile base per i bottoni. */
+        button {
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 1rem;
+            border: 2px solid #fff;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+        }
+        #start-button { background: linear-gradient(145deg, #22c55e, #16a34a); }
+        #restart-button { background: linear-gradient(145deg, #ef4444, #dc2626); }
+        #play-again-button, #win-screen button { background: linear-gradient(145deg, #f59e0b, #d97706); }
+        #pause-button { background: linear-gradient(145deg, #3b82f6, #2563eb); }
+
+        /* Contenitore per le informazioni di gioco (punteggio, vite, area). */
+        #game-info {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            box-sizing: border-box;
+            pointer-events: none;
+        }
+        #score-display, #area-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        #pause-button {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 1rem;
+            font-size: 1.2rem;
+            pointer-events: all;
+        }
+        /* Notifica di cambio area. */
+        #area-notification {
+            font-size: 4rem;
+            animation: fadeInOut 3s forwards;
+            position: absolute;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+            20% { opacity: 1; transform: scale(1) translateY(0); }
+            80% { opacity: 1; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(1.2) translateY(-20px); }
+        }
+        
+        /* Media query per dispositivi mobili con schermo piccolo. */
+        @media (max-width: 768px) {
+            #score-display, #area-display { font-size: 1.8rem; }
+            #game-info { padding: 15px; }
+            h1 { font-size: 2.2rem; }
+            p, button { font-size: 1.2rem; }
+            #start-screen, #game-over-screen, #win-screen { padding: 1.5rem 2rem; width: 90%; }
+            #pause-button { top: 15px; font-size: 1rem; padding: 0.4rem 0.8rem;}
+        }
+
+        /* Schermata di blocco per orientamento verticale. */
+        #orientation-lock {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background-color: #0a192f;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+        #orientation-lock .message {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            animation: fadeIn 1s;
+        }
+        /* Aggiunti data-translate per i18n */
+        #orientation-lock h1 { font-size: 2.5rem; }
+        #orientation-lock p { font-size: 1.2rem; max-width: 80%; }
+        #orientation-lock svg { animation: rotate-animation 2s infinite linear; }
+        @keyframes rotate-animation {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-900">
+
+<!-- Schermata di avviso per l'orientamento del dispositivo -->
+<div id="orientation-lock" class="hidden">
+    <div class="message">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 2v6h6M21.5 22v-6h-6"/><path d="M22 11.5A10 10 0 0 0 3.5 12.5"/><path d="M2 12.5a10 10 0 0 0 18.5-1"/></svg>
+        <!-- Testo rimosso, sarà impostato da JS -->
+        <h1 data-translate="rotateTitle"></h1>
+        <p data-translate="rotateMessage"></p>
+    </div>
+</div>
+
+<div class="game-container">
+    <canvas id="gameCanvas"></canvas>
+    <div id="ui-layer">
+        <!-- Schermate di gioco (avvio, game over, vittoria) -->
+        <!-- Testo rimosso da HTML e attributi data-translate aggiunti -->
+        <div id="start-screen">
+            <h1 class="mb-4" data-translate="title"></h1>
+            <p class="mb-6" data-translate="instructions"></p>
+            <button id="start-button" data-translate="startButton"></button>
+        </div>
+        <div id="game-over-screen" class="hidden">
+            <h1 class="mb-4" data-translate="gameOverTitle"></h1>
+            <p class="mb-2"><span data-translate="finalScore"></span> <span id="final-score">0</span></p>
+            <p class="mb-6" data-translate="gameOverRetry"></p>
+            <button id="restart-button" data-translate="restartButton"></button>
+        </div>
+        <div id="win-screen" class="hidden">
+            <h1 class="mb-4" data-translate="winTitle"></h1>
+            <p class="mb-2"><span data-translate="finalScore"></span> <span id="win-score">0</span></p>
+            <p class="mb-6" data-translate="winMessage"></p>
+            <button id="play-again-button" data-translate="playAgainButton"></button>
+        </div>
+        <div id="game-info" class="hidden">
+            <div><div id="score-display"></div></div>
+            <button id="pause-button" data-translate="pauseButton"></button>
+            <div style="text-align: right;"><div id="area-display"></div></div>
+        </div>
+        <div id="area-notification" class="hidden"></div>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const startScreen = document.getElementById('start-screen');
+    const gameOverScreen = document.getElementById('game-over-screen');
+    const winScreen = document.getElementById('win-screen');
+    const startButton = document.getElementById('start-button');
+    const restartButton = document.getElementById('restart-button');
+    const playAgainButton = document.getElementById('play-again-button');
+    const scoreDisplay = document.getElementById('score-display');
+    const finalScoreDisplay = document.getElementById('final-score');
+    const winScoreDisplay = document.getElementById('win-score');
+    const areaDisplay = document.getElementById('area-display');
+    const areaNotification = document.getElementById('area-notification');
+    const gameInfo = document.getElementById('game-info');
+    const pauseButton = document.getElementById('pause-button');
+    
+    // --- GESTIONE LINGUA ---
+    let langStrings = {};
+
+    /**
+     * Rileva la lingua del browser e imposta la lingua corrente.
+     * Fa il fallback su 'en' se la lingua non è supportata.
+     */
+    function getLanguage() {
+        const userLang = navigator.language || navigator.userLanguage; // es: "it-IT" o "en-US"
+        const shortLang = userLang.split('-')[0]; // es: "it" o "en"
+        
+        if (translations[shortLang]) {
+            langStrings = translations[shortLang];
+            document.documentElement.lang = shortLang; // Aggiorna l'attributo lang dell'HTML
+        } else {
+            langStrings = translations['en']; // Default a Inglese
+            document.documentElement.lang = 'en';
+        }
+    }
+
+    /**
+     * Applica le stringhe tradotte a tutti gli elementi statici dell'UI.
+     */
+    function applyTranslations() {
+        // Imposta il titolo della pagina
+        document.title = langStrings.title;
+        
+        // Cerca tutti gli elementi con l'attributo 'data-translate'
+        document.querySelectorAll('[data-translate]').forEach(element => {
+            const key = element.getAttribute('data-translate');
+            if (langStrings[key]) {
+                element.textContent = langStrings[key];
+            }
+        });
+    }
+
+    // --- FINE GESTIONE LINGUA ---
+
+    // Risoluzione di base del gioco per mantenere proporzioni costanti.
+    const BASE_WIDTH = 1920;
+    const BASE_HEIGHT = 1080;
+    let gameLoopId;
+    let gameState = 'start';
+
+    // Impostazioni del gioco
+    const WIN_SCORE = 4000;
+    let lives = 3, score = 0, frameCount = 0, isThrusting = false;
+    let gravity, thrust, maxVelocity, obstacleSpeed;
+    let isNextObstacleTop = true;
+    let elfState = 'normal', elfHappyTimer = 0, playerHitTimer = 0;
+    let audioCtx;
+    let rocketSound = { oscillator: null, gainNode: null };
+    let winAnimationState = {};
+
+    // Modificato per usare chiavi di traduzione
+    const areas = [
+        { key: "area1", colorTop: "#a6d8de", colorBottom: "#f0f8ff", duration: 1000 },
+        { key: "area2", colorTop: "#22543d", colorBottom: "#4d7c0f", duration: 1000 },
+        { key: "area3", colorTop: "#fbcfe8", colorBottom: "#f9a8d4", duration: 1000 },
+        { key: "area4", colorTop: "#dbeafe", colorBottom: "#bfdbfe", duration: 1000 },
+        { key: "area5", colorTop: "#4a332a", colorBottom: "#6b4f41", duration: Infinity }
+    ];
+    let currentAreaIndex = 0;
+    let areaFrameCounter = 0;
+    let backgroundTransitionState = { active: false, oldIndex: 0, progress: 0, duration: 90 };
+    
+    // ... (Il resto dell'oggetto player rimane invariato, non contiene testo) ...
+    const player = {
+        x: 0, y: 0, width: 0, height: 0, velocityY: 0,
+        draw() {
+            ctx.save();
+            ctx.translate(this.x + this.width / 2, this.y + this.height / 2);
+            ctx.rotate(this.velocityY * 0.015);
+            this.drawSprite(isThrusting, elfState === 'happy');
+            if (playerHitTimer > 0 && Math.floor(playerHitTimer / 10) % 2 === 0) {
+                ctx.globalCompositeOperation = 'source-atop';
+                ctx.fillStyle = 'rgba(255, 100, 100, 0.7)';
+                ctx.fillRect(-this.width / 2, -this.height, this.width, this.height * 2);
+            }
+            ctx.restore();
+        },
+        drawSprite(thrusting, elfHappy) {
+            const rocketLength = this.width; const rocketThick = this.height;
+            if (thrusting) {
+                const flameLength = rocketLength * 0.5 + Math.random() * 20;
+                const flameGradient = ctx.createRadialGradient(-rocketLength / 2, 0, 0, -rocketLength / 2, 0, rocketThick * 0.7);
+                flameGradient.addColorStop(0, 'white'); flameGradient.addColorStop(0.3, 'yellow'); flameGradient.addColorStop(1, 'rgba(255,100,0,0)');
+                ctx.fillStyle = flameGradient;
+                ctx.beginPath(); ctx.moveTo(-rocketLength / 2, -rocketThick * 0.4); ctx.lineTo(-rocketLength / 2, rocketThick * 0.4); ctx.lineTo(-rocketLength / 2 - flameLength, 0); ctx.closePath(); ctx.fill();
+            }
+            ctx.fillStyle = '#a00';
+            ctx.beginPath(); ctx.moveTo(-rocketLength/2, -rocketThick/2); ctx.lineTo(-rocketLength/2 - rocketThick/2, -rocketThick); ctx.lineTo(-rocketLength/2, -rocketThick/2 + rocketThick*0.2); ctx.closePath(); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(-rocketLength/2, rocketThick/2); ctx.lineTo(-rocketLength/2 - rocketThick/2, rocketThick); ctx.lineTo(-rocketLength/2, rocketThick/2 - rocketThick*0.2); ctx.closePath(); ctx.fill();
+            ctx.save();
+            const rocketBackX = -rocketLength / 2; const rocketFrontX = rocketLength / 2;
+            ctx.beginPath(); ctx.moveTo(rocketFrontX, 0); ctx.quadraticCurveTo(rocketLength * 0.2, -rocketThick/2, rocketBackX + rocketLength * 0.2, -rocketThick / 2); ctx.lineTo(rocketBackX, -rocketThick / 2); ctx.lineTo(rocketBackX, rocketThick / 2); ctx.lineTo(rocketBackX + rocketLength * 0.2, rocketThick / 2); ctx.quadraticCurveTo(rocketLength * 0.2, rocketThick/2, rocketFrontX, 0); ctx.closePath();
+            ctx.clip();
+            ctx.fillStyle = '#fff'; ctx.fillRect(-rocketLength/2, -rocketThick/2, rocketLength, rocketThick);
+            ctx.fillStyle = '#d10000';
+            for(let i = -1; i < 4; i++) {
+                ctx.save(); ctx.translate(-rocketLength/2 + (i * rocketLength/4), 0); ctx.rotate(0.5);
+                ctx.fillRect(-rocketLength/10, -rocketThick, rocketLength/5, rocketThick*2);
+                ctx.restore();
+            }
+            ctx.restore();
+            const windowX = rocketLength * 0.2; const windowR = rocketThick * 0.2;
+            const windowGrad = ctx.createRadialGradient(windowX - 2, -2, 1, windowX, 0, windowR);
+            windowGrad.addColorStop(0, '#fff'); windowGrad.addColorStop(1, '#ffd700'); ctx.fillStyle = windowGrad;
+            ctx.beginPath(); ctx.arc(windowX, 0, windowR, 0, Math.PI*2); ctx.fill();
+            ctx.strokeStyle = '#a0522d'; ctx.lineWidth = 2; ctx.stroke();
+            const bodyWiggle = thrusting ? Math.sin(frameCount * 0.4) * (rocketThick * 0.1) : 0; const legAngle = thrusting ? Math.sin(frameCount * 0.5) * 0.3 : 0.1; const elfBaseY = -rocketThick * 0.35 + bodyWiggle; 
+            ctx.fillStyle = '#d10000'; ctx.save(); ctx.translate(-rocketLength * 0.25, elfBaseY + rocketThick * 0.4); ctx.rotate(legAngle); ctx.fillRect(0, 0, rocketLength * 0.2, rocketThick * 0.2); ctx.restore();
+            ctx.fillStyle = '#008000'; ctx.fillRect(-rocketLength * 0.2, elfBaseY - rocketThick * 0.2, rocketLength * 0.3, rocketThick * 0.4);
+            ctx.fillStyle = '#006000'; ctx.beginPath(); ctx.moveTo(rocketLength*0.05, elfBaseY); ctx.quadraticCurveTo(0, elfBaseY + rocketThick * 0.3, -rocketLength * 0.1, elfBaseY + rocketThick * 0.3); ctx.lineTo(-rocketLength * 0.12, elfBaseY + rocketThick * 0.2); ctx.quadraticCurveTo(0, elfBaseY + rocketThick * 0.2, rocketLength*0.05, elfBaseY - rocketThick * 0.1); ctx.closePath(); ctx.fill();
+            const headX = rocketLength * 0.1; const headRadius = rocketThick * 0.35; ctx.fillStyle = '#ffdbac'; ctx.beginPath(); ctx.arc(headX, elfBaseY, headRadius, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = 'black'; ctx.beginPath(); ctx.arc(headX + headRadius * 0.5, elfBaseY - headRadius * 0.1, 2, 0, Math.PI * 2); ctx.fill();
+            if (elfHappy) { ctx.strokeStyle = 'black'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(headX + headRadius * 0.3, elfBaseY + headRadius * 0.2, headRadius * 0.4, 0.2 * Math.PI, 0.8 * Math.PI); ctx.stroke(); }
+            ctx.fillStyle = '#008000'; ctx.beginPath(); ctx.moveTo(headX, elfBaseY - headRadius * 2);  ctx.lineTo(headX - headRadius, elfBaseY - headRadius * 0.8); ctx.lineTo(headX + headRadius, elfBaseY - headRadius * 0.8); ctx.closePath(); ctx.fill();
+        },
+        update() {
+             if (isThrusting) { this.velocityY -= thrust; if (this.velocityY < -maxVelocity) this.velocityY = -maxVelocity; } else { this.velocityY += gravity; }
+            this.y += this.velocityY;
+            if (this.y + this.height > BASE_HEIGHT) { this.y = BASE_HEIGHT - this.height; this.velocityY = 0; }
+            if (this.y < 0) { this.y = 0; this.velocityY = 0; }
+        }
+    };
+    let obstacles = [];
+    let collectibles = [];
+    
+    // --- FUNZIONI DI DISEGNO DEGLI OSTACOLI CON HITBOX PERFETTE ---
+    // ... (Tutte le funzioni drawIce, drawTree, drawCandy, ecc. rimangono invariate) ...
+    function drawIce(x, y, width, height, isTop) {
+        ctx.save();
+        ctx.lineWidth = 6; ctx.strokeStyle = '#4a90e2';
+        const grad = ctx.createLinearGradient(x, y, x, y + height);
+        grad.addColorStop(0, '#ffffff'); grad.addColorStop(1, '#aed6f1');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        if (isTop) {
+            ctx.moveTo(x, y); ctx.lineTo(x + width, y);
+            ctx.lineTo(x + width, y + height * 0.8);
+            ctx.lineTo(x + width * 0.75, y + height);
+            ctx.lineTo(x + width * 0.5, y + height * 0.85);
+            ctx.lineTo(x + width * 0.25, y + height);
+            ctx.lineTo(x, y + height * 0.8);
+        } else {
+            ctx.moveTo(x, y + height); ctx.lineTo(x + width, y + height);
+            ctx.lineTo(x + width, y + height * 0.2);
+            ctx.lineTo(x + width * 0.75, y);
+            ctx.lineTo(x + width * 0.5, y + height * 0.15);
+            ctx.lineTo(x + width * 0.25, y);
+            ctx.lineTo(x, y + height * 0.2);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+    }
+    function drawTree(x, y, width, height, isTop) {
+        ctx.save();
+        const trunkWidth = width * 0.3; const trunkHeight = height * 0.15;
+        const trunkX = x + (width - trunkWidth) / 2;
+        ctx.strokeStyle = '#4a2c2a'; ctx.lineWidth = 6; ctx.fillStyle = '#795548';
+        if (isTop) {
+            ctx.fillRect(trunkX, y, trunkWidth, trunkHeight); ctx.strokeRect(trunkX, y, trunkWidth, trunkHeight);
+            ctx.fillStyle = '#2e7d32'; ctx.beginPath();
+            ctx.moveTo(x, y + trunkHeight); ctx.lineTo(x + width, y + trunkHeight);
+            ctx.lineTo(x + width * 0.5, y + height); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+        } else {
+            ctx.fillRect(trunkX, y + height - trunkHeight, trunkWidth, trunkHeight);
+            ctx.strokeRect(trunkX, y + height - trunkHeight, trunkWidth, trunkHeight);
+            ctx.fillStyle = '#2e7d32'; ctx.beginPath();
+            ctx.moveTo(x, y + height - trunkHeight);
+            ctx.lineTo(x + width, y + height - trunkHeight);
+            ctx.lineTo(x + width * 0.5, y); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+    }
+    function drawCandy(x, y, width, height, isTop) {
+        ctx.save();
+        const patternCanvas = document.createElement('canvas'); const patternCtx = patternCanvas.getContext('2d');
+        patternCanvas.width = 40; patternCanvas.height = 40; patternCtx.fillStyle = '#ef4444'; patternCtx.fillRect(0,0,40,40); patternCtx.strokeStyle = 'white'; patternCtx.lineWidth = 10;
+        patternCtx.beginPath(); patternCtx.moveTo(-10, 10); patternCtx.lineTo(10, -10); patternCtx.moveTo(30, 50); patternCtx.lineTo(50, 30); patternCtx.stroke();
+        ctx.fillStyle = ctx.createPattern(patternCanvas, 'repeat');
+        ctx.strokeStyle = '#a1a1aa'; ctx.lineWidth = 8;
+        ctx.fillRect(x, y, width, height); ctx.strokeRect(x,y,width,height);
+        ctx.restore();
+    }
+    function drawFactoryObstacle(x, y, width, height, isTop) { ctx.save(); const grad = ctx.createLinearGradient(x, y, x + width, y); grad.addColorStop(0, '#71717a'); grad.addColorStop(0.5, '#e4e4e7'); grad.addColorStop(1, '#71717a'); ctx.fillStyle = grad; ctx.strokeStyle = '#27272a'; ctx.lineWidth = 6; ctx.fillRect(x, y, width, height); ctx.strokeRect(x, y, width, height); ctx.fillStyle = '#27272a'; for(let i=0; i < 4; i++) ctx.fillRect(x + width*0.1, y + height*0.1 + i * height*0.2, width * 0.8, height * 0.1); ctx.restore(); }
+    function drawGift(x, y, size) { ctx.save(); const bS = size * 0.8; const rW = bS * 0.2; ctx.fillStyle = '#c00'; ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 15; ctx.shadowOffsetY = 5; ctx.fillRect(x - bS/2, y - bS/2, bS, bS); ctx.fillStyle = '#ffd700'; ctx.fillRect(x - rW/2, y - bS/2, rW, bS); ctx.fillRect(x - bS/2, y - rW/2, bS, rW); ctx.shadowColor = 'transparent'; ctx.restore(); }
+    function drawIcyBackground() { ctx.fillStyle = 'rgba(255, 255, 255, 0.2)'; ctx.beginPath(); ctx.moveTo(0, BASE_HEIGHT); for(let i=0; i < 4; i++) { ctx.quadraticCurveTo(i*BASE_WIDTH/3, BASE_HEIGHT - Math.random()*50, (i+1)*BASE_WIDTH/3, BASE_HEIGHT); } ctx.fill(); }
+    function drawForestBackground() { for (let i = 0; i < 10; i++) { ctx.fillStyle = `rgba(10, 50, 10, ${Math.random()*0.3 + 0.1})`; const w = 60, h = 200; ctx.beginPath(); ctx.moveTo(i*BASE_WIDTH/9, BASE_HEIGHT); ctx.lineTo(i*BASE_WIDTH/9 - w/2, BASE_HEIGHT); ctx.lineTo(i*BASE_WIDTH/9, BASE_HEIGHT-h); ctx.lineTo(i*BASE_WIDTH/9 + w/2, BASE_HEIGHT); ctx.closePath(); ctx.fill(); } }
+    function drawCandyBackground() { ctx.lineWidth = 15; for (let i = 0; i < 15; i++) { ctx.strokeStyle = (i % 2 === 0) ? 'rgba(255, 105, 180, 0.2)' : 'rgba(255, 255, 255, 0.2)'; ctx.beginPath(); ctx.moveTo(i*BASE_WIDTH/14, 0); ctx.lineTo(i*BASE_WIDTH/14, BASE_HEIGHT); ctx.stroke(); } }
+    function drawElfValleyBackground() { ctx.fillStyle = 'rgba(100, 200, 100, 0.3)'; ctx.beginPath(); ctx.moveTo(0, BASE_HEIGHT); ctx.quadraticCurveTo(BASE_WIDTH/2, BASE_HEIGHT-100, BASE_WIDTH, BASE_HEIGHT); ctx.fill(); for (let i = 0; i < 5; i++) { ctx.fillStyle = 'rgba(139, 69, 19, 0.5)'; ctx.fillRect(i*BASE_WIDTH/4, BASE_HEIGHT-80, 30, 30); ctx.fillStyle = 'rgba(255,0,0,0.5)'; ctx.beginPath(); ctx.moveTo(i*BASE_WIDTH/4-10, BASE_HEIGHT-80); ctx.lineTo(i*BASE_WIDTH/4+40, BASE_HEIGHT-80); ctx.lineTo(i*BASE_WIDTH/4+15, BASE_HEIGHT-110); ctx.closePath(); ctx.fill(); }}
+    function drawFactoryBackground() { ctx.fillStyle = 'rgba(0,0,0,0.3)'; for(let i=0; i < 8; i++) { ctx.beginPath(); ctx.arc(i*BASE_WIDTH/7, Math.sin(i)*100+100, 40, 0, Math.PI*2); ctx.fill();} }
+    function drawAreaBackground(index) { if(index < 0 || index >= areas.length) return; const areaKey = areas[index].key; switch(areaKey) { case "area1": drawIcyBackground(); break; case "area2": drawForestBackground(); break; case "area3": drawCandyBackground(); break; case "area4": drawElfValleyBackground(); break; case "area5": drawFactoryBackground(); break; } }
+    function drawBackgrounds() { ctx.save(); if (backgroundTransitionState.active) { ctx.globalAlpha = 1 - (backgroundTransitionState.progress / backgroundTransitionState.duration); drawAreaBackground(backgroundTransitionState.oldIndex); ctx.globalAlpha = backgroundTransitionState.progress / backgroundTransitionState.duration; drawAreaBackground(currentAreaIndex); backgroundTransitionState.progress++; if (backgroundTransitionState.progress >= backgroundTransitionState.duration) { backgroundTransitionState.active = false; } } else { drawAreaBackground(currentAreaIndex); } ctx.restore(); }
+    
+    // ... (generateObstacles, generateCollectibles, suoni... rimangono invariati) ...
+    function generateObstacles() { if (frameCount % 130 === 0) { const obstacleWidth = BASE_WIDTH * 0.12; const minHeight = BASE_HEIGHT * 0.15; const maxHeight = BASE_HEIGHT * 0.60; const obstacleHeight = Math.random() * (maxHeight - minHeight) + minHeight; if (isNextObstacleTop) { obstacles.push({ x: BASE_WIDTH, y: 0, width: obstacleWidth, height: obstacleHeight, isTop: true, passed: false }); } else { obstacles.push({ x: BASE_WIDTH, y: BASE_HEIGHT - obstacleHeight, width: obstacleWidth, height: obstacleHeight, isTop: false, passed: false }); } isNextObstacleTop = !isNextObstacleTop; } }
+    function generateCollectibles() {
+        if (frameCount % 45 === 0 && Math.random() > 0.1) {
+            const size = BASE_WIDTH * 0.04;
+            const safetyMargin = size * 1.5; // Margine di sicurezza
+            let validPosition = false, x, y, attempts = 0;
+            while (!validPosition && attempts < 20) {
+                y = Math.random() * (BASE_HEIGHT - size * 2) + size;
+                x = BASE_WIDTH + Math.random() * (BASE_WIDTH / 2);
+                let overlaps = false;
+                // Controlla la collisione con gli ostacoli
+                for (const obs of obstacles) { if (x + size > obs.x - safetyMargin && x - size < obs.x + obs.width + safetyMargin && y + size > obs.y - safetyMargin && y - size < obs.y + obs.height + safetyMargin) { overlaps = true; break; } }
+                if (overlaps) { attempts++; continue; }
+                // Controlla la collisione con altri regali
+                for (const coll of collectibles) { if (x + size > coll.x - safetyMargin && x - size < coll.x + coll.size + safetyMargin && y + size > coll.y - safetyMargin && y - size < coll.y + coll.size + safetyMargin) { overlaps = true; break; } }
+                if (!overlaps) { validPosition = true; } else { attempts++; }
+            }
+            if (validPosition) { collectibles.push({ x: x, y: y, size: size }); }
+        }
+    }
+    function playGiftSound() { if (!audioCtx) return; const o = audioCtx.createOscillator(); const g = audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.type = 'sine'; o.frequency.setValueAtTime(880, audioCtx.currentTime); g.gain.setValueAtTime(0.3, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5); o.start(audioCtx.currentTime); o.stop(audioCtx.currentTime + 0.5); }
+    function playCollisionSound() { if (!audioCtx) return; const o = audioCtx.createOscillator(); const g = audioCtx.createGain(); o.connect(g); g.connect(audioCtx.destination); o.type = 'square'; o.frequency.setValueAtTime(100, audioCtx.currentTime); o.frequency.linearRampToValueAtTime(50, audioCtx.currentTime + 0.1); g.gain.setValueAtTime(0.4, audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.2); o.start(audioCtx.currentTime); o.stop(audioCtx.currentTime + 0.2); }
+    function startRocketSound() { if (!audioCtx || rocketSound.oscillator) return; rocketSound.oscillator = audioCtx.createBufferSource(); const bufferSize = audioCtx.sampleRate * 2; const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate); const data = buffer.getChannelData(0); for (let i = 0; i < bufferSize; i++) { data[i] = Math.random() * 2 - 1; } rocketSound.oscillator.buffer = buffer; rocketSound.oscillator.loop = true; rocketSound.gainNode = audioCtx.createGain(); rocketSound.gainNode.gain.setValueAtTime(0, audioCtx.currentTime); rocketSound.gainNode.gain.linearRampToValueAtTime(0.15, audioCtx.currentTime + 0.1); rocketSound.oscillator.connect(rocketSound.gainNode).connect(audioCtx.destination); rocketSound.oscillator.start(); }
+    function stopRocketSound() { if (!rocketSound.oscillator) return; rocketSound.gainNode.gain.linearRampToValueAtTime(0, audioCtx.currentTime + 0.1); rocketSound.oscillator.stop(audioCtx.currentTime + 0.1); rocketSound.oscillator = null; rocketSound.gainNode = null; }
+    
+    function updateAndDrawObstacles() {
+        obstacles.forEach(obs => {
+            obs.x -= obstacleSpeed;
+            const a = areas[currentAreaIndex];
+            // Usa la chiave dell'area per decidere come disegnare
+            switch(a.key) {
+                case "area1": drawIce(obs.x, obs.y, obs.width, obs.height, obs.isTop); break;
+                case "area2": drawTree(obs.x, obs.y, obs.width, obs.height, obs.isTop); break;
+                case "area3": drawCandy(obs.x, obs.y, obs.width, obs.height, obs.isTop); break;
+                case "area4": drawIce(obs.x, obs.y, obs.width, obs.height, obs.isTop); break; // Riutilizza Ghiaccio per Valle Elfi
+                case "area5": drawFactoryObstacle(obs.x, obs.y, obs.width, obs.height, obs.isTop); break;
+            }
+        });
+        obstacles = obstacles.filter(obs => obs.x + obs.width > 0);
+    }
+    
+    function updateAndDrawCollectibles() { collectibles.forEach(c => { c.x -= obstacleSpeed; drawGift(c.x, c.y, c.size); }); collectibles = collectibles.filter(c => c.x + c.size > 0); }
+    
+    function checkCollisions() {
+        if (playerHitTimer === 0) {
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+                let obs = obstacles[i];
+                if (player.x < obs.x + obs.width && player.x + player.width > obs.x &&
+                    player.y < obs.y + obs.height && player.y + player.height > obs.y) {
+                    lives--;
+                    playCollisionSound();
+                    playerHitTimer = 180;
+                    obstacles.splice(i, 1);
+                    if (lives <= 0) {
+                        endGame(langStrings.gameOverReason); // Usa stringa tradotta
+                    }
+                    return; // Esce dopo una collisione
+                }
+            }
+        }
+        for (let i = collectibles.length - 1; i >= 0; i--) {
+            let c = collectibles[i];
+            const dist = Math.hypot(player.x + player.width/2 - c.x, player.y + player.height/2 - c.y);
+            if (dist < player.width/2 + c.size/2) {
+                score += 50;
+                collectibles.splice(i, 1);
+                playGiftSound();
+                elfState = 'happy';
+                elfHappyTimer = 60;
+            }
+        }
+        obstacles.forEach(obs => {
+            if (!obs.passed && obs.x + obs.width < player.x) {
+                score += 10;
+                obs.passed = true;
+            }
+        });
+    }
+
+    function updateArea() {
+        if (currentAreaIndex >= areas.length - 1) return;
+        areaFrameCounter++;
+        if (areaFrameCounter >= areas[currentAreaIndex].duration) {
+            backgroundTransitionState.active = true;
+            backgroundTransitionState.oldIndex = currentAreaIndex;
+            backgroundTransitionState.progress = 0;
+            currentAreaIndex++;
+            areaFrameCounter = 0;
+            
+            const areaName = langStrings[areas[currentAreaIndex].key]; // Traduci nome area
+            areaNotification.textContent = areaName;
+            areaNotification.classList.remove('hidden');
+            setTimeout(() => { areaNotification.classList.add('hidden'); }, 3000);
+        }
+        areaDisplay.textContent = langStrings[areas[currentAreaIndex].key]; // Traduci nome area
+    }
+
+    function resizeCanvas() {
+        canvas.style.width = '100%';
+        canvas.style.height = '100%';
+        canvas.width = BASE_WIDTH;
+        canvas.height = BASE_HEIGHT;
+    }
+    function handleResize() { resizeCanvas(); checkOrientation(); }
+    function checkOrientation() {
+        const lockScreen = document.getElementById('orientation-lock');
+        const gameContainer = document.querySelector('.game-container');
+        if (window.innerHeight > window.innerWidth && window.matchMedia("(max-width: 1024px)").matches) {
+            lockScreen.classList.remove('hidden');
+            gameContainer.classList.add('hidden');
+            if (gameState === 'playing') { togglePause(); }
+        } else {
+            lockScreen.classList.add('hidden');
+            gameContainer.classList.remove('hidden');
+        }
+    }
+    function init() {
+        // Imposta la lingua e applica le traduzioni statiche
+        getLanguage();
+        applyTranslations();
+
+        handleResize();
+        gameState = 'start';
+        score = 0;
+        frameCount = 0;
+        currentAreaIndex = 0;
+        areaFrameCounter = 0;
+        lives = 3;
+        
+        gravity = BASE_HEIGHT * 0.0006; thrust = BASE_HEIGHT * 0.0012; maxVelocity = BASE_HEIGHT * 0.01; obstacleSpeed = BASE_WIDTH * 0.004; 
+        player.height = BASE_HEIGHT * 0.05; player.width = player.height * 3.5;
+        player.x = BASE_WIDTH / 4; player.y = BASE_HEIGHT / 2;
+        player.velocityY = 0;
+        obstacles = []; collectibles = [];
+        isThrusting = false;
+        elfState = 'normal'; elfHappyTimer = 0; playerHitTimer = 0;
+        
+        scoreDisplay.textContent = `${langStrings.scorePrefix} 0`; // Usa stringa tradotta
+        
+        startScreen.classList.remove('hidden');
+        gameOverScreen.classList.add('hidden');
+        winScreen.classList.add('hidden');
+        gameInfo.classList.add('hidden');
+    }
+
+    function startGame() {
+        if (gameState !== 'playing') {
+            if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            gameState = 'playing';
+            startScreen.classList.add('hidden');
+            gameInfo.classList.remove('hidden');
+            areaDisplay.textContent = langStrings[areas[currentAreaIndex].key]; // Traduci
+            pauseButton.textContent = langStrings.pauseButton; // Traduci
+            if(!gameLoopId) gameLoopId = requestAnimationFrame(gameLoop);
+        }
+    }
+    
+    function endGame(reason = langStrings.gameOverRetry) { // Default tradotto
+        if (gameState === 'playing') {
+            gameState = 'over';
+            gameOverScreen.classList.remove('hidden');
+            // Imposta la ragione (es. "Hai finito le vite!" o "Ce la puoi fare!...")
+            gameOverScreen.querySelector('p.mb-6').textContent = reason;
+            finalScoreDisplay.textContent = score;
+            stopRocketSound();
+            if(gameLoopId) cancelAnimationFrame(gameLoopId);
+            gameLoopId=null;
+        }
+    }
+
+    function togglePause() { 
+        if(gameState === 'playing') { 
+            gameState = 'paused'; 
+            pauseButton.textContent = langStrings.resumeButton; // Traduci
+            stopRocketSound();
+            cancelAnimationFrame(gameLoopId);
+            gameLoopId = null;
+        } else if (gameState === 'paused') { 
+            gameState = 'playing'; 
+            pauseButton.textContent = langStrings.pauseButton; // Traduci
+            if (!gameLoopId) {
+                gameLoopId = requestAnimationFrame(gameLoop);
+            }
+        } 
+    }
+    
+    function drawLives() { const heartSize = 40; ctx.save(); ctx.fillStyle = '#ff0000'; ctx.strokeStyle = 'white'; ctx.lineWidth = 4; ctx.font = `bold ${heartSize * 1.5}px 'Mountains of Christmas', cursive`; ctx.textBaseline = 'top'; ctx.textAlign = 'right'; let text = ''; for (let i = 0; i < lives; i++) { text += '♥ '; } const xPos = BASE_WIDTH - 30; const yPos = 110; ctx.strokeText(text.trim(), xPos, yPos); ctx.fillText(text.trim(), xPos, yPos); ctx.restore(); }
+    
+    function gameLoop() {
+        if (gameState !== 'playing') { gameLoopId = null; return; }
+        if (elfHappyTimer > 0) { elfHappyTimer--; if(elfHappyTimer === 0) elfState = 'normal'; }
+        if (playerHitTimer > 0) { playerHitTimer--; }
+        const currentArea = areas[currentAreaIndex];
+        const bgGradient = ctx.createLinearGradient(0, 0, 0, BASE_HEIGHT);
+        bgGradient.addColorStop(0, currentArea.colorTop); bgGradient.addColorStop(1, currentArea.colorBottom);
+        ctx.fillStyle = bgGradient; ctx.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT);
+        drawBackgrounds(); player.update(); player.draw();
+        generateObstacles(); generateCollectibles(); updateAndDrawObstacles(); updateAndDrawCollectibles();
+        checkCollisions(); updateArea();
+        if (score >= WIN_SCORE && currentAreaIndex === areas.length - 1) { winGame(); return; }
+        scoreDisplay.textContent = `${langStrings.scorePrefix} ${score}`; // Traduci
+        drawLives();
+        frameCount++; gameLoopId = requestAnimationFrame(gameLoop);
+    }
+    
+    function drawStaticElf(x, y, isPlayer = false, walkingFrame = 0) { const elfHeight = player.height * (isPlayer ? 1.8 : 1.5); const elfWidth = elfHeight * 0.4; ctx.save(); ctx.translate(x, y); const legMovement = isPlayer ? Math.sin(walkingFrame * 0.2) * 5 : 0; ctx.fillStyle = '#d10000'; ctx.fillRect(-elfWidth/2, legMovement, elfWidth/2 - 1, elfHeight * 0.4); ctx.fillRect(1, -legMovement, elfWidth/2-1, elfHeight * 0.4); ctx.fillStyle = '#008000'; ctx.fillRect(-elfWidth/2, -elfHeight*0.5, elfWidth, elfHeight * 0.5); const headY = -elfHeight*0.5 - elfHeight*0.2; ctx.fillStyle = '#ffdbac'; ctx.beginPath(); ctx.arc(0, headY, elfHeight*0.2, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#008000'; ctx.beginPath(); ctx.moveTo(0, headY - elfHeight * 0.3); ctx.lineTo(-elfWidth/2, headY); ctx.lineTo(elfWidth/2, headY); ctx.closePath(); ctx.fill(); ctx.restore(); }
+    function drawSpeechBubble(text, x, y) { ctx.save(); ctx.font = `bold 30px Arial`; const textMetrics = ctx.measureText(text); const padding = 20; const bubbleWidth = textMetrics.width + padding * 2; const bubbleHeight = 40 + padding * 2; const bubbleX = x - bubbleWidth / 2; const bubbleY = y - bubbleHeight - 20; ctx.fillStyle = 'white'; ctx.strokeStyle = 'black'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bubbleX + 10, bubbleY); ctx.lineTo(bubbleX + bubbleWidth - 10, bubbleY); ctx.quadraticCurveTo(bubbleX + bubbleWidth, bubbleY, bubbleX + bubbleWidth, bubbleY + 10); ctx.lineTo(bubbleX + bubbleWidth, bubbleY + bubbleHeight - 10); ctx.quadraticCurveTo(bubbleX + bubbleWidth, bubbleY + bubbleHeight, bubbleX + bubbleWidth - 10, bubbleY + bubbleHeight); ctx.lineTo(bubbleX + 10, bubbleY + bubbleHeight); ctx.quadraticCurveTo(bubbleX, bubbleY + bubbleHeight, bubbleX, bubbleY + bubbleHeight - 10); ctx.lineTo(bubbleX, bubbleY + 10); ctx.quadraticCurveTo(bubbleX, bubbleY, bubbleX + 10, bubbleY); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x, y - 20); ctx.lineTo(x - 15, y - 20 - 15); ctx.lineTo(x + 15, y - 20 - 15); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'black'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, bubbleY + bubbleHeight/2); ctx.restore(); }
+    function winGame() { if (gameState !== 'playing') return; gameState = 'won'; stopRocketSound(); winAnimationState = { phase: 'landing', frame: 0, rocketStartX: player.x, rocketStartY: player.y, rocketFinalY: BASE_HEIGHT - player.height * 2.5, elfStartX: 0, elfStartY: 0, elfCurrentX: 0, elfCurrentY: 0, crowd: Array.from({length: 25}, (_, i) => ({ x: (BASE_WIDTH * 0.7) + Math.random() * (BASE_WIDTH * 0.25), y: (BASE_HEIGHT * 0.8) + (Math.random() * BASE_HEIGHT * 0.15), hugged: false })), dialogueTimer: 0 }; if(gameLoopId) cancelAnimationFrame(gameLoopId); gameLoopId = requestAnimationFrame(winAnimationLoop); }
+    
+    function winAnimationLoop() {
+        const bgGradient = ctx.createLinearGradient(0, 0, 0, BASE_HEIGHT); bgGradient.addColorStop(0, areas[4].colorTop); bgGradient.addColorStop(1, areas[4].colorBottom); ctx.fillStyle = bgGradient; ctx.fillRect(0, 0, BASE_WIDTH, BASE_HEIGHT); drawAreaBackground(4);
+        winAnimationState.crowd.forEach(pos => drawStaticElf(pos.x, pos.y));
+        winAnimationState.frame++; const state = winAnimationState;
+        switch(state.phase) {
+            case 'landing': const landingProgress = Math.min(state.frame / 120, 1); const currentY = state.rocketStartY + (state.rocketFinalY - state.rocketStartY) * landingProgress; ctx.save(); ctx.translate(state.rocketStartX + player.width/2, currentY + player.height/2); player.drawSprite(false, true); ctx.restore(); if (landingProgress >= 1) { state.phase = 'dismounting'; state.frame = 0; } break;
+            case 'dismounting': const dismountProgress = Math.min(state.frame / 90, 1); ctx.save(); ctx.translate(state.rocketStartX + player.width/2, state.rocketFinalY + player.height/2); player.drawSprite(false, false); ctx.restore(); state.elfStartX = state.rocketStartX; state.elfStartY = state.rocketFinalY; const elfFinalX = state.rocketStartX + player.width + 30; state.elfCurrentX = state.elfStartX + (elfFinalX - state.elfStartX) * dismountProgress; state.elfCurrentY = state.elfStartY; drawStaticElf(state.elfCurrentX, state.elfCurrentY, true); if (dismountProgress >= 1) { state.phase = 'talking'; state.frame = 0; } break;
+            case 'talking': ctx.save(); ctx.translate(state.rocketStartX + player.width/2, state.rocketFinalY + player.height/2); player.drawSprite(false, false); ctx.restore(); drawStaticElf(state.elfCurrentX, state.elfCurrentY, true); state.dialogueTimer++; if (state.dialogeTimer < 240) { drawSpeechBubble(langStrings.elfSpeech, state.elfCurrentX, state.elfCurrentY - 100); } else { state.phase = 'hugging'; state.frame = 0; const crowdCenterX = state.crowd.reduce((sum, p) => sum + p.x, 0) / state.crowd.length; state.elfTargetX = crowdCenterX; } break; // Traduci
+            case 'hugging': const hugProgress = Math.min(state.frame / 150, 1); ctx.save(); ctx.translate(state.rocketStartX + player.width/2, state.rocketFinalY + player.height/2); player.drawSprite(false, false); ctx.restore(); const newX = state.elfCurrentX + (state.elfTargetX - state.elfCurrentX) * hugProgress; drawStaticElf(newX, state.elfCurrentY, true, state.frame); if(hugProgress > 0.5) { ctx.fillStyle = 'red'; for(let i=0; i<3; i++) { const heartX = newX + (Math.random() - 0.5) * 50; const heartY = state.elfCurrentY - 80 - Math.random() * 20 - (state.frame % 30); ctx.fillText('♥', heartX, heartY); } } if (hugProgress >= 1) { state.phase = 'finished'; state.frame = 0; } break;
+            case 'finished': winScreen.classList.remove('hidden'); winScoreDisplay.textContent = score; if(gameLoopId) cancelAnimationFrame(gameLoopId); gameLoopId = null; return;
+        }
+        if (gameState === 'won') { gameLoopId = requestAnimationFrame(winAnimationLoop); }
+    }
+    
+    function handleUserActionStart(e) { if (gameState === 'playing') { e.preventDefault(); isThrusting = true; startRocketSound(); } }
+    function handleUserActionEnd(e) { if (gameState === 'playing') { e.preventDefault(); isThrusting = false; stopRocketSound(); } }
+    
+    window.addEventListener('resize', handleResize);
+    startButton.addEventListener('click', startGame);
+    restartButton.addEventListener('click', () => { init(); startGame(); });
+    playAgainButton.addEventListener('click', () => { init(); startGame(); });
+    pauseButton.addEventListener('click', togglePause);
+    canvas.addEventListener('mousedown', handleUserActionStart); canvas.addEventListener('mouseup', handleUserActionEnd);
+    canvas.addEventListener('mouseleave', handleUserActionEnd); canvas.addEventListener('touchstart', handleUserActionStart, { passive: false });
+    canvas.addEventListener('touchend', handleUserActionEnd, { passive: false }); canvas.addEventListener('contextmenu', e => e.preventDefault()); 
+    document.addEventListener('keydown', (e) => { if (e.code === 'Space' && !e.repeat) handleUserActionStart(e); });
+    document.addEventListener('keyup', (e) => { if (e.code === 'Space') handleUserActionEnd(e); });
+    
+    // Esegui init al caricamento della finestra
+    window.onload = init;
+</script>
+
+</body>
+</html>

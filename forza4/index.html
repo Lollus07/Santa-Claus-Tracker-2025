@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forza 4 Christmas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            touch-action: manipulation;
+            background: radial-gradient(circle at center, #7f1d1d 0%, #450a0a 100%); /* Christmas Red Gradient */
+        }
+        h1, h2 { font-family: 'Mountains of Christmas', cursive; }
+        
+        .view { display: none; }
+        .view.active { display: flex; }
+        
+        #game-board {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            background-color: #166534; /* Pine Green Board */
+            padding: 12px;
+            border: 4px solid #b45309; /* Wood/Gold border */
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3), inset 0 0 20px rgba(0,0,0,0.3);
+            aspect-ratio: 7 / 6;
+            width: 100%;
+            max-width: 700px;
+        }
+        
+        .board-cell {
+            background-color: #450a0a; /* Dark Red/Brown Hole Background */
+            border-radius: 50%;
+            aspect-ratio: 1 / 1;
+            position: relative;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .piece-container {
+            width: 100%; height: 100%;
+            animation: drop 0.4s ease-out forwards;
+        }
+        
+        .piece {
+            width: 90%; height: 90%;
+            border-radius: 50%;
+            position: absolute; top: 5%; left: 5%;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+        }
+        
+        /* Ornament Shine Effect */
+        .piece::after {
+            content: '';
+            position: absolute;
+            top: 15%; left: 15%;
+            width: 25%; height: 25%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(1px);
+        }
+
+        .player-1 { 
+            background: radial-gradient(circle at 30% 30%, #ef4444, #991b1b); /* Shiny Red */
+        } 
+        .player-2 { 
+            background: radial-gradient(circle at 30% 30%, #facc15, #854d0e); /* Shiny Gold */
+        }
+        
+        @keyframes drop {
+            from { transform: translateY(-300px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .winning-piece .piece { animation: pulse 1s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7); } /* Gold glow */
+            50% { transform: scale(1.05); box-shadow: 0 0 15px 5px rgba(255, 215, 0, 0.7); }
+        }
+        
+        .column-container { position: relative; cursor: pointer; }
+        .column-container.disabled { cursor: not-allowed; }
+        .column-container:not(.disabled):hover::before {
+            content: ''; position: absolute; top: -45px; left: 50%;
+            transform: translateX(-50%); width: 40px; height: 40px;
+            border-radius: 50%; opacity: 0.7; animation: bounce 1s infinite;
+            box-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+        
+        .column-container.p1-hover:not(.disabled):hover::before { background-color: #ef4444; border: 2px solid white; }
+        .column-container.p2-hover:not(.disabled):hover::before { background-color: #facc15; border: 2px solid white; }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, -10px); }
+        }
+        
+        .loader {
+            border: 4px solid #fecaca;
+            border-top: 4px solid #ef4444;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Custom Scrollbar for Chat */
+        #chat-messages::-webkit-scrollbar { width: 6px; }
+        #chat-messages::-webkit-scrollbar-track { background: #1f2937; }
+        #chat-messages::-webkit-scrollbar-thumb { background: #4b5563; border-radius: 3px; }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 2.5rem !important; }
+        }
+    </style>
+</head>
+<body class="text-white flex items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-4xl mx-auto">
+        
+        <!-- Lobby View -->
+        <div id="lobby-view" class="view active flex-col text-center">
+             <div class="mb-8">
+                <!-- Christmas Title -->
+                <h1 class="text-6xl font-bold mb-2 text-yellow-400 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]" style="text-shadow: 0 0 10px #b45309;" data-i18n="gameTitle">Forza 4 Christmas</h1>
+                <p class="text-red-200 font-medium text-lg" data-i18n="gameSubtitle">Crea una partita o unisciti a una esistente.</p>
+                <p id="user-id-display" class="text-xs text-red-300 mt-2 font-mono opacity-70"></p>
+            </div>
+            
+            <div class="w-full max-w-lg mx-auto bg-green-900/40 backdrop-blur-sm border-2 border-green-800 p-6 rounded-xl shadow-2xl relative overflow-hidden">
+                <!-- Decorative Ribbon line -->
+                <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-600 via-yellow-400 to-red-600"></div>
+
+                <!-- Game Creation Section -->
+                <div class="grid grid-cols-1 gap-4 mb-6">
+                    <!-- Online Buttons Row -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <button id="create-public-game-btn" class="w-full bg-red-700 hover:bg-red-600 border-b-4 border-red-900 active:border-b-0 active:translate-y-1 disabled:bg-red-900 disabled:cursor-not-allowed transition-all text-white font-bold py-3 px-4 rounded-lg shadow-lg" data-i18n="createPublic">Crea Partita Pubblica</button>
+                        <button id="create-private-game-btn" class="w-full bg-green-700 hover:bg-green-600 border-b-4 border-green-900 active:border-b-0 active:translate-y-1 disabled:bg-green-900 disabled:cursor-not-allowed transition-all text-white font-bold py-3 px-4 rounded-lg shadow-lg" data-i18n="createPrivate">Crea Partita Privata</button>
+                    </div>
+                    <!-- Offline Button -->
+                    <button id="play-offline-btn" class="w-full bg-yellow-600 hover:bg-yellow-500 border-b-4 border-yellow-800 active:border-b-0 active:translate-y-1 transition-all text-white font-bold py-3 px-4 rounded-lg shadow-lg flex items-center justify-center gap-2">
+                        <span data-i18n="playOffline">Gioca contro il Computer</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-200" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 5a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2h-2.22l.923 2.489a1 1 0 01-1.851.682L10.953 16H9.047l-.953 2.171a1 1 0 01-1.85-.682L7.22 15H5a2 2 0 01-2-2V5zm6 9a1 1 0 100-2 1 1 0 000 2zM6 8a1 1 0 112 0 1 1 0 01-2 0zm6 0a1 1 0 112 0 1 1 0 01-2 0z" clip-rule="evenodd" /></svg>
+                    </button>
+                </div>
+
+                <!-- Join Private Game Section -->
+                <div class="mb-6">
+                    <label for="private-game-id-input" class="block text-sm font-medium text-green-200 mb-2" data-i18n="joinPrivateLabel">O unisciti a una partita privata:</label>
+                    <div class="flex space-x-2">
+                        <input type="text" id="private-game-id-input" placeholder="Incolla l'ID della partita" class="w-full bg-green-950/50 border border-green-700 text-green-100 placeholder-green-600/50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500" data-i18n-placeholder="placeholderId">
+                        <button id="join-private-game-btn" class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded-lg text-sm border border-slate-500" data-i18n="joinBtn">Unisciti</button>
+                    </div>
+                </div>
+
+                <h2 class="text-2xl font-bold border-b border-green-800 pb-2 mb-4 text-left text-yellow-400" data-i18n="publicGamesTitle">Partite Disponibili</h2>
+                <div id="games-list" class="space-y-3 text-left max-h-40 overflow-y-auto">
+                    <!-- Lista partite viene popolata da JS -->
+                    <div id="no-games" class="text-green-300/60 text-center py-4 italic" data-i18n="noGames">Nessuna partita. Creane una!</div>
+                    <div id="loading-games" class="flex justify-center py-4"><div class="loader"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game View -->
+        <div id="game-view" class="view hidden flex-col">
+             <div id="waiting-screen" class="hidden text-center">
+                <h2 class="text-4xl font-bold mb-4 text-yellow-400 font-['Mountains_of_Christmas']" data-i18n="waitingOpponent">In attesa...</h2>
+                <div class="loader mx-auto mb-4 border-yellow-200 border-t-yellow-500"></div>
+                <p class="text-green-200" data-i18n="shareId">Condividi l'ID della partita:</p>
+                <p id="game-id-display" class="font-mono bg-green-900/50 border border-green-700 p-2 rounded-md my-2 break-all text-yellow-300"></p>
+                 <button id="copy-game-id-btn" class="bg-green-700 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-lg text-sm shadow-md" data-i18n="copyId">Copia ID</button>
+            </div>
+            
+            <div id="game-content" class="hidden w-full">
+                <!-- Status Bar Offline -->
+                <div id="offline-header" class="hidden text-center mb-4">
+                    <h2 class="text-3xl font-bold text-yellow-400 font-['Mountains_of_Christmas']" data-i18n="offlineModeTitle">Modalità Offline</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 lg:order-2">
+                        <!-- Scoreboard / Status -->
+                        <div class="bg-green-900/60 backdrop-blur-md border border-green-700 rounded-xl p-4 mb-4 flex justify-between items-center shadow-lg">
+                             <div class="flex items-center space-x-3">
+                                <div id="p1-indicator-dot" class="w-4 h-4 rounded-full border border-white/20 shadow-inner"></div>
+                                <span class="font-bold text-red-300"><span id="p1-label">Player 1</span></span>
+                            </div>
+                            <div id="turn-indicator" class="text-center font-bold text-xl text-yellow-200 font-['Mountains_of_Christmas'] tracking-wider"></div>
+                            <div class="flex items-center space-x-3">
+                                <span class="font-bold text-yellow-300"><span id="p2-label">Player 2</span></span>
+                                 <div id="p2-indicator-dot" class="w-4 h-4 rounded-full border border-white/20 shadow-inner"></div>
+                            </div>
+                        </div>
+
+                        <!-- The Board -->
+                        <div class="relative flex justify-center">
+                            <div class="relative w-full max-w-[700px]">
+                                <div id="game-board-columns" class="absolute top-0 left-0 w-full h-full grid grid-cols-7 gap-2 px-3 py-3 z-10">
+                                    <div class="column-container" data-col="0"></div><div class="column-container" data-col="1"></div>
+                                    <div class="column-container" data-col="2"></div><div class="column-container" data-col="3"></div>
+                                    <div class="column-container" data-col="4"></div><div class="column-container" data-col="5"></div>
+                                    <div class="column-container" data-col="6"></div>
+                                </div>
+                                <div id="game-board"></div>
+                            </div>
+                        </div>
+
+                        <!-- Game Over Screen -->
+                        <div id="game-over-screen" class="hidden text-center mt-4 bg-green-900/80 p-6 rounded-xl border-2 border-yellow-500 shadow-2xl">
+                            <h2 id="game-over-text" class="text-4xl font-bold mb-4 text-white font-['Mountains_of_Christmas']"></h2>
+                            <button id="play-again-btn" class="bg-red-600 hover:bg-red-500 text-white font-bold py-2 px-6 rounded-lg mr-2 shadow-lg border-b-4 border-red-800 active:border-b-0 active:translate-y-1" data-i18n="playAgain">Gioca Ancora</button>
+                            <button id="back-to-lobby-btn" class="bg-slate-600 hover:bg-slate-500 text-white font-bold py-2 px-6 rounded-lg shadow-lg border-b-4 border-slate-800 active:border-b-0 active:translate-y-1" data-i18n="backToLobby">Lobby</button>
+                        </div>
+                    </div>
+
+                    <!-- Chat -->
+                    <div id="chat-container" class="lg:col-span-1 lg:order-1 bg-green-900/40 border border-green-800 rounded-xl p-4 flex flex-col h-[50vh] lg:h-auto shadow-xl">
+                        <h3 class="font-bold mb-2 text-green-200 border-b border-green-700 pb-1" data-i18n="chatTitle">Chat</h3>
+                        <div id="chat-messages" class="flex-grow overflow-y-auto mb-2 pr-2 space-y-3 font-medium"></div>
+                        <form id="chat-form" class="flex space-x-2">
+                            <input type="text" id="chat-input" placeholder="..." class="w-full bg-green-950/60 border border-green-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-500 text-white placeholder-green-700" data-i18n-placeholder="chatPlaceholder">
+                            <button type="submit" class="bg-red-700 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg text-sm shadow-md" data-i18n="sendBtn">></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, query, where, onSnapshot, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        // --- TRANSLATION DATA ---
+        const translations = {
+            it: {
+                gameTitle: "Forza 4 Christmas",
+                gameSubtitle: "Edizione Festiva - Crea o unisciti",
+                createPublic: "Crea Tavolo Pubblico",
+                createPrivate: "Crea Tavolo Privato",
+                playOffline: "Gioca contro il Computer",
+                joinPrivateLabel: "O entra in un tavolo privato:",
+                placeholderId: "Codice partita",
+                joinBtn: "Entra",
+                publicGamesTitle: "Tavoli Aperti",
+                noGames: "Tutto tace... Crea tu un tavolo!",
+                waitingOpponent: "Aspettando Babbo Natale...",
+                shareId: "Invita un elfo con questo ID:",
+                copyId: "Copia ID",
+                offlineModeTitle: "Partita vs Computer",
+                chatTitle: "Messaggi",
+                chatPlaceholder: "Augura buone feste...",
+                sendBtn: "Invia",
+                playAgain: "Rivincita",
+                backToLobby: "Esci",
+                you: "Tu",
+                opponent: "Ospite",
+                computer: "Computer",
+                red: "Rosso",
+                yellow: "Oro",
+                yourTurn: "Tocca a te!",
+                opponentTurn: "Tocca all'avversario...",
+                computerTurn: "Il Computer pensa...",
+                p1Turn: "Turno Rosso",
+                p2Turn: "Turno Oro",
+                youWon: "Hai Vinto! 🎁",
+                youLost: "Hai Perso! 🎄",
+                computerWon: "Vince il PC! 🤖",
+                redWon: "Vince il Rosso! 🎅",
+                yellowWon: "Vince Oro! ⭐",
+                draw: "Pareggio! ❄️",
+                gameEnded: "Fine Partita",
+                waitingRematch: "Attesa...",
+                roomFull: "Stanza piena.",
+                gameNotFound: "Partita non trovata."
+            },
+            en: {
+                gameTitle: "Connect 4 Christmas",
+                gameSubtitle: "Festive Edition - Create or Join",
+                createPublic: "Create Public Table",
+                createPrivate: "Create Private Table",
+                playOffline: "Play vs Computer",
+                joinPrivateLabel: "Or join private table:",
+                placeholderId: "Game Code",
+                joinBtn: "Join",
+                publicGamesTitle: "Open Tables",
+                noGames: "Silent night... Create a table!",
+                waitingOpponent: "Waiting for Santa...",
+                shareId: "Invite an elf with this ID:",
+                copyId: "Copy ID",
+                offlineModeTitle: "Game vs Computer",
+                chatTitle: "Messages",
+                chatPlaceholder: "Say Merry Christmas...",
+                sendBtn: "Send",
+                playAgain: "Rematch",
+                backToLobby: "Exit",
+                you: "You",
+                opponent: "Guest",
+                computer: "Computer",
+                red: "Red",
+                yellow: "Gold",
+                yourTurn: "Your turn!",
+                opponentTurn: "Opponent's turn...",
+                computerTurn: "Computer is thinking...",
+                p1Turn: "Red's Turn",
+                p2Turn: "Gold's Turn",
+                youWon: "You Won! 🎁",
+                youLost: "You Lost! 🎄",
+                computerWon: "Computer Wins! 🤖",
+                redWon: "Red Wins! 🎅",
+                yellowWon: "Gold Wins! ⭐",
+                draw: "Draw! ❄️",
+                gameEnded: "Game Over",
+                waitingRematch: "Waiting...",
+                roomFull: "Room full.",
+                gameNotFound: "Game not found."
+            },
+            es: {
+                gameTitle: "Conecta 4 Navidad",
+                gameSubtitle: "Edición Festiva",
+                createPublic: "Crear Pública",
+                createPrivate: "Crear Privada",
+                playOffline: "Jugar vs Computadora",
+                joinPrivateLabel: "Unirse a privada:",
+                placeholderId: "Código",
+                joinBtn: "Unirse",
+                publicGamesTitle: "Mesas",
+                noGames: "Nada por aquí...",
+                waitingOpponent: "Esperando...",
+                shareId: "Comparte ID:",
+                copyId: "Copiar",
+                offlineModeTitle: "Modo vs PC",
+                chatTitle: "Chat",
+                chatPlaceholder: "Escribe...",
+                sendBtn: "Enviar",
+                playAgain: "Jugar de nuevo",
+                backToLobby: "Salir",
+                you: "Tú",
+                opponent: "Rival",
+                computer: "Computadora",
+                red: "Rojo",
+                yellow: "Dorado",
+                yourTurn: "¡Tu turno!",
+                opponentTurn: "Turno rival...",
+                computerTurn: "Pensando...",
+                p1Turn: "Turno Rojo",
+                p2Turn: "Turno Dorado",
+                youWon: "¡Ganaste! 🎁",
+                youLost: "¡Perdiste! 🎄",
+                computerWon: "¡PC Gana! 🤖",
+                redWon: "¡Rojo Gana! 🎅",
+                yellowWon: "¡Dorado Gana! ⭐",
+                draw: "¡Empate!",
+                gameEnded: "Fin",
+                waitingRematch: "Esperando...",
+                roomFull: "Lleno.",
+                gameNotFound: "No encontrado."
+            },
+             fr: {
+                gameTitle: "Puissance 4 Noël",
+                gameSubtitle: "Édition Festive",
+                createPublic: "Créer Publique",
+                createPrivate: "Créer Privée",
+                playOffline: "Jouer vs Ordi",
+                joinPrivateLabel: "Rejoindre privée :",
+                placeholderId: "Code",
+                joinBtn: "Rejoindre",
+                publicGamesTitle: "Tables",
+                noGames: "Rien ici...",
+                waitingOpponent: "En attente...",
+                shareId: "Partager ID :",
+                copyId: "Copier",
+                offlineModeTitle: "Mode vs Ordi",
+                chatTitle: "Chat",
+                chatPlaceholder: "Écrire...",
+                sendBtn: "Envoyer",
+                playAgain: "Rejouer",
+                backToLobby: "Quitter",
+                you: "Vous",
+                opponent: "Adversaire",
+                computer: "Ordinateur",
+                red: "Rouge",
+                yellow: "Or",
+                yourTurn: "À vous !",
+                opponentTurn: "Tour adverse...",
+                computerTurn: "L'ordi réfléchit...",
+                p1Turn: "Tour Rouge",
+                p2Turn: "Tour Or",
+                youWon: "Gagné ! 🎁",
+                youLost: "Perdu ! 🎄",
+                computerWon: "Ordi Gagne ! 🤖",
+                redWon: "Rouge Gagne ! 🎅",
+                yellowWon: "Or Gagne ! ⭐",
+                draw: "Égalité !",
+                gameEnded: "Fin",
+                waitingRematch: "Attente...",
+                roomFull: "Plein.",
+                gameNotFound: "Introuvable."
+            },
+            de: {
+                gameTitle: "4 Gewinnt Xmas",
+                gameSubtitle: "Festliche Edition",
+                createPublic: "Öffentlich",
+                createPrivate: "Privat",
+                playOffline: "Gegen Computer",
+                joinPrivateLabel: "Beitreten:",
+                placeholderId: "Code",
+                joinBtn: "Beitreten",
+                publicGamesTitle: "Spiele",
+                noGames: "Keine Spiele...",
+                waitingOpponent: "Warten...",
+                shareId: "ID teilen:",
+                copyId: "Kopieren",
+                offlineModeTitle: "Spiel vs PC",
+                chatTitle: "Chat",
+                chatPlaceholder: "Schreiben...",
+                sendBtn: "Senden",
+                playAgain: "Nochmal",
+                backToLobby: "Verlassen",
+                you: "Du",
+                opponent: "Gegner",
+                computer: "Computer",
+                red: "Rot",
+                yellow: "Gold",
+                yourTurn: "Du bist dran!",
+                opponentTurn: "Gegner...",
+                computerTurn: "Computer denkt...",
+                p1Turn: "Rot",
+                p2Turn: "Gold",
+                youWon: "Gewonnen! 🎁",
+                youLost: "Verloren! 🎄",
+                computerWon: "Computer gewinnt! 🤖",
+                redWon: "Rot Gewinnt! 🎅",
+                yellowWon: "Gold Gewinnt! ⭐",
+                draw: "Remis!",
+                gameEnded: "Ende",
+                waitingRematch: "Warten...",
+                roomFull: "Voll.",
+                gameNotFound: "Nicht gefunden."
+            },
+            zh: {
+                gameTitle: "圣诞四子棋",
+                gameSubtitle: "节日版",
+                createPublic: "创建公开",
+                createPrivate: "创建私人",
+                playOffline: "人机对战",
+                joinPrivateLabel: "加入私人：",
+                placeholderId: "代码",
+                joinBtn: "加入",
+                publicGamesTitle: "游戏列表",
+                noGames: "暂无游戏...",
+                waitingOpponent: "等待中...",
+                shareId: "分享ID：",
+                copyId: "复制",
+                offlineModeTitle: "人机模式",
+                chatTitle: "聊天",
+                chatPlaceholder: "输入...",
+                sendBtn: "发送",
+                playAgain: "重玩",
+                backToLobby: "退出",
+                you: "你",
+                opponent: "对手",
+                computer: "电脑",
+                red: "红",
+                yellow: "金",
+                yourTurn: "你的回合！",
+                opponentTurn: "对手回合...",
+                computerTurn: "电脑思考中...",
+                p1Turn: "红方",
+                p2Turn: "金方",
+                youWon: "你赢了！ 🎁",
+                youLost: "你输了！ 🎄",
+                computerWon: "电脑胜！ 🤖",
+                redWon: "红方胜！ 🎅",
+                yellowWon: "金方胜！ ⭐",
+                draw: "平局！",
+                gameEnded: "结束",
+                waitingRematch: "等待...",
+                roomFull: "已满",
+                gameNotFound: "未找到"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function t(key) {
+            return translations[currentLang][key] || key;
+        }
+
+        // Only auto-detect now, no manual override
+        function detectAndSetLanguage() {
+            const browserLang = navigator.language.slice(0, 2);
+            if (translations[browserLang]) {
+                currentLang = browserLang;
+            } else {
+                currentLang = 'en';
+            }
+            
+            // Apply translations
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[currentLang][key]) {
+                    el.placeholder = translations[currentLang][key];
+                }
+            });
+            document.documentElement.lang = currentLang;
+        }
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyD8g39UjyWUmgDob9U-cV-fEHz-kuEfVyg",
+            authDomain: "online-61f3e.firebaseapp.com",
+            projectId: "online-61f3e",
+            storageBucket: "online-61f3e.appspot.com",
+            messagingSenderId: "562620298372",
+            appId: "1:562620298372:web:af42a9d41bc62f58b9bed1"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Apply language immediately
+            detectAndSetLanguage();
+
+            const ROWS = 6;
+            const COLS = 7;
+            let currentUser = null;
+            let currentGameId = null;
+            let unsubscribeGame = null;
+            let unsubscribeGamesList = null;
+            let isOffline = false;
+            let localGameState = null;
+            let isAiThinking = false; // Prevents double clicks during AI turn
+
+            const views = { lobby: document.getElementById('lobby-view'), game: document.getElementById('game-view') };
+            const createPublicGameBtn = document.getElementById('create-public-game-btn');
+            const createPrivateGameBtn = document.getElementById('create-private-game-btn');
+            const playOfflineBtn = document.getElementById('play-offline-btn');
+            const privateGameIdInput = document.getElementById('private-game-id-input');
+            const joinPrivateGameBtn = document.getElementById('join-private-game-btn');
+            const gamesListEl = document.getElementById('games-list');
+            const noGamesEl = document.getElementById('no-games');
+            const loadingGamesEl = document.getElementById('loading-games');
+            const userIdDisplay = document.getElementById('user-id-display');
+            const waitingScreen = document.getElementById('waiting-screen');
+            const gameContent = document.getElementById('game-content');
+            const gameIdDisplay = document.getElementById('game-id-display');
+            const copyGameIdBtn = document.getElementById('copy-game-id-btn');
+            
+            const p1Label = document.getElementById('p1-label');
+            const p2Label = document.getElementById('p2-label');
+            const p1IndicatorDot = document.getElementById('p1-indicator-dot');
+            const p2IndicatorDot = document.getElementById('p2-indicator-dot');
+            const gameBoardEl = document.getElementById('game-board');
+            const gameBoardColumns = document.getElementById('game-board-columns');
+            const turnIndicator = document.getElementById('turn-indicator');
+            const gameOverScreen = document.getElementById('game-over-screen');
+            const gameOverText = document.getElementById('game-over-text');
+            const playAgainBtn = document.getElementById('play-again-btn');
+            const backToLobbyBtn = document.getElementById('back-to-lobby-btn');
+            
+            const chatContainer = document.getElementById('chat-container');
+            const chatForm = document.getElementById('chat-form');
+            const chatInput = document.getElementById('chat-input');
+            const chatMessages = document.getElementById('chat-messages');
+            const offlineHeader = document.getElementById('offline-header');
+
+            function showView(viewId) {
+                Object.values(views).forEach(v => { v.classList.remove('active'); v.classList.add('hidden'); });
+                if (views[viewId]) { views[viewId].classList.remove('hidden'); views[viewId].classList.add('active'); }
+            }
+
+            onAuthStateChanged(auth, (user) => {
+                if (user) {
+                    currentUser = user;
+                    userIdDisplay.textContent = `ID: ${user.uid}`;
+                    listenForGames();
+                } else {
+                    signInAnonymously(auth).catch(error => console.error("Login error:", error));
+                }
+            });
+
+            function listenForGames() {
+                const q = query(collection(db, "games"), where("status", "==", "waiting"), where("visibility", "==", "public"));
+                unsubscribeGamesList = onSnapshot(q, (snapshot) => {
+                    loadingGamesEl.style.display = 'none';
+                    gamesListEl.querySelectorAll('.game-item').forEach(item => item.remove());
+                    if (snapshot.empty) {
+                        noGamesEl.style.display = 'block';
+                    } else {
+                        noGamesEl.style.display = 'none';
+                        snapshot.forEach(doc => {
+                            const game = doc.data();
+                            const gameItem = document.createElement('div');
+                            gameItem.className = 'game-item flex justify-between items-center p-3 bg-green-900/40 border border-green-700 rounded-lg mb-2 shadow-sm';
+                            gameItem.innerHTML = `
+                                <div>
+                                    <p class="font-semibold text-white">${t('p1Turn').replace('Rosso', '').replace('Red', '').replace('Turno', 'Host:')} <span class="text-yellow-400">${game.hostId.substring(0, 6)}...</span></p>
+                                    <p class="text-xs text-green-300">${new Date(game.createdAt.seconds * 1000).toLocaleTimeString()}</p>
+                                </div>
+                                <button class="join-game-btn bg-yellow-600 hover:bg-yellow-500 text-white font-bold py-1 px-3 rounded-md text-sm shadow-md">${t('joinBtn')}</button>
+                            `;
+                            gameItem.querySelector('.join-game-btn').onclick = () => joinGame(doc.id);
+                            gamesListEl.appendChild(gameItem);
+                        });
+                    }
+                });
+            }
+
+            // --- AI LOGIC ---
+            function getComputerMove(board) {
+                // 1. Check for winning move
+                for (let col = 0; col < COLS; col++) {
+                    const row = getAvailableRow(board, col);
+                    if (row !== -1) {
+                        board[row][col] = 2; // Try computer move
+                        if (checkForWin(board, row, col, 2)) {
+                            board[row][col] = null; // Reset
+                            return col;
+                        }
+                        board[row][col] = null; // Reset
+                    }
+                }
+
+                // 2. Check for blocking opponent winning move
+                for (let col = 0; col < COLS; col++) {
+                    const row = getAvailableRow(board, col);
+                    if (row !== -1) {
+                        board[row][col] = 1; // Try player move
+                        if (checkForWin(board, row, col, 1)) {
+                            board[row][col] = null; // Reset
+                            return col; // Block this!
+                        }
+                        board[row][col] = null; // Reset
+                    }
+                }
+
+                // 3. Prefer center
+                const centerOrder = [3, 2, 4, 1, 5, 0, 6];
+                for (const col of centerOrder) {
+                    if (getAvailableRow(board, col) !== -1) return col;
+                }
+                return 0; // Fallback
+            }
+
+            function getAvailableRow(board, col) {
+                for (let r = ROWS - 1; r >= 0; r--) {
+                    if (!board[r][col]) return r;
+                }
+                return -1;
+            }
+
+            // --- OFFLINE LOGIC ---
+            function startOfflineGame() {
+                isOffline = true;
+                currentGameId = "offline";
+                isAiThinking = false;
+                
+                localGameState = {
+                    board: Array(ROWS).fill(null).map(() => Array(COLS).fill(null)),
+                    currentPlayer: 1, // 1 = Human (Red), 2 = Computer (Gold)
+                    status: 'playing',
+                    winnerInfo: null
+                };
+
+                if (unsubscribeGamesList) unsubscribeGamesList();
+                showView('game');
+                waitingScreen.style.display = 'none';
+                gameContent.style.display = 'block';
+                offlineHeader.classList.remove('hidden');
+                chatContainer.classList.add('hidden');
+                
+                renderGame(localGameState);
+            }
+
+            async function createGame(visibility = 'public') {
+                if (!currentUser) return;
+                isOffline = false;
+                createPublicGameBtn.disabled = true;
+                createPrivateGameBtn.disabled = true;
+                const newGameRef = doc(collection(db, "games"));
+                const initialBoard = Array(ROWS).fill(null).map(() => Array(COLS).fill(null));
+                await setDoc(newGameRef, {
+                    hostId: currentUser.uid,
+                    guestId: null,
+                    board: JSON.stringify(initialBoard),
+                    currentPlayerId: currentUser.uid,
+                    status: 'waiting',
+                    visibility: visibility,
+                    winnerInfo: null,
+                    chat: [],
+                    createdAt: serverTimestamp(),
+                    rematch: { host: false, guest: false }
+                });
+                joinGame(newGameRef.id);
+                createPublicGameBtn.disabled = false;
+                createPrivateGameBtn.disabled = false;
+            }
+            
+            async function joinPrivateGame() {
+                const gameId = privateGameIdInput.value.trim();
+                if (!gameId) {
+                    alert(t('placeholderId'));
+                    return;
+                }
+                const gameRef = doc(db, "games", gameId);
+                const docSnap = await getDoc(gameRef);
+
+                if (docSnap.exists()) {
+                    const gameState = docSnap.data();
+                    if (gameState.hostId === currentUser.uid) {
+                        alert(t('gameNotFound'));
+                        return;
+                    }
+                    if (gameState.status === 'waiting') {
+                        joinGame(gameId);
+                    } else {
+                        alert(t('roomFull'));
+                    }
+                } else {
+                    alert(t('gameNotFound'));
+                }
+            }
+
+            function joinGame(gameId) {
+                if (!currentUser) return;
+                isOffline = false;
+                currentGameId = gameId;
+                const gameRef = doc(db, "games", gameId);
+
+                if (unsubscribeGamesList) unsubscribeGamesList();
+
+                showView('game');
+                waitingScreen.style.display = 'block';
+                gameContent.style.display = 'none';
+                offlineHeader.classList.add('hidden');
+                chatContainer.classList.remove('hidden');
+                gameIdDisplay.textContent = gameId;
+                
+                unsubscribeGame = onSnapshot(gameRef, async (docSnap) => {
+                    if (!docSnap.exists()) {
+                        alert(t('gameNotFound'));
+                        leaveGame();
+                        return;
+                    }
+                    const gameState = docSnap.data();
+                    if (typeof gameState.board === 'string') {
+                        gameState.board = JSON.parse(gameState.board);
+                    }
+
+                    if (gameState.status === 'waiting' && gameState.hostId !== currentUser.uid && !gameState.guestId) {
+                        await updateDoc(gameRef, { guestId: currentUser.uid, status: 'playing' });
+                    }
+                    
+                    if (gameState.status === 'playing' || gameState.status === 'over') {
+                        waitingScreen.style.display = 'none';
+                        gameContent.style.display = 'block';
+                        renderGame(gameState);
+                    }
+                });
+            }
+            
+             function renderGame(gameState) {
+                let myPlayerNumber, isMyTurn;
+
+                if (isOffline) {
+                    myPlayerNumber = 1; // Human is always P1 in offline
+                    isMyTurn = gameState.currentPlayer === 1 && !isAiThinking;
+                    p1Label.textContent = t('you');
+                    p2Label.textContent = t('computer'); // Changed label
+                    p1IndicatorDot.className = `w-4 h-4 rounded-full player-1 border-2 border-slate-300`;
+                    p2IndicatorDot.className = `w-4 h-4 rounded-full player-2 border-2 border-slate-300`;
+                } else {
+                    myPlayerNumber = gameState.hostId === currentUser.uid ? 1 : 2;
+                    isMyTurn = gameState.currentPlayerId === currentUser.uid && gameState.status === 'playing';
+                    
+                    p1Label.textContent = `${t('you')} (${myPlayerNumber === 1 ? t('red') : t('yellow')})`;
+                    p2Label.textContent = `${t('opponent')} (${myPlayerNumber === 1 ? t('yellow') : t('red')})`;
+                    
+                    p1IndicatorDot.className = `w-4 h-4 rounded-full player-${myPlayerNumber} border-2 border-slate-300`;
+                    p2IndicatorDot.className = `w-4 h-4 rounded-full player-${myPlayerNumber === 1 ? 2 : 1} border-2 border-slate-300`;
+                }
+
+                // Render Board
+                gameBoardEl.innerHTML = '';
+                for (let r = 0; r < ROWS; r++) {
+                    for (let c = 0; c < COLS; c++) {
+                        const cell = document.createElement('div');
+                        cell.classList.add('board-cell');
+                        const cellValue = gameState.board[r][c];
+                        if (cellValue) {
+                            const isWinning = gameState.winnerInfo?.pieces.some(p => p.r === r && p.c === c);
+                            const pieceContainer = document.createElement('div');
+                            pieceContainer.className = `piece-container ${isWinning ? 'winning-piece' : ''}`;
+                            const piece = document.createElement('div');
+                            piece.className = `piece player-${cellValue}`;
+                            pieceContainer.appendChild(piece);
+                            cell.appendChild(pieceContainer);
+                        }
+                        gameBoardEl.appendChild(cell);
+                    }
+                }
+                
+                if (gameState.status === 'over') {
+                    gameOverScreen.classList.remove('hidden');
+                    playAgainBtn.disabled = false;
+                    playAgainBtn.textContent = t('playAgain');
+                    
+                    if (gameState.winnerInfo) {
+                        const winnerNum = gameState.winnerInfo.player;
+                        if (isOffline) {
+                            gameOverText.textContent = winnerNum === 1 ? t('youWon') : t('computerWon');
+                        } else {
+                           const winnerUid = winnerNum === 1 ? gameState.hostId : gameState.guestId;
+                           gameOverText.textContent = winnerUid === currentUser.uid ? t('youWon') : t('youLost');
+                        }
+                    } else {
+                        gameOverText.textContent = t('draw');
+                    }
+                    turnIndicator.textContent = t('gameEnded');
+                } else {
+                    gameOverScreen.classList.add('hidden');
+                    if (isOffline) {
+                        // Offline turn indicator
+                        if (isAiThinking) {
+                             turnIndicator.innerHTML = `<span class="text-yellow-300 drop-shadow-md animate-pulse">${t('computerTurn')}</span>`;
+                        } else {
+                             turnIndicator.innerHTML = gameState.currentPlayer === 1 
+                                ? `<span class="text-green-300 drop-shadow-md">${t('yourTurn')}</span>` 
+                                : `<span class="text-yellow-300 drop-shadow-md">${t('computerTurn')}</span>`;
+                        }
+                    } else {
+                        turnIndicator.innerHTML = isMyTurn ? `<span class="text-green-300 drop-shadow-md">${t('yourTurn')}</span>` : `<span class="text-white/70">${t('opponentTurn')}</span>`;
+                    }
+                }
+
+                gameBoardColumns.querySelectorAll('.column-container').forEach(col => {
+                    col.className = 'column-container'; 
+                    if (isMyTurn) {
+                        // Only highlight for human player
+                        col.classList.add(myPlayerNumber === 1 ? 'p1-hover' : 'p2-hover');
+                    } else {
+                        col.classList.add('disabled');
+                    }
+                });
+                
+                if (!isOffline && gameState.chat) {
+                    chatMessages.innerHTML = '';
+                    gameState.chat.forEach(msg => {
+                        const isMe = msg.senderId === currentUser.uid;
+                        const senderName = isMe ? t('you') : t('opponent').substring(0, 3) + '.';
+                        const amIHost = gameState.hostId === currentUser.uid;
+                        const myColorClass = amIHost ? 'text-red-300' : 'text-yellow-300';
+                        const oppColorClass = amIHost ? 'text-yellow-300' : 'text-red-300';
+
+                        const colorClass = isMe ? myColorClass : oppColorClass;
+                        const messageEl = document.createElement('div');
+                        messageEl.classList.add('text-sm', 'text-white/90');
+                        messageEl.innerHTML = `<span class="font-bold ${colorClass}">${senderName}:</span> ${msg.message}`;
+                        chatMessages.appendChild(messageEl);
+                    });
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }
+            }
+
+            async function handleColumnClick(col) {
+                let gameState;
+                if (isOffline) {
+                    gameState = localGameState;
+                    if (isAiThinking || gameState.status !== 'playing') return;
+                } else {
+                    if (!currentGameId) return;
+                    const gameRef = doc(db, "games", currentGameId);
+                    const gameDoc = await getDoc(gameRef);
+                    gameState = gameDoc.data();
+                    if (typeof gameState.board === 'string') gameState.board = JSON.parse(gameState.board);
+                }
+
+                if (gameState.status !== 'playing') return;
+                if (!isOffline && gameState.currentPlayerId !== currentUser.uid) return;
+                
+                // --- Move Logic (Shared) ---
+                const row = getAvailableRow(gameState.board, col);
+                if (row === -1) return; 
+
+                const activePlayer = isOffline ? gameState.currentPlayer : (gameState.hostId === currentUser.uid ? 1 : 2);
+                const newBoard = gameState.board.map(r => [...r]);
+                newBoard[row][col] = activePlayer;
+                
+                const winInfo = checkForWin(newBoard, row, col, activePlayer);
+                const isFull = isBoardFull(newBoard);
+                
+                if (isOffline) {
+                    // 1. Apply Human Move
+                    localGameState.board = newBoard;
+                    if (winInfo) {
+                        localGameState.winnerInfo = winInfo;
+                        localGameState.status = 'over';
+                        renderGame(localGameState);
+                    } else if (isFull) {
+                        localGameState.status = 'over';
+                        renderGame(localGameState);
+                    } else {
+                        // 2. Prepare AI Move
+                        localGameState.currentPlayer = 2; // Computer turn
+                        isAiThinking = true;
+                        renderGame(localGameState);
+                        
+                        // 3. Execute AI Move after delay
+                        setTimeout(() => {
+                            if (localGameState.status !== 'playing') return;
+                            
+                            const aiCol = getComputerMove(localGameState.board);
+                            const aiRow = getAvailableRow(localGameState.board, aiCol);
+                            
+                            if (aiRow !== -1) {
+                                localGameState.board[aiRow][aiCol] = 2;
+                                const aiWin = checkForWin(localGameState.board, aiRow, aiCol, 2);
+                                const aiFull = isBoardFull(localGameState.board);
+                                
+                                if (aiWin) {
+                                    localGameState.winnerInfo = aiWin;
+                                    localGameState.status = 'over';
+                                } else if (aiFull) {
+                                    localGameState.status = 'over';
+                                } else {
+                                    localGameState.currentPlayer = 1; // Back to human
+                                }
+                            }
+                            isAiThinking = false;
+                            renderGame(localGameState);
+                        }, 800);
+                    }
+                } else {
+                    // Online Update
+                    const updates = {};
+                    updates.board = JSON.stringify(newBoard);
+                    if (winInfo) {
+                        updates.winnerInfo = winInfo;
+                        updates.status = 'over';
+                    } else if (isFull) {
+                        updates.status = 'over';
+                    } else {
+                        updates.currentPlayerId = activePlayer === 1 ? gameState.guestId : gameState.hostId;
+                    }
+                    await updateDoc(doc(db, "games", currentGameId), updates);
+                }
+            }
+            
+            async function requestPlayAgain() {
+                if (isOffline) {
+                    startOfflineGame();
+                    return;
+                }
+                const gameRef = doc(db, "games", currentGameId);
+                const gameDoc = await getDoc(gameRef);
+                const gameState = gameDoc.data();
+                const isHost = gameState.hostId === currentUser.uid;
+                
+                const updateKey = isHost ? 'rematch.host' : 'rematch.guest';
+                await updateDoc(gameRef, { [updateKey]: true });
+                playAgainBtn.textContent = t('waitingRematch');
+                playAgainBtn.disabled = true;
+
+                const unsubscribe = onSnapshot(gameRef, (docSnap) => {
+                    const newGameState = docSnap.data();
+                    if (newGameState.rematch.host && newGameState.rematch.guest) {
+                        const initialBoard = Array(ROWS).fill(null).map(() => Array(COLS).fill(null));
+                        updateDoc(gameRef, {
+                            board: JSON.stringify(initialBoard),
+                            currentPlayerId: gameState.hostId,
+                            status: 'playing',
+                            winnerInfo: null,
+                            rematch: { host: false, guest: false }
+                        });
+                        unsubscribe(); 
+                    }
+                });
+            }
+            
+             function leaveGame() {
+                if (unsubscribeGame) unsubscribeGame();
+                currentGameId = null;
+                showView('lobby');
+                listenForGames();
+            }
+            
+            function checkForWin(board, r, c, player) {
+                const directions = [[0, 1], [1, 0], [1, 1], [1, -1]];
+                for (const [dr, dc] of directions) {
+                    let count = 1;
+                    const winningPieces = [{r, c}];
+                    for (let i = 1; i < 4; i++) {
+                        const newR = r + i * dr, newC = c + i * dc;
+                        if (newR < 0 || newR >= ROWS || newC < 0 || newC >= COLS || board[newR][newC] !== player) break;
+                        count++; winningPieces.push({ r: newR, c: newC });
+                    }
+                    for (let i = 1; i < 4; i++) {
+                        const newR = r - i * dr, newC = c - i * dc;
+                        if (newR < 0 || newR >= ROWS || newC < 0 || newC >= COLS || board[newR][newC] !== player) break;
+                        count++; winningPieces.push({ r: newR, c: newC });
+                    }
+                    if (count >= 4) return { player, pieces: winningPieces };
+                }
+                return null;
+            }
+
+            function isBoardFull(board) { return board.every(row => row.every(cell => cell !== null)); }
+            
+            createPublicGameBtn.addEventListener('click', () => createGame('public'));
+            createPrivateGameBtn.addEventListener('click', () => createGame('private'));
+            playOfflineBtn.addEventListener('click', startOfflineGame);
+            joinPrivateGameBtn.addEventListener('click', joinPrivateGame);
+            
+            copyGameIdBtn.addEventListener('click', () => {
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Forza 4 Christmas',
+                        text: `ID: ${currentGameId}`,
+                        url: window.location.href,
+                    }).catch(console.error);
+                } else {
+                    navigator.clipboard.writeText(currentGameId).then(() => {
+                        alert('Copiato!');
+                    });
+                }
+            });
+            gameBoardColumns.addEventListener('click', e => {
+                if (e.target.classList.contains('column-container')) {
+                    handleColumnClick(parseInt(e.target.dataset.col));
+                }
+            });
+            chatForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const message = chatInput.value.trim();
+                if (message && currentGameId && !isOffline) {
+                    const gameRef = doc(db, "games", currentGameId);
+                    await updateDoc(gameRef, {
+                        chat: arrayUnion({ senderId: currentUser.uid, message: message })
+                    });
+                    chatInput.value = '';
+                }
+            });
+            playAgainBtn.addEventListener('click', requestPlayAgain);
+            backToLobbyBtn.addEventListener('click', leaveGame);
+
+        });
+    </script>
+</body>
+</html>
