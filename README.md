@@ -6,19 +6,22 @@ Welcome to the **Santa Claus Tracker**, a festive web application that allows yo
 
 ## Features
 
-*   **Santa Tracker**: Visual countdown and tracking of Santa's journey on Christmas Eve (using Google Santa Tracker data).
-*   **Festive Village**: An interactive village with animated buildings, day/night cycle, and weather effects.
+*   **Santa Tracker**: Visual countdown and tracking of Santa's journey on Christmas Eve.
+*   **Festive Village**: An interactive village with animated buildings and day/night cycle.
 *   **Games Arcade**: A collection of fun browser games including:
-    *   *Snake*
+    *   *Christmas Snake*
     *   *Gift Catch*
-    *   *Memory*
+    *   *Christmas Memory*
     *   *Whac-a-Grinch*
-    *   *Santa 2048*
-    *   *Simon Says (Christmas Lights)*
+    *   *FIRST*
+    *   *Christmas Lights*
     *   *Ornament Sorter*
+    *   *Christmas Quiz*
+    *   *Christmas 2048*
+    *   *Rocket*
+    *   *Forza 4 Christmas*
     *   *Gift Stacker*
     *   *Snowball Fight*
-    *   *Forza 4 (Connect 4) - Online Multiplayer!*
 *   **Elf Chat**: An AI-powered chat interface to talk with the Head Elf (requires Mistral API).
 *   **Post Office**: Send letters to Santa and check for replies (requires Firebase).
 *   **Multilingual Support**: Available in English, Italian, Spanish, French, German, and Chinese.
