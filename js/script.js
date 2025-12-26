@@ -6,14 +6,15 @@ let db; // Firestore instance
 // --- Firebase Initialization ---
 function initializeFirebase() {
     // Your web app's Firebase configuration
+    // TODO: Replace with your own Firebase project configuration
     const firebaseConfig = {
-        apiKey: "AIzaSyD8g39UjyWUmgDob9U-cV-fEHz-kuEfVyg",
-        authDomain: "online-61f3e.firebaseapp.com",
-        projectId: "online-61f3e",
-        storageBucket: "online-61f3e.firebasestorage.app",
-        messagingSenderId: "562620298372",
-        appId: "1:562620298372:web:af42a9d41bc62f58b9bed1",
-        measurementId: "G-TZM1Q5TBD3"
+        apiKey: "YOUR_FIREBASE_API_KEY",
+        authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+        projectId: "YOUR_PROJECT_ID",
+        storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+        messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+        appId: "YOUR_APP_ID",
+        measurementId: "YOUR_MEASUREMENT_ID"
     };
 
     // Initialize Firebase
@@ -700,7 +701,7 @@ function showReindeerFact() {
 
 // --- Elf Chat Logic ---
 let chatHistory = [];
-const MISTRAL_API_KEY = "Q4EVQFXowMZw3OMerKWORvcEllsDT3a0"; // API Key provided by user
+const MISTRAL_API_KEY = "YOUR_MISTRAL_API_KEY"; // TODO: Replace with your Mistral API Key
 
 function initElfChat() {
     const input = document.getElementById('chat-input');
