@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Page Not Found</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Merriweather', serif;
+            overflow: hidden;
+            position: relative;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+        .title-font {
+            font-family: 'Mountains of Christmas', cursive;
+        }
+        .snow-particle {
+            position: absolute;
+            top: -50px;
+            width: 5px;
+            height: 5px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            animation: fall linear infinite;
+            box-shadow: 0 0 5px white;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+                opacity: 0;
+            }
+        }
+        .skeu-button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            border: 1px solid rgba(0,0,0,0.3);
+            border-bottom: 4px solid rgba(0,0,0,0.5);
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.4);
+            transition: all 0.1s ease-in-out;
+            font-size: 1.2rem;
+            background-color: #228b22; /* Green button */
+        }
+        .skeu-button:hover {
+            filter: brightness(1.1);
+        }
+        .skeu-button:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+            filter: brightness(0.9);
+        }
+    </style>
+</head>
+<body class="w-screen h-screen text-white flex items-center justify-center text-center">
+
+    <div id="snow-container"></div>
+
+    <div class="z-10 p-8">
+        <h1 class="title-font text-8xl font-bold text-yellow-300" style="text-shadow: 3px 3px 6px #000;" data-key="notFoundTitle">Page Not Found!</h1>
+        <p class="text-2xl text-yellow-200 title-font mt-4" data-key="notFoundOops">
+            🎅 Oops! It looks like this page got lost in the snow. 🎄
+        </p>
+        <p class="mt-8 text-xl" data-key="notFoundMessage">
+            Don't worry, it happens to the best of elves.
+        </p>
+        <a href="/" class="skeu-button inline-block mt-8" data-key="notFoundButton">
+            Return to the Village
+        </a>
+    </div>
+
+    <script>
+        // --- Minimal i18n and page setup script ---
+
+        // 1. Create Snow Effect
+        function createSnow() {
+            const container = document.body; // Attach to body
+            const snowCount = 150;
+            for (let i = 0; i < snowCount; i++) {
+                const snowFlake = document.createElement('div');
+                snowFlake.className = 'snow-particle';
+                snowFlake.style.left = Math.random() * 100 + 'vw';
+                snowFlake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                snowFlake.style.animationDelay = Math.random() * 5 + 's';
+                const size = Math.random() * 3 + 2;
+                snowFlake.style.width = size + 'px';
+                snowFlake.style.height = size + 'px';
+                container.appendChild(snowFlake);
+            }
+        }
+
+        // 2. Language Functions (from script.js)
+        let translations = {};
+
+        async function loadTranslations(lang) {
+            try {
+                let response = await fetch(`js/${lang}.json`);
+                if (!response.ok) {
+                    console.warn(`Language file for "${lang}" not found, falling back to English.`);
+                    response = await fetch('js/en.json');
+                    lang = 'en';
+                }
+                translations = await response.json();
+                setLanguage(lang);
+            } catch (error) {
+                console.error("Could not load translations:", error);
+                // In case of total failure, the default English text will remain.
+            }
+        }
+
+        function setLanguage(lang) {
+            document.documentElement.lang = lang;
+            document.title = translations.notFoundTitle || 'Page Not Found';
+
+            const elements = document.querySelectorAll('[data-key]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (translations[key]) {
+                    el.textContent = translations[key];
+                }
+            });
+        }
+
+        // 3. Initialization on DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', () => {
+            createSnow();
+
+            const userLang = navigator.language.slice(0, 2);
+            const supportedLangs = ['en', 'it', 'fr', 'de', 'es', 'zh'];
+            const langToLoad = supportedLangs.includes(userLang) ? userLang : 'en';
+            
+            loadTranslations(langToLoad);
+        });
+    </script>
+</body>
+</html>
