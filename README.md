@@ -7,7 +7,7 @@ Welcome to the **Santa Claus Tracker**, a festive web application that allows yo
 ## Features
 
 *   **Santa Tracker**: Visual countdown and tracking of Santa's journey on Christmas Eve.
-*   **Festive Village**: An interactive village with animated buildings and day/night cycle.
+*   **Festive Village**: An interactive village with clickable buildings and day/night cycle.
 *   **Games Arcade**: A collection of fun browser games including:
     *   *Christmas Snake*
     *   *Gift Catch*
